@@ -1,282 +1,282 @@
 {
- "id": "swiss-editorial",
- "name": "Swiss Editorial",
- "version": 2,
- "kind": "2d",
- "status": "ready-for-build",
- "summary": "Světlý editorial: lomená bílá, serifový display s kurzívou v akcentu, mono popisky, skleněné karty, přeškrtnutí. Klidný, dospělý, prémiový.",
- "references": [
-  "R3 (FB reel 1080004445094000)"
- ],
- "bestFor": [
-  "tutoriál s avatarem",
-  "AI/tech tipy",
-  "srovnání před/po",
-  "názor"
- ],
- "poorFit": [
-  "akční dokument",
-  "dětský obsah"
- ],
- "formats": [
-  "explainer",
-  "tutorial"
- ],
- "palette": {
-  "bg": "#ECEBE6",
-  "bgAlt": "#E3E2DC",
-  "surface": "#F7F6F2",
-  "ink": "#1C2A22",
-  "inkMuted": "#6B746E",
-  "line": "#C9CBC4",
-  "accent": "#1F7A4F",
-  "accentSoft": "#8FD3B6",
-  "signal": "#E8573A"
- },
- "paletteRules": [
-  "accent jen na 1 slovo/prvek na snímku",
-  "signal výhradně pro přeškrtnutí, chybu, 'ne'",
-  "žádné přechody barev kromě jemného radiálního světla pozadí"
- ],
- "type": {
-  "display": {
-   "family": "Instrument Serif",
-   "weight": 400,
-   "tracking": "-0.01em",
-   "lineHeight": 1.02,
-   "case": "sentence"
+  "id": "swiss-editorial",
+  "name": "Swiss Editorial",
+  "version": 2,
+  "kind": "2d",
+  "status": "approved",
+  "summary": "Světlý editorial: lomená bílá, serifový display s kurzívou v akcentu, mono popisky, skleněné karty, přeškrtnutí. Klidný, dospělý, prémiový.",
+  "references": [
+    "R3 (FB reel 1080004445094000)"
+  ],
+  "bestFor": [
+    "tutoriál s avatarem",
+    "AI/tech tipy",
+    "srovnání před/po",
+    "názor"
+  ],
+  "poorFit": [
+    "akční dokument",
+    "dětský obsah"
+  ],
+  "formats": [
+    "explainer",
+    "tutorial"
+  ],
+  "palette": {
+    "bg": "#ECEBE6",
+    "bgAlt": "#E3E2DC",
+    "surface": "#F7F6F2",
+    "ink": "#1C2A22",
+    "inkMuted": "#6B746E",
+    "line": "#C9CBC4",
+    "accent": "#1F7A4F",
+    "accentSoft": "#8FD3B6",
+    "signal": "#E8573A"
   },
-  "displayAccent": {
-   "family": "Instrument Serif",
-   "style": "italic",
-   "color": "accent"
+  "paletteRules": [
+    "accent jen na 1 slovo/prvek na snímku",
+    "signal výhradně pro přeškrtnutí, chybu, 'ne'",
+    "žádné přechody barev kromě jemného radiálního světla pozadí"
+  ],
+  "type": {
+    "display": {
+      "family": "Instrument Serif",
+      "weight": 400,
+      "tracking": "-0.01em",
+      "lineHeight": 1.02,
+      "case": "sentence"
+    },
+    "displayAccent": {
+      "family": "Instrument Serif",
+      "style": "italic",
+      "color": "accent"
+    },
+    "body": {
+      "family": "Inter Tight",
+      "weight": 500,
+      "tracking": "-0.01em",
+      "lineHeight": 1.25
+    },
+    "label": {
+      "family": "JetBrains Mono",
+      "weight": 500,
+      "tracking": "0.18em",
+      "case": "upper"
+    },
+    "mono": {
+      "family": "JetBrains Mono",
+      "weight": 400
+    },
+    "scale9x16": {
+      "hero": 132,
+      "h1": 96,
+      "h2": 64,
+      "body": 40,
+      "label": 26,
+      "caption": 44
+    },
+    "scale16x9": {
+      "hero": 150,
+      "h1": 110,
+      "h2": 72,
+      "body": 40,
+      "label": 24,
+      "caption": 46
+    }
   },
-  "body": {
-   "family": "Inter Tight",
-   "weight": 500,
-   "tracking": "-0.01em",
-   "lineHeight": 1.25
+  "layout": {
+    "grid": {
+      "cols": 6,
+      "gutter": 24
+    },
+    "margin9x16": 72,
+    "margin16x9": 120,
+    "safe9x16": {
+      "top": 160,
+      "bottom": 340,
+      "right": 140
+    },
+    "split": {
+      "ratio": 0.5,
+      "seam": "keyword"
+    },
+    "radius": {
+      "card": 22,
+      "pill": 999,
+      "window": 28
+    },
+    "stroke": 1.5,
+    "shadow": "0 18px 40px rgba(28,42,34,.12), 0 2px 6px rgba(28,42,34,.08)",
+    "glass": {
+      "bg": "rgba(247,246,242,.72)",
+      "blur": 18,
+      "border": "1px solid rgba(255,255,255,.6)"
+    }
   },
-  "label": {
-   "family": "JetBrains Mono",
-   "weight": 500,
-   "tracking": "0.18em",
-   "case": "upper"
+  "texture": {
+    "base": "radial-light",
+    "radialLight": {
+      "center": [
+        0.5,
+        0.35
+      ],
+      "from": "#F4F3EF",
+      "to": "#E3E2DC"
+    },
+    "grain": {
+      "opacity": 0.05,
+      "scale": 1.2
+    },
+    "overlay": "none",
+    "vignette": 0.06
   },
-  "mono": {
-   "family": "JetBrains Mono",
-   "weight": 400
+  "motion": {
+    "easing": {
+      "enter": {
+        "name": "expoOut",
+        "bezier": [
+          0.16,
+          1,
+          0.3,
+          1
+        ]
+      },
+      "exit": {
+        "name": "cubicIn",
+        "bezier": [
+          0.32,
+          0,
+          0.67,
+          0
+        ]
+      },
+      "move": {
+        "name": "quintInOut",
+        "bezier": [
+          0.83,
+          0,
+          0.17,
+          1
+        ]
+      },
+      "emphasis": {
+        "name": "quartOut",
+        "bezier": [
+          0.25,
+          1,
+          0.5,
+          1
+        ]
+      }
+    },
+    "springs": {
+      "enter": {
+        "damping": 200,
+        "stiffness": 120,
+        "mass": 1
+      },
+      "pop": {
+        "damping": 14,
+        "stiffness": 160,
+        "mass": 0.8
+      }
+    },
+    "frames30": {
+      "enter": 18,
+      "exit": 10,
+      "hold": 24,
+      "stagger": 4,
+      "transition": 14,
+      "wordReveal": 5
+    },
+    "signatureMoves": [
+      "slovo zaostří z blur 12px→0 + y 24→0",
+      "přeškrtnutí se kreslí zleva (DrawPath 12 f) v signal barvě",
+      "karta vyjede zespodu y 60→0 s měkkým stínem, pak 'dýchá' ±2 px",
+      "kruhová tenká linka (accentSoft) se dokreslí kolem klíčového prvku",
+      "rozmazané slovo odchází blur 0→16 + opacity"
+    ],
+    "forbiddenMoves": [
+      "bounce/overshoot na textu",
+      "rotace > 3°",
+      "rychlé zoomy",
+      "glitch"
+    ],
+    "camera": "statická; maximálně pomalý push 1.00→1.03 za scénu",
+    "idle": "sin ±2 px / 4 s na kartách"
   },
-  "scale9x16": {
-   "hero": 132,
-   "h1": 96,
-   "h2": 64,
-   "body": 40,
-   "label": 26,
-   "caption": 44
+  "transitions": {
+    "default": "blurCross",
+    "allowed": [
+      "blurCross",
+      "slideStack",
+      "hardCut"
+    ],
+    "frames": 14
   },
-  "scale16x9": {
-   "hero": 150,
-   "h1": 110,
-   "h2": 72,
-   "body": 40,
-   "label": 24,
-   "caption": 46
+  "captions": {
+    "variant": "seam-keyword",
+    "maxWords": 1,
+    "font": "label",
+    "extra": "pod mluvčím volitelně lower-sentence v Inter Tight 34 px na tmavém 60% panelu"
+  },
+  "scenes": {
+    "recommended": [
+      "TitleSerif",
+      "ToggleList",
+      "ChatBubbles",
+      "StrikeList",
+      "QuoteCard",
+      "UIMock",
+      "CompareSlider",
+      "Stat"
+    ],
+    "forbidden": [
+      "MapFly3D",
+      "PerspectiveStage",
+      "PixelMascot"
+    ]
+  },
+  "assets": {
+    "icons": {
+      "set": "lucide",
+      "stroke": 1.5,
+      "color": "ink"
+    },
+    "illustration": "žádná; jen UI makety, fotky v kartách, typografie",
+    "photo": "v kartě s radiusem 22, mírně odbarvené (saturate .85)",
+    "footageGradeCss": "saturate(0.85) contrast(1.02) brightness(1.02)"
+  },
+  "audio": {
+    "music": "minimal piano/ambient elektronika 90–100 BPM, bez bicích v hlavní části",
+    "sfx": [
+      "tichý 'tick' při nástupu karty",
+      "papírový 'swish' u přechodu",
+      "jemný 'pen scratch' u přeškrtnutí"
+    ],
+    "vo": "klidný, vřelý, mírně pomalejší (stability 0.55, style 0.2)"
+  },
+  "aiPromptSuffix": "editorial still life, warm off-white seamless background #ECEBE6, soft diffused daylight, gentle shadows, muted sage green accents, minimal composition, generous negative space, no text, no logos",
+  "qa": {
+    "minContrastText": 4.5,
+    "minContrastLargeText": 3.0,
+    "maxAccentElementsPerFrame": 1,
+    "maxTextLines9x16": 3,
+    "maxTextLines16x9": 2,
+    "maxWordsOnScreen": 12,
+    "readingWordsPerSecond": 3.0,
+    "minSceneMs": 1800,
+    "maxStaticMs": 3500,
+    "glyphTest": "Příliš žluťoučký kůň úpěl ďábelské ódy – 1 234,5 % „uvozovky“"
+  },
+  "fps": 30,
+  "ratios": [
+    "9:16",
+    "16:9"
+  ],
+  "timing": {
+    "leadInMs": 150,
+    "tailMs": 600,
+    "minSceneMs": 1800
   }
- },
- "layout": {
-  "grid": {
-   "cols": 6,
-   "gutter": 24
-  },
-  "margin9x16": 72,
-  "margin16x9": 120,
-  "safe9x16": {
-   "top": 160,
-   "bottom": 340,
-   "right": 140
-  },
-  "split": {
-   "ratio": 0.5,
-   "seam": "keyword"
-  },
-  "radius": {
-   "card": 22,
-   "pill": 999,
-   "window": 28
-  },
-  "stroke": 1.5,
-  "shadow": "0 18px 40px rgba(28,42,34,.12), 0 2px 6px rgba(28,42,34,.08)",
-  "glass": {
-   "bg": "rgba(247,246,242,.72)",
-   "blur": 18,
-   "border": "1px solid rgba(255,255,255,.6)"
-  }
- },
- "texture": {
-  "base": "radial-light",
-  "radialLight": {
-   "center": [
-    0.5,
-    0.35
-   ],
-   "from": "#F4F3EF",
-   "to": "#E3E2DC"
-  },
-  "grain": {
-   "opacity": 0.05,
-   "scale": 1.2
-  },
-  "overlay": "none",
-  "vignette": 0.06
- },
- "motion": {
-  "easing": {
-   "enter": {
-    "name": "expoOut",
-    "bezier": [
-     0.16,
-     1,
-     0.3,
-     1
-    ]
-   },
-   "exit": {
-    "name": "cubicIn",
-    "bezier": [
-     0.32,
-     0,
-     0.67,
-     0
-    ]
-   },
-   "move": {
-    "name": "quintInOut",
-    "bezier": [
-     0.83,
-     0,
-     0.17,
-     1
-    ]
-   },
-   "emphasis": {
-    "name": "quartOut",
-    "bezier": [
-     0.25,
-     1,
-     0.5,
-     1
-    ]
-   }
-  },
-  "springs": {
-   "enter": {
-    "damping": 200,
-    "stiffness": 120,
-    "mass": 1
-   },
-   "pop": {
-    "damping": 14,
-    "stiffness": 160,
-    "mass": 0.8
-   }
-  },
-  "frames30": {
-   "enter": 18,
-   "exit": 10,
-   "hold": 24,
-   "stagger": 4,
-   "transition": 14,
-   "wordReveal": 5
-  },
-  "signatureMoves": [
-   "slovo zaostří z blur 12px→0 + y 24→0",
-   "přeškrtnutí se kreslí zleva (DrawPath 12 f) v signal barvě",
-   "karta vyjede zespodu y 60→0 s měkkým stínem, pak 'dýchá' ±2 px",
-   "kruhová tenká linka (accentSoft) se dokreslí kolem klíčového prvku",
-   "rozmazané slovo odchází blur 0→16 + opacity"
-  ],
-  "forbiddenMoves": [
-   "bounce/overshoot na textu",
-   "rotace > 3°",
-   "rychlé zoomy",
-   "glitch"
-  ],
-  "camera": "statická; maximálně pomalý push 1.00→1.03 za scénu",
-  "idle": "sin ±2 px / 4 s na kartách"
- },
- "transitions": {
-  "default": "blurCross",
-  "allowed": [
-   "blurCross",
-   "slideStack",
-   "hardCut"
-  ],
-  "frames": 14
- },
- "captions": {
-  "variant": "seam-keyword",
-  "maxWords": 1,
-  "font": "label",
-  "extra": "pod mluvčím volitelně lower-sentence v Inter Tight 34 px na tmavém 60% panelu"
- },
- "scenes": {
-  "recommended": [
-   "TitleSerif",
-   "ToggleList",
-   "ChatBubbles",
-   "StrikeList",
-   "QuoteCard",
-   "UIMock",
-   "CompareSlider",
-   "Stat"
-  ],
-  "forbidden": [
-   "MapFly3D",
-   "PerspectiveStage",
-   "PixelMascot"
-  ]
- },
- "assets": {
-  "icons": {
-   "set": "lucide",
-   "stroke": 1.5,
-   "color": "ink"
-  },
-  "illustration": "žádná; jen UI makety, fotky v kartách, typografie",
-  "photo": "v kartě s radiusem 22, mírně odbarvené (saturate .85)",
-  "footageGradeCss": "saturate(0.85) contrast(1.02) brightness(1.02)"
- },
- "audio": {
-  "music": "minimal piano/ambient elektronika 90–100 BPM, bez bicích v hlavní části",
-  "sfx": [
-   "tichý 'tick' při nástupu karty",
-   "papírový 'swish' u přechodu",
-   "jemný 'pen scratch' u přeškrtnutí"
-  ],
-  "vo": "klidný, vřelý, mírně pomalejší (stability 0.55, style 0.2)"
- },
- "aiPromptSuffix": "editorial still life, warm off-white seamless background #ECEBE6, soft diffused daylight, gentle shadows, muted sage green accents, minimal composition, generous negative space, no text, no logos",
- "qa": {
-  "minContrastText": 4.5,
-  "minContrastLargeText": 3.0,
-  "maxAccentElementsPerFrame": 1,
-  "maxTextLines9x16": 3,
-  "maxTextLines16x9": 2,
-  "maxWordsOnScreen": 12,
-  "readingWordsPerSecond": 3.0,
-  "minSceneMs": 1800,
-  "maxStaticMs": 3500,
-  "glyphTest": "Příliš žluťoučký kůň úpěl ďábelské ódy – 1 234,5 % „uvozovky“"
- },
- "fps": 30,
- "ratios": [
-  "9:16",
-  "16:9"
- ],
- "timing": {
-  "leadInMs": 150,
-  "tailMs": 600,
-  "minSceneMs": 1800
- }
 }

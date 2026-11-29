@@ -1,260 +1,260 @@
 {
- "id": "flat-neon",
- "name": "Flat Neon",
- "version": 2,
- "kind": "2d",
- "status": "draft",
- "origin": "OpenMontage: styles/flat-motion-graphics.yaml + custom/sky-spectrum.yaml (jako varianta palety)",
- "summary": "Energický plochý motion: tmavá břidlice, geometrické tvary, fialová a růžová s tyrkysovými záblesky, pružné nástupy s překmitem, rychlé tempo. Pro sociální sítě a launch.",
- "references": [
-  "OpenMontage flat-motion-graphics playbook"
- ],
- "bestFor": [
-  "rychlé tipy na sociální sítě",
-  "startup a launch",
-  "seznamy"
- ],
- "poorFit": [
-  "vážný dokument",
-  "prémiový produkt"
- ],
- "formats": [
-  "explainer",
-  "tutorial"
- ],
- "variants": {
-  "sky-spectrum": {
-   "palette": {
-    "bg": "#0B1D3A",
-    "accent": "#3B8BEB",
-    "accent2": "#F5A623",
-    "accent3": "#8B5CF6"
-   },
-   "texture": {
-    "base": "vertical-gradient zenit→horizont"
-   }
+  "id": "flat-neon",
+  "name": "Flat Neon",
+  "version": 2,
+  "kind": "2d",
+  "status": "approved",
+  "origin": "OpenMontage: styles/flat-motion-graphics.yaml + custom/sky-spectrum.yaml (jako varianta palety)",
+  "summary": "Energický plochý motion: tmavá břidlice, geometrické tvary, fialová a růžová s tyrkysovými záblesky, pružné nástupy s překmitem, rychlé tempo. Pro sociální sítě a launch.",
+  "references": [
+    "OpenMontage flat-motion-graphics playbook"
+  ],
+  "bestFor": [
+    "rychlé tipy na sociální sítě",
+    "startup a launch",
+    "seznamy"
+  ],
+  "poorFit": [
+    "vážný dokument",
+    "prémiový produkt"
+  ],
+  "formats": [
+    "explainer",
+    "tutorial"
+  ],
+  "variants": {
+    "sky-spectrum": {
+      "palette": {
+        "bg": "#0B1D3A",
+        "accent": "#3B8BEB",
+        "accent2": "#F5A623",
+        "accent3": "#8B5CF6"
+      },
+      "texture": {
+        "base": "vertical-gradient zenit→horizont"
+      }
+    }
+  },
+  "palette": {
+    "bg": "#0F172A",
+    "bgAlt": "#1E293B",
+    "surface": "#1E293B",
+    "ink": "#F8FAFC",
+    "inkMuted": "#94A3B8",
+    "accent": "#7C3AED",
+    "accent2": "#EC4899",
+    "accent3": "#06B6D4",
+    "line": "#334155"
+  },
+  "paletteRules": [
+    "max 4 barvy na snímku včetně pozadí",
+    "akcent fialový, růžová a tyrkysová jen jako záblesky"
+  ],
+  "type": {
+    "display": {
+      "family": "Space Grotesk",
+      "weight": 700,
+      "tracking": "-0.03em",
+      "lineHeight": 1.0,
+      "case": "sentence"
+    },
+    "body": {
+      "family": "Inter",
+      "weight": 400,
+      "lineHeight": 1.4
+    },
+    "label": {
+      "family": "Space Grotesk",
+      "weight": 700,
+      "tracking": "0.06em",
+      "case": "upper"
+    },
+    "mono": {
+      "family": "Fira Code",
+      "weight": 400
+    },
+    "scale9x16": {
+      "hero": 136,
+      "h1": 100,
+      "h2": 66,
+      "body": 42,
+      "label": 28,
+      "caption": 50
+    },
+    "scale16x9": {
+      "hero": 152,
+      "h1": 112,
+      "h2": 74,
+      "body": 42,
+      "label": 26,
+      "caption": 50
+    }
+  },
+  "layout": {
+    "grid": {
+      "cols": 6,
+      "gutter": 24
+    },
+    "margin9x16": 64,
+    "margin16x9": 110,
+    "safe9x16": {
+      "top": 160,
+      "bottom": 340,
+      "right": 140
+    },
+    "radius": {
+      "card": 12,
+      "pill": 999
+    },
+    "stroke": 2,
+    "shadow": "0 0 20px rgba(124,58,237,.3)"
+  },
+  "texture": {
+    "base": "flat",
+    "grain": {
+      "opacity": 0.03
+    },
+    "overlay": "geometric-shapes",
+    "vignette": 0.1
+  },
+  "motion": {
+    "easing": {
+      "enter": {
+        "name": "backOut",
+        "bezier": [
+          0.34,
+          1.56,
+          0.64,
+          1
+        ]
+      },
+      "exit": {
+        "name": "cubicIn",
+        "bezier": [
+          0.32,
+          0,
+          0.67,
+          0
+        ]
+      },
+      "move": {
+        "name": "cubicInOut",
+        "bezier": [
+          0.65,
+          0,
+          0.35,
+          1
+        ]
+      },
+      "emphasis": {
+        "name": "backOut",
+        "bezier": [
+          0.34,
+          1.56,
+          0.64,
+          1
+        ]
+      }
+    },
+    "springs": {
+      "enter": {
+        "damping": 10,
+        "stiffness": 80,
+        "mass": 1
+      }
+    },
+    "frames30": {
+      "enter": 10,
+      "exit": 8,
+      "hold": 16,
+      "stagger": 3,
+      "transition": 9,
+      "wordReveal": 3
+    },
+    "signatureMoves": [
+      "scale-up s překmitem 0.8→1.05→1",
+      "wipe barevným blokem",
+      "morph tvaru do dalšího",
+      "glitch záblesk na klíčovém slově",
+      "čísla počítají nahoru"
+    ],
+    "forbiddenMoves": [
+      "akvarel",
+      "papír",
+      "pomalé prolínání"
+    ],
+    "camera": "rychlé zoomy a wipe",
+    "idle": "tvary rotují pomalu v pozadí"
+  },
+  "transitions": {
+    "default": "wipeLeft",
+    "allowed": [
+      "wipeLeft",
+      "zoomIn",
+      "morph",
+      "hardCut"
+    ],
+    "frames": 9
+  },
+  "captions": {
+    "variant": "pill-word",
+    "maxWords": 2,
+    "font": "label"
+  },
+  "scenes": {
+    "recommended": [
+      "TitleBold",
+      "ShapeMorph",
+      "Stat",
+      "RankList",
+      "BarChart",
+      "KPIGrid"
+    ],
+    "forbidden": [
+      "PaperCollage",
+      "PaintedScene",
+      "Product3DHero"
+    ]
+  },
+  "assets": {
+    "icons": {
+      "set": "phosphor-fill",
+      "color": "palette"
+    },
+    "illustration": "plochá vektorová, geometrická (AI → vtracer)",
+    "photo": "duotone fialová/růžová",
+    "footageGradeCss": "saturate(1.2) contrast(1.1)"
+  },
+  "audio": {
+    "music": "lo-fi / elektronika s výrazným rytmem",
+    "sfx": [
+      "pop",
+      "whoosh",
+      "glitch"
+    ],
+    "vo": "energický, rychlejší"
+  },
+  "aiPromptSuffix": "flat vector illustration, bold geometric shapes, dark slate background #0F172A, violet #7C3AED and pink #EC4899 accents, no text",
+  "qa": {
+    "minContrastText": 4.5,
+    "minContrastLargeText": 3.0,
+    "maxAccentElementsPerFrame": 1,
+    "maxTextLines9x16": 3,
+    "maxTextLines16x9": 2,
+    "maxWordsOnScreen": 12,
+    "readingWordsPerSecond": 3.0,
+    "minSceneMs": 1800,
+    "maxStaticMs": 3500,
+    "glyphTest": "Příliš žluťoučký kůň úpěl ďábelské ódy – 1 234,5 % „uvozovky“"
+  },
+  "fps": 30,
+  "ratios": [
+    "9:16",
+    "16:9"
+  ],
+  "timing": {
+    "leadInMs": 150,
+    "tailMs": 600,
+    "minSceneMs": 1800
   }
- },
- "palette": {
-  "bg": "#0F172A",
-  "bgAlt": "#1E293B",
-  "surface": "#1E293B",
-  "ink": "#F8FAFC",
-  "inkMuted": "#94A3B8",
-  "accent": "#7C3AED",
-  "accent2": "#EC4899",
-  "accent3": "#06B6D4",
-  "line": "#334155"
- },
- "paletteRules": [
-  "max 4 barvy na snímku včetně pozadí",
-  "akcent fialový, růžová a tyrkysová jen jako záblesky"
- ],
- "type": {
-  "display": {
-   "family": "Space Grotesk",
-   "weight": 700,
-   "tracking": "-0.03em",
-   "lineHeight": 1.0,
-   "case": "sentence"
-  },
-  "body": {
-   "family": "Inter",
-   "weight": 400,
-   "lineHeight": 1.4
-  },
-  "label": {
-   "family": "Space Grotesk",
-   "weight": 700,
-   "tracking": "0.06em",
-   "case": "upper"
-  },
-  "mono": {
-   "family": "Fira Code",
-   "weight": 400
-  },
-  "scale9x16": {
-   "hero": 136,
-   "h1": 100,
-   "h2": 66,
-   "body": 42,
-   "label": 28,
-   "caption": 50
-  },
-  "scale16x9": {
-   "hero": 152,
-   "h1": 112,
-   "h2": 74,
-   "body": 42,
-   "label": 26,
-   "caption": 50
-  }
- },
- "layout": {
-  "grid": {
-   "cols": 6,
-   "gutter": 24
-  },
-  "margin9x16": 64,
-  "margin16x9": 110,
-  "safe9x16": {
-   "top": 160,
-   "bottom": 340,
-   "right": 140
-  },
-  "radius": {
-   "card": 12,
-   "pill": 999
-  },
-  "stroke": 2,
-  "shadow": "0 0 20px rgba(124,58,237,.3)"
- },
- "texture": {
-  "base": "flat",
-  "grain": {
-   "opacity": 0.03
-  },
-  "overlay": "geometric-shapes",
-  "vignette": 0.1
- },
- "motion": {
-  "easing": {
-   "enter": {
-    "name": "backOut",
-    "bezier": [
-     0.34,
-     1.56,
-     0.64,
-     1
-    ]
-   },
-   "exit": {
-    "name": "cubicIn",
-    "bezier": [
-     0.32,
-     0,
-     0.67,
-     0
-    ]
-   },
-   "move": {
-    "name": "cubicInOut",
-    "bezier": [
-     0.65,
-     0,
-     0.35,
-     1
-    ]
-   },
-   "emphasis": {
-    "name": "backOut",
-    "bezier": [
-     0.34,
-     1.56,
-     0.64,
-     1
-    ]
-   }
-  },
-  "springs": {
-   "enter": {
-    "damping": 10,
-    "stiffness": 80,
-    "mass": 1
-   }
-  },
-  "frames30": {
-   "enter": 10,
-   "exit": 8,
-   "hold": 16,
-   "stagger": 3,
-   "transition": 9,
-   "wordReveal": 3
-  },
-  "signatureMoves": [
-   "scale-up s překmitem 0.8→1.05→1",
-   "wipe barevným blokem",
-   "morph tvaru do dalšího",
-   "glitch záblesk na klíčovém slově",
-   "čísla počítají nahoru"
-  ],
-  "forbiddenMoves": [
-   "akvarel",
-   "papír",
-   "pomalé prolínání"
-  ],
-  "camera": "rychlé zoomy a wipe",
-  "idle": "tvary rotují pomalu v pozadí"
- },
- "transitions": {
-  "default": "wipeLeft",
-  "allowed": [
-   "wipeLeft",
-   "zoomIn",
-   "morph",
-   "hardCut"
-  ],
-  "frames": 9
- },
- "captions": {
-  "variant": "pill-word",
-  "maxWords": 2,
-  "font": "label"
- },
- "scenes": {
-  "recommended": [
-   "TitleBold",
-   "ShapeMorph",
-   "Stat",
-   "RankList",
-   "BarChart",
-   "KPIGrid"
-  ],
-  "forbidden": [
-   "PaperCollage",
-   "PaintedScene",
-   "Product3DHero"
-  ]
- },
- "assets": {
-  "icons": {
-   "set": "phosphor-fill",
-   "color": "palette"
-  },
-  "illustration": "plochá vektorová, geometrická (AI → vtracer)",
-  "photo": "duotone fialová/růžová",
-  "footageGradeCss": "saturate(1.2) contrast(1.1)"
- },
- "audio": {
-  "music": "lo-fi / elektronika s výrazným rytmem",
-  "sfx": [
-   "pop",
-   "whoosh",
-   "glitch"
-  ],
-  "vo": "energický, rychlejší"
- },
- "aiPromptSuffix": "flat vector illustration, bold geometric shapes, dark slate background #0F172A, violet #7C3AED and pink #EC4899 accents, no text",
- "qa": {
-  "minContrastText": 4.5,
-  "minContrastLargeText": 3.0,
-  "maxAccentElementsPerFrame": 1,
-  "maxTextLines9x16": 3,
-  "maxTextLines16x9": 2,
-  "maxWordsOnScreen": 12,
-  "readingWordsPerSecond": 3.0,
-  "minSceneMs": 1800,
-  "maxStaticMs": 3500,
-  "glyphTest": "Příliš žluťoučký kůň úpěl ďábelské ódy – 1 234,5 % „uvozovky“"
- },
- "fps": 30,
- "ratios": [
-  "9:16",
-  "16:9"
- ],
- "timing": {
-  "leadInMs": 150,
-  "tailMs": 600,
-  "minSceneMs": 1800
- }
 }

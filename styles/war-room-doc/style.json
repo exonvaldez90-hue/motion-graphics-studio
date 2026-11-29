@@ -1,288 +1,288 @@
 {
- "id": "war-room-doc",
- "name": "War Room Documentary",
- "version": 2,
- "kind": "2d",
- "status": "ready-for-build",
- "summary": "Dokumentární velitelský styl: taktické mapy na papírovém zrnu se sítí poledníků, barevně kódované vektory stran, radarové zaměřovače, archivní záběry s gradem, verzálkové prostrkané titulky, datumová razítka.",
- "references": [
-  "R1 (YouTube kipF5zoCGAk)"
- ],
- "bestFor": [
-  "historie",
-  "válka a konflikty",
-  "geopolitika",
-  "katastrofy",
-  "sport jako strategie"
- ],
- "poorFit": [
-  "lifestyle",
-  "tech tutoriály"
- ],
- "formats": [
-  "documentary",
-  "explainer"
- ],
- "palette": {
-  "bg": "#5C7B96",
-  "bgAlt": "#7A98B0",
-  "land": "#8FA37E",
-  "surface": "#1E2530",
-  "ink": "#E2E8F0",
-  "inkMuted": "#A9B4C2",
-  "accent": "#C82835",
-  "line": "#C9D3DD",
-  "sideA": "#C82835",
-  "sideB": "#223C5E",
-  "paper": "#D8CFB8"
- },
- "paletteRules": [
-  "sideA/sideB výhradně pro dvě strany konfliktu – nikdy dekorace",
-  "text vždy ink na tmavém podkladu nebo panelu surface 80 %",
-  "archiv černobílý nebo desaturovaný",
-  "accent = trasa, zaměřovač a zvýraznění; má stejný tón jako sideA, ale v jedné scéně se strany vždy rozlišují i popiskem"
- ],
- "type": {
-  "display": {
-   "family": "Barlow Condensed",
-   "weight": 600,
-   "tracking": "0.12em",
-   "lineHeight": 1.0,
-   "case": "upper"
+  "id": "war-room-doc",
+  "name": "War Room Documentary",
+  "version": 2,
+  "kind": "2d",
+  "status": "approved",
+  "summary": "Dokumentární velitelský styl: taktické mapy na papírovém zrnu se sítí poledníků, barevně kódované vektory stran, radarové zaměřovače, archivní záběry s gradem, verzálkové prostrkané titulky, datumová razítka.",
+  "references": [
+    "R1 (YouTube kipF5zoCGAk)"
+  ],
+  "bestFor": [
+    "historie",
+    "válka a konflikty",
+    "geopolitika",
+    "katastrofy",
+    "sport jako strategie"
+  ],
+  "poorFit": [
+    "lifestyle",
+    "tech tutoriály"
+  ],
+  "formats": [
+    "documentary",
+    "explainer"
+  ],
+  "palette": {
+    "bg": "#5C7B96",
+    "bgAlt": "#7A98B0",
+    "land": "#8FA37E",
+    "surface": "#1E2530",
+    "ink": "#E2E8F0",
+    "inkMuted": "#A9B4C2",
+    "accent": "#C82835",
+    "line": "#C9D3DD",
+    "sideA": "#C82835",
+    "sideB": "#223C5E",
+    "paper": "#D8CFB8"
   },
-  "body": {
-   "family": "Barlow",
-   "weight": 500,
-   "lineHeight": 1.3
+  "paletteRules": [
+    "sideA/sideB výhradně pro dvě strany konfliktu – nikdy dekorace",
+    "text vždy ink na tmavém podkladu nebo panelu surface 80 %",
+    "archiv černobílý nebo desaturovaný",
+    "accent = trasa, zaměřovač a zvýraznění; má stejný tón jako sideA, ale v jedné scéně se strany vždy rozlišují i popiskem"
+  ],
+  "type": {
+    "display": {
+      "family": "Barlow Condensed",
+      "weight": 600,
+      "tracking": "0.12em",
+      "lineHeight": 1.0,
+      "case": "upper"
+    },
+    "body": {
+      "family": "Barlow",
+      "weight": 500,
+      "lineHeight": 1.3
+    },
+    "label": {
+      "family": "IBM Plex Mono",
+      "weight": 500,
+      "tracking": "0.16em",
+      "case": "upper"
+    },
+    "mono": {
+      "family": "IBM Plex Mono",
+      "weight": 400
+    },
+    "scale9x16": {
+      "hero": 112,
+      "h1": 80,
+      "h2": 56,
+      "body": 36,
+      "label": 24,
+      "caption": 42
+    },
+    "scale16x9": {
+      "hero": 128,
+      "h1": 88,
+      "h2": 56,
+      "body": 34,
+      "label": 22,
+      "caption": 40
+    }
   },
-  "label": {
-   "family": "IBM Plex Mono",
-   "weight": 500,
-   "tracking": "0.16em",
-   "case": "upper"
+  "layout": {
+    "grid": {
+      "cols": 12,
+      "gutter": 20
+    },
+    "margin9x16": 64,
+    "margin16x9": 110,
+    "safe9x16": {
+      "top": 160,
+      "bottom": 340,
+      "right": 140
+    },
+    "radius": {
+      "card": 4,
+      "pill": 4,
+      "portrait": 999
+    },
+    "stroke": 2,
+    "shadow": "0 10px 24px rgba(0,0,0,.35)",
+    "lowerThird": {
+      "bar": "sideA nebo sideB 6 px vlevo",
+      "bg": "rgba(30,37,48,.85)"
+    }
   },
-  "mono": {
-   "family": "IBM Plex Mono",
-   "weight": 400
+  "texture": {
+    "base": "map",
+    "grain": {
+      "opacity": 0.1,
+      "scale": 1.4
+    },
+    "overlay": "latlong-grid",
+    "latlong": {
+      "stepDeg": 10,
+      "opacity": 0.18,
+      "dash": [
+        2,
+        6
+      ]
+    },
+    "paper": {
+      "multiply": "#D8CFB8",
+      "opacity": 0.25
+    },
+    "vignette": 0.35,
+    "scanlines": {
+      "enabledIn": [
+        "RadarHUD"
+      ],
+      "opacity": 0.05
+    }
   },
-  "scale9x16": {
-   "hero": 112,
-   "h1": 80,
-   "h2": 56,
-   "body": 36,
-   "label": 24,
-   "caption": 42
+  "motion": {
+    "easing": {
+      "enter": {
+        "name": "cubicOut",
+        "bezier": [
+          0.33,
+          1,
+          0.68,
+          1
+        ]
+      },
+      "exit": {
+        "name": "cubicIn",
+        "bezier": [
+          0.32,
+          0,
+          0.67,
+          0
+        ]
+      },
+      "move": {
+        "name": "quintInOut",
+        "bezier": [
+          0.83,
+          0,
+          0.17,
+          1
+        ]
+      },
+      "emphasis": {
+        "name": "quartOut",
+        "bezier": [
+          0.25,
+          1,
+          0.5,
+          1
+        ]
+      }
+    },
+    "springs": {
+      "enter": {
+        "damping": 200,
+        "stiffness": 90,
+        "mass": 1
+      },
+      "marker": {
+        "damping": 16,
+        "stiffness": 180,
+        "mass": 0.8
+      }
+    },
+    "frames30": {
+      "enter": 14,
+      "exit": 10,
+      "hold": 30,
+      "stagger": 5,
+      "transition": 15,
+      "routeDrawPerKm": 0.004
+    },
+    "signatureMoves": [
+      "kamera přeletí po mapě (d3-geo projekce, interpolace středu a měřítka, quintInOut 45–75 f)",
+      "vektor útoku se kreslí čárkovaně se šipkou na konci (DrawPath + dash offset)",
+      "radar sweep rotuje 1 otáčka / 3 s nad cílem, kruhy pulzují",
+      "portrét v kruhovém rámu se stranovou barvou + popisková linka k jednotce",
+      "datumové razítko v rotujícím kruhovém prstenci",
+      "ikony lodí/letadel shora se stínem, 2,5D paralaxa"
+    ],
+    "forbiddenMoves": [
+      "hravé bounce",
+      "neon",
+      "emoji"
+    ],
+    "camera": "pomalé pojezdy po mapě; archiv s jemným Ken Burns 1.0→1.06",
+    "idle": "radar, pulz kruhů, drift mraků 0.3 px/f"
   },
-  "scale16x9": {
-   "hero": 128,
-   "h1": 88,
-   "h2": 56,
-   "body": 34,
-   "label": 22,
-   "caption": 40
+  "transitions": {
+    "default": "mapFly",
+    "allowed": [
+      "mapFly",
+      "dissolve",
+      "hardCut",
+      "filmBurn"
+    ],
+    "frames": 15
+  },
+  "captions": {
+    "variant": "lower-sentence",
+    "maxWords": 8,
+    "font": "body",
+    "extra": "datum a místo jako label v razítku vlevo nahoře"
+  },
+  "scenes": {
+    "recommended": [
+      "MapFly",
+      "MapRoute",
+      "RadarHUD",
+      "PortraitCallout",
+      "DateStamp",
+      "ArchiveFootage",
+      "ForceCompare",
+      "Timeline",
+      "LowerThird"
+    ],
+    "forbidden": [
+      "PixelMascot",
+      "GlassToggleList",
+      "CosmicScene"
+    ]
+  },
+  "assets": {
+    "icons": {
+      "set": "vlastní SVG siluety shora (lodě, letadla, tanky) + game-icons.net (CC BY 3.0, uvést autora)",
+      "color": "sideA/sideB"
+    },
+    "illustration": "žádná kreslená; mapy + archiv + siluety",
+    "photo": "archiv: Wikimedia Commons, NARA, LoC, Imperial War Museums (pozor na licence), kruhové portréty",
+    "footageGradeCss": "grayscale(1) contrast(1.15) brightness(0.95)",
+    "map": "Natural Earth 1:10m/1:50m (public domain), d3-geo; pevnina land, moře bg, pobřeží 1 px line"
+  },
+  "audio": {
+    "music": "orchestrální napětí, perkuse, žestě 80–100 BPM",
+    "sfx": [
+      "radar ping",
+      "telegraf/teletype",
+      "vzdálená exploze tlumená",
+      "papír mapy"
+    ],
+    "vo": "hluboký, autoritativní, odměřený (stability 0.65, style 0.15)"
+  },
+  "aiPromptSuffix": "1940s archival documentary photograph, black and white, film grain, authentic period details, no text, no modern objects",
+  "qa": {
+    "minContrastText": 4.5,
+    "minContrastLargeText": 3.0,
+    "maxAccentElementsPerFrame": 1,
+    "maxTextLines9x16": 3,
+    "maxTextLines16x9": 2,
+    "maxWordsOnScreen": 12,
+    "readingWordsPerSecond": 3.0,
+    "minSceneMs": 2200,
+    "maxStaticMs": 3500,
+    "glyphTest": "Příliš žluťoučký kůň úpěl ďábelské ódy – 1 234,5 % „uvozovky“"
+  },
+  "fps": 30,
+  "ratios": [
+    "9:16",
+    "16:9"
+  ],
+  "timing": {
+    "leadInMs": 150,
+    "tailMs": 600,
+    "minSceneMs": 2200
   }
- },
- "layout": {
-  "grid": {
-   "cols": 12,
-   "gutter": 20
-  },
-  "margin9x16": 64,
-  "margin16x9": 110,
-  "safe9x16": {
-   "top": 160,
-   "bottom": 340,
-   "right": 140
-  },
-  "radius": {
-   "card": 4,
-   "pill": 4,
-   "portrait": 999
-  },
-  "stroke": 2,
-  "shadow": "0 10px 24px rgba(0,0,0,.35)",
-  "lowerThird": {
-   "bar": "sideA nebo sideB 6 px vlevo",
-   "bg": "rgba(30,37,48,.85)"
-  }
- },
- "texture": {
-  "base": "map",
-  "grain": {
-   "opacity": 0.1,
-   "scale": 1.4
-  },
-  "overlay": "latlong-grid",
-  "latlong": {
-   "stepDeg": 10,
-   "opacity": 0.18,
-   "dash": [
-    2,
-    6
-   ]
-  },
-  "paper": {
-   "multiply": "#D8CFB8",
-   "opacity": 0.25
-  },
-  "vignette": 0.35,
-  "scanlines": {
-   "enabledIn": [
-    "RadarHUD"
-   ],
-   "opacity": 0.05
-  }
- },
- "motion": {
-  "easing": {
-   "enter": {
-    "name": "cubicOut",
-    "bezier": [
-     0.33,
-     1,
-     0.68,
-     1
-    ]
-   },
-   "exit": {
-    "name": "cubicIn",
-    "bezier": [
-     0.32,
-     0,
-     0.67,
-     0
-    ]
-   },
-   "move": {
-    "name": "quintInOut",
-    "bezier": [
-     0.83,
-     0,
-     0.17,
-     1
-    ]
-   },
-   "emphasis": {
-    "name": "quartOut",
-    "bezier": [
-     0.25,
-     1,
-     0.5,
-     1
-    ]
-   }
-  },
-  "springs": {
-   "enter": {
-    "damping": 200,
-    "stiffness": 90,
-    "mass": 1
-   },
-   "marker": {
-    "damping": 16,
-    "stiffness": 180,
-    "mass": 0.8
-   }
-  },
-  "frames30": {
-   "enter": 14,
-   "exit": 10,
-   "hold": 30,
-   "stagger": 5,
-   "transition": 15,
-   "routeDrawPerKm": 0.004
-  },
-  "signatureMoves": [
-   "kamera přeletí po mapě (d3-geo projekce, interpolace středu a měřítka, quintInOut 45–75 f)",
-   "vektor útoku se kreslí čárkovaně se šipkou na konci (DrawPath + dash offset)",
-   "radar sweep rotuje 1 otáčka / 3 s nad cílem, kruhy pulzují",
-   "portrét v kruhovém rámu se stranovou barvou + popisková linka k jednotce",
-   "datumové razítko v rotujícím kruhovém prstenci",
-   "ikony lodí/letadel shora se stínem, 2,5D paralaxa"
-  ],
-  "forbiddenMoves": [
-   "hravé bounce",
-   "neon",
-   "emoji"
-  ],
-  "camera": "pomalé pojezdy po mapě; archiv s jemným Ken Burns 1.0→1.06",
-  "idle": "radar, pulz kruhů, drift mraků 0.3 px/f"
- },
- "transitions": {
-  "default": "mapFly",
-  "allowed": [
-   "mapFly",
-   "dissolve",
-   "hardCut",
-   "filmBurn"
-  ],
-  "frames": 15
- },
- "captions": {
-  "variant": "lower-sentence",
-  "maxWords": 8,
-  "font": "body",
-  "extra": "datum a místo jako label v razítku vlevo nahoře"
- },
- "scenes": {
-  "recommended": [
-   "MapFly",
-   "MapRoute",
-   "RadarHUD",
-   "PortraitCallout",
-   "DateStamp",
-   "ArchiveFootage",
-   "ForceCompare",
-   "Timeline",
-   "LowerThird"
-  ],
-  "forbidden": [
-   "PixelMascot",
-   "GlassToggleList",
-   "CosmicScene"
-  ]
- },
- "assets": {
-  "icons": {
-   "set": "vlastní SVG siluety shora (lodě, letadla, tanky) + game-icons.net (CC BY 3.0, uvést autora)",
-   "color": "sideA/sideB"
-  },
-  "illustration": "žádná kreslená; mapy + archiv + siluety",
-  "photo": "archiv: Wikimedia Commons, NARA, LoC, Imperial War Museums (pozor na licence), kruhové portréty",
-  "footageGradeCss": "grayscale(1) contrast(1.15) brightness(0.95)",
-  "map": "Natural Earth 1:10m/1:50m (public domain), d3-geo; pevnina land, moře bg, pobřeží 1 px line"
- },
- "audio": {
-  "music": "orchestrální napětí, perkuse, žestě 80–100 BPM",
-  "sfx": [
-   "radar ping",
-   "telegraf/teletype",
-   "vzdálená exploze tlumená",
-   "papír mapy"
-  ],
-  "vo": "hluboký, autoritativní, odměřený (stability 0.65, style 0.15)"
- },
- "aiPromptSuffix": "1940s archival documentary photograph, black and white, film grain, authentic period details, no text, no modern objects",
- "qa": {
-  "minContrastText": 4.5,
-  "minContrastLargeText": 3.0,
-  "maxAccentElementsPerFrame": 1,
-  "maxTextLines9x16": 3,
-  "maxTextLines16x9": 2,
-  "maxWordsOnScreen": 12,
-  "readingWordsPerSecond": 3.0,
-  "minSceneMs": 2200,
-  "maxStaticMs": 3500,
-  "glyphTest": "Příliš žluťoučký kůň úpěl ďábelské ódy – 1 234,5 % „uvozovky“"
- },
- "fps": 30,
- "ratios": [
-  "9:16",
-  "16:9"
- ],
- "timing": {
-  "leadInMs": 150,
-  "tailMs": 600,
-  "minSceneMs": 2200
- }
 }

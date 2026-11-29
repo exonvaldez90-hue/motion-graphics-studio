@@ -1,267 +1,267 @@
 {
- "id": "kurzgesagt-inspired",
- "name": "Kosmo Flat (vektorový vědecký)",
- "version": 2,
- "kind": "2d",
- "status": "ready-for-build",
- "summary": "Plochý vektor na tmavě modrém, sytá komplementární paleta, zaoblené geometrické tvary, měkké světlo a záře, nekonečná kamera mezi scénami, vše jemně dýchá. Vlastní postavy, nikdy kopie cizích.",
- "references": [
-  "žánr: vědecké animované explainery; vlastní ilustrace"
- ],
- "bestFor": [
-  "věda",
-  "vesmír",
-  "biologie",
-  "abstraktní koncepty",
-  "explainer bez mluvčího"
- ],
- "poorFit": [
-  "zprávy s reálnými lidmi",
-  "UI tutoriály"
- ],
- "formats": [
-  "explainer"
- ],
- "palette": {
-  "bg": "#0E1A3A",
-  "bgAlt": "#172656",
-  "surface": "#22336B",
-  "ink": "#FFFFFF",
-  "inkMuted": "#AFC0E8",
-  "line": "#3A4F8F",
-  "accent": "#FFB13B",
-  "accent2": "#FF5E7E",
-  "cool": "#3FD0C9",
-  "green": "#7ED957"
- },
- "paletteRules": [
-  "každý objekt = 3 tóny téže barvy (stín, základ, světlo) – žádné obrysy",
-  "teplé objekty na studeném pozadí",
-  "záře jen u světelných zdrojů (hvězdy, buňky, energie)"
- ],
- "type": {
-  "display": {
-   "family": "Nunito",
-   "weight": 900,
-   "tracking": "0",
-   "lineHeight": 1.05,
-   "case": "sentence"
+  "id": "kurzgesagt-inspired",
+  "name": "Kosmo Flat (vektorový vědecký)",
+  "version": 2,
+  "kind": "2d",
+  "status": "approved",
+  "summary": "Plochý vektor na tmavě modrém, sytá komplementární paleta, zaoblené geometrické tvary, měkké světlo a záře, nekonečná kamera mezi scénami, vše jemně dýchá. Vlastní postavy, nikdy kopie cizích.",
+  "references": [
+    "žánr: vědecké animované explainery; vlastní ilustrace"
+  ],
+  "bestFor": [
+    "věda",
+    "vesmír",
+    "biologie",
+    "abstraktní koncepty",
+    "explainer bez mluvčího"
+  ],
+  "poorFit": [
+    "zprávy s reálnými lidmi",
+    "UI tutoriály"
+  ],
+  "formats": [
+    "explainer"
+  ],
+  "palette": {
+    "bg": "#0E1A3A",
+    "bgAlt": "#172656",
+    "surface": "#22336B",
+    "ink": "#FFFFFF",
+    "inkMuted": "#AFC0E8",
+    "line": "#3A4F8F",
+    "accent": "#FFB13B",
+    "accent2": "#FF5E7E",
+    "cool": "#3FD0C9",
+    "green": "#7ED957"
   },
-  "body": {
-   "family": "Nunito",
-   "weight": 700,
-   "lineHeight": 1.25
+  "paletteRules": [
+    "každý objekt = 3 tóny téže barvy (stín, základ, světlo) – žádné obrysy",
+    "teplé objekty na studeném pozadí",
+    "záře jen u světelných zdrojů (hvězdy, buňky, energie)"
+  ],
+  "type": {
+    "display": {
+      "family": "Nunito",
+      "weight": 900,
+      "tracking": "0",
+      "lineHeight": 1.05,
+      "case": "sentence"
+    },
+    "body": {
+      "family": "Nunito",
+      "weight": 700,
+      "lineHeight": 1.25
+    },
+    "label": {
+      "family": "Nunito",
+      "weight": 800,
+      "tracking": "0.04em",
+      "case": "upper"
+    },
+    "mono": {
+      "family": "JetBrains Mono",
+      "weight": 500
+    },
+    "scale9x16": {
+      "hero": 120,
+      "h1": 84,
+      "h2": 60,
+      "body": 40,
+      "label": 28,
+      "caption": 48
+    },
+    "scale16x9": {
+      "hero": 130,
+      "h1": 96,
+      "h2": 64,
+      "body": 40,
+      "label": 26,
+      "caption": 46
+    }
   },
-  "label": {
-   "family": "Nunito",
-   "weight": 800,
-   "tracking": "0.04em",
-   "case": "upper"
+  "layout": {
+    "grid": {
+      "cols": 8,
+      "gutter": 24
+    },
+    "margin9x16": 72,
+    "margin16x9": 120,
+    "safe9x16": {
+      "top": 160,
+      "bottom": 340,
+      "right": 140
+    },
+    "radius": {
+      "card": 32,
+      "pill": 999
+    },
+    "stroke": 0,
+    "shadow": "none (stín = tmavší tón tvaru, posun 8 px dolů)"
   },
-  "mono": {
-   "family": "JetBrains Mono",
-   "weight": 500
+  "texture": {
+    "base": "deep-gradient",
+    "gradient": {
+      "from": "#172656",
+      "to": "#0B1430",
+      "angle": 180
+    },
+    "grain": {
+      "opacity": 0.04,
+      "scale": 1.0
+    },
+    "overlay": "stars",
+    "stars": {
+      "count": 120,
+      "twinkle": true
+    },
+    "vignette": 0.25,
+    "glow": {
+      "blur": 40,
+      "opacity": 0.55
+    }
   },
-  "scale9x16": {
-   "hero": 120,
-   "h1": 84,
-   "h2": 60,
-   "body": 40,
-   "label": 28,
-   "caption": 48
+  "motion": {
+    "easing": {
+      "enter": {
+        "name": "backOut",
+        "bezier": [
+          0.34,
+          1.56,
+          0.64,
+          1
+        ]
+      },
+      "exit": {
+        "name": "cubicIn",
+        "bezier": [
+          0.32,
+          0,
+          0.67,
+          0
+        ]
+      },
+      "move": {
+        "name": "sineInOut",
+        "bezier": [
+          0.37,
+          0,
+          0.63,
+          1
+        ]
+      },
+      "emphasis": {
+        "name": "backOut",
+        "bezier": [
+          0.34,
+          1.56,
+          0.64,
+          1
+        ]
+      }
+    },
+    "springs": {
+      "enter": {
+        "damping": 12,
+        "stiffness": 120,
+        "mass": 1
+      },
+      "wobble": {
+        "damping": 8,
+        "stiffness": 90,
+        "mass": 0.7
+      }
+    },
+    "frames30": {
+      "enter": 16,
+      "exit": 10,
+      "hold": 20,
+      "stagger": 3,
+      "transition": 24
+    },
+    "signatureMoves": [
+      "tvar 'vyroste' ze středu se squash & stretch (scaleY 0.8→1.1→1)",
+      "kamera plynule letí z jedné scény do další (zoom do objektu = nová scéna)",
+      "paralaxa 3–4 vrstev při pojezdu",
+      "sekundární animace: částice, mrkající hvězdy, pulz světla",
+      "postavy mrkají a dýchají (idle cyklus 3 s)"
+    ],
+    "forbiddenMoves": [
+      "tvrdý střih uprostřed myšlenky",
+      "fotky",
+      "rovné lineární pohyby"
+    ],
+    "camera": "neustálý pomalý drift + zoom-through mezi scénami",
+    "idle": "vše dýchá: scale 1±0.015, 3 s; částice"
   },
-  "scale16x9": {
-   "hero": 130,
-   "h1": 96,
-   "h2": 64,
-   "body": 40,
-   "label": 26,
-   "caption": 46
+  "transitions": {
+    "default": "zoomThrough",
+    "allowed": [
+      "zoomThrough",
+      "pan",
+      "circleIris"
+    ],
+    "frames": 24
+  },
+  "captions": {
+    "variant": "lower-sentence",
+    "maxWords": 6,
+    "font": "body"
+  },
+  "scenes": {
+    "recommended": [
+      "CosmicScene",
+      "ScaleCompare",
+      "ProcessFlow",
+      "CharacterExplain",
+      "Stat",
+      "Timeline",
+      "PlanetIntro"
+    ],
+    "forbidden": [
+      "UIMock",
+      "PhotoCutout",
+      "DocumentZoom"
+    ]
+  },
+  "assets": {
+    "icons": {
+      "set": "vlastní SVG tvary (generované z primitiv)",
+      "fallback": "phosphor duotone přebarvené na paletu"
+    },
+    "illustration": "SVG kreslené v kódu z primitiv (kruh, zaoblený obdélník, kapka) + Lottie z LottieFiles přebarvené na paletu; AI obrázky jen jako podklad pro trasování (vtracer) do SVG",
+    "photo": "nepoužívat",
+    "map": "zjednodušená zeměkoule z world-atlas 110m, plochá výplň, bez hranic"
+  },
+  "audio": {
+    "music": "ambientní syntezátory, zvonky, 80–95 BPM, vzestupné akordy u odhalení",
+    "sfx": [
+      "měkký 'bloop' při vyrůstání tvaru",
+      "whoosh u zoom-through",
+      "třpyt u hvězd"
+    ],
+    "vo": "zvědavý, přátelský, srozumitelný (stability 0.5, style 0.3)"
+  },
+  "aiPromptSuffix": "flat vector illustration, rounded geometric shapes, no outlines, three-tone cel shading, deep navy background, saturated warm accents, soft glow, clean, original character design, no text",
+  "qa": {
+    "minContrastText": 4.5,
+    "minContrastLargeText": 3.0,
+    "maxAccentElementsPerFrame": 1,
+    "maxTextLines9x16": 3,
+    "maxTextLines16x9": 2,
+    "maxWordsOnScreen": 12,
+    "readingWordsPerSecond": 3.0,
+    "minSceneMs": 1800,
+    "maxStaticMs": 3500,
+    "glyphTest": "Příliš žluťoučký kůň úpěl ďábelské ódy – 1 234,5 % „uvozovky“"
+  },
+  "fps": 30,
+  "ratios": [
+    "9:16",
+    "16:9"
+  ],
+  "timing": {
+    "leadInMs": 150,
+    "tailMs": 600,
+    "minSceneMs": 1800
   }
- },
- "layout": {
-  "grid": {
-   "cols": 8,
-   "gutter": 24
-  },
-  "margin9x16": 72,
-  "margin16x9": 120,
-  "safe9x16": {
-   "top": 160,
-   "bottom": 340,
-   "right": 140
-  },
-  "radius": {
-   "card": 32,
-   "pill": 999
-  },
-  "stroke": 0,
-  "shadow": "none (stín = tmavší tón tvaru, posun 8 px dolů)"
- },
- "texture": {
-  "base": "deep-gradient",
-  "gradient": {
-   "from": "#172656",
-   "to": "#0B1430",
-   "angle": 180
-  },
-  "grain": {
-   "opacity": 0.04,
-   "scale": 1.0
-  },
-  "overlay": "stars",
-  "stars": {
-   "count": 120,
-   "twinkle": true
-  },
-  "vignette": 0.25,
-  "glow": {
-   "blur": 40,
-   "opacity": 0.55
-  }
- },
- "motion": {
-  "easing": {
-   "enter": {
-    "name": "backOut",
-    "bezier": [
-     0.34,
-     1.56,
-     0.64,
-     1
-    ]
-   },
-   "exit": {
-    "name": "cubicIn",
-    "bezier": [
-     0.32,
-     0,
-     0.67,
-     0
-    ]
-   },
-   "move": {
-    "name": "sineInOut",
-    "bezier": [
-     0.37,
-     0,
-     0.63,
-     1
-    ]
-   },
-   "emphasis": {
-    "name": "backOut",
-    "bezier": [
-     0.34,
-     1.56,
-     0.64,
-     1
-    ]
-   }
-  },
-  "springs": {
-   "enter": {
-    "damping": 12,
-    "stiffness": 120,
-    "mass": 1
-   },
-   "wobble": {
-    "damping": 8,
-    "stiffness": 90,
-    "mass": 0.7
-   }
-  },
-  "frames30": {
-   "enter": 16,
-   "exit": 10,
-   "hold": 20,
-   "stagger": 3,
-   "transition": 24
-  },
-  "signatureMoves": [
-   "tvar 'vyroste' ze středu se squash & stretch (scaleY 0.8→1.1→1)",
-   "kamera plynule letí z jedné scény do další (zoom do objektu = nová scéna)",
-   "paralaxa 3–4 vrstev při pojezdu",
-   "sekundární animace: částice, mrkající hvězdy, pulz světla",
-   "postavy mrkají a dýchají (idle cyklus 3 s)"
-  ],
-  "forbiddenMoves": [
-   "tvrdý střih uprostřed myšlenky",
-   "fotky",
-   "rovné lineární pohyby"
-  ],
-  "camera": "neustálý pomalý drift + zoom-through mezi scénami",
-  "idle": "vše dýchá: scale 1±0.015, 3 s; částice"
- },
- "transitions": {
-  "default": "zoomThrough",
-  "allowed": [
-   "zoomThrough",
-   "pan",
-   "circleIris"
-  ],
-  "frames": 24
- },
- "captions": {
-  "variant": "lower-sentence",
-  "maxWords": 6,
-  "font": "body"
- },
- "scenes": {
-  "recommended": [
-   "CosmicScene",
-   "ScaleCompare",
-   "ProcessFlow",
-   "CharacterExplain",
-   "Stat",
-   "Timeline",
-   "PlanetIntro"
-  ],
-  "forbidden": [
-   "UIMock",
-   "PhotoCutout",
-   "DocumentZoom"
-  ]
- },
- "assets": {
-  "icons": {
-   "set": "vlastní SVG tvary (generované z primitiv)",
-   "fallback": "phosphor duotone přebarvené na paletu"
-  },
-  "illustration": "SVG kreslené v kódu z primitiv (kruh, zaoblený obdélník, kapka) + Lottie z LottieFiles přebarvené na paletu; AI obrázky jen jako podklad pro trasování (vtracer) do SVG",
-  "photo": "nepoužívat",
-  "map": "zjednodušená zeměkoule z world-atlas 110m, plochá výplň, bez hranic"
- },
- "audio": {
-  "music": "ambientní syntezátory, zvonky, 80–95 BPM, vzestupné akordy u odhalení",
-  "sfx": [
-   "měkký 'bloop' při vyrůstání tvaru",
-   "whoosh u zoom-through",
-   "třpyt u hvězd"
-  ],
-  "vo": "zvědavý, přátelský, srozumitelný (stability 0.5, style 0.3)"
- },
- "aiPromptSuffix": "flat vector illustration, rounded geometric shapes, no outlines, three-tone cel shading, deep navy background, saturated warm accents, soft glow, clean, original character design, no text",
- "qa": {
-  "minContrastText": 4.5,
-  "minContrastLargeText": 3.0,
-  "maxAccentElementsPerFrame": 1,
-  "maxTextLines9x16": 3,
-  "maxTextLines16x9": 2,
-  "maxWordsOnScreen": 12,
-  "readingWordsPerSecond": 3.0,
-  "minSceneMs": 1800,
-  "maxStaticMs": 3500,
-  "glyphTest": "Příliš žluťoučký kůň úpěl ďábelské ódy – 1 234,5 % „uvozovky“"
- },
- "fps": 30,
- "ratios": [
-  "9:16",
-  "16:9"
- ],
- "timing": {
-  "leadInMs": 150,
-  "tailMs": 600,
-  "minSceneMs": 1800
- }
 }

@@ -1,280 +1,280 @@
 {
- "id": "neo-brutal",
- "name": "Neo-Brutal Sketchbook",
- "version": 2,
- "kind": "2d",
- "status": "ready-for-build",
- "summary": "Krémový rastrový papír, černé obrysy 2 px s tvrdým posunutým stínem, oranžový akcent, mono popisky '//', záložky, pixel maskot, karaoke titulky v bílé pilulce.",
- "references": [
-  "R5 (FB reel 984381514279962)"
- ],
- "bestFor": [
-  "workflow a systémy",
-  "tvorba obsahu",
-  "produktivita",
-  "osobní značka s humorem"
- ],
- "poorFit": [
-  "vážný dokument",
-  "luxus"
- ],
- "formats": [
-  "explainer",
-  "tutorial"
- ],
- "palette": {
-  "bg": "#F3EEE3",
-  "bgAlt": "#EAE3D3",
-  "surface": "#FFFDF8",
-  "ink": "#111111",
-  "inkMuted": "#8C8A84",
-  "line": "#111111",
-  "accent": "#F0531C",
-  "accentSoft": "#FFD9C7",
-  "ok": "#2FA84F"
- },
- "paletteRules": [
-  "všechny plochy mají obrys ink 2 px",
-  "stín vždy tvrdý: 5 px vpravo, 5 px dolů, ink, bez rozmazání",
-  "accent jen na aktivní záložce, čísle a jednom tlačítku"
- ],
- "type": {
-  "display": {
-   "family": "Space Grotesk",
-   "weight": 700,
-   "tracking": "-0.03em",
-   "lineHeight": 1.0,
-   "case": "lower"
+  "id": "neo-brutal",
+  "name": "Neo-Brutal Sketchbook",
+  "version": 2,
+  "kind": "2d",
+  "status": "approved",
+  "summary": "Krémový rastrový papír, černé obrysy 2 px s tvrdým posunutým stínem, oranžový akcent, mono popisky '//', záložky, pixel maskot, karaoke titulky v bílé pilulce.",
+  "references": [
+    "R5 (FB reel 984381514279962)"
+  ],
+  "bestFor": [
+    "workflow a systémy",
+    "tvorba obsahu",
+    "produktivita",
+    "osobní značka s humorem"
+  ],
+  "poorFit": [
+    "vážný dokument",
+    "luxus"
+  ],
+  "formats": [
+    "explainer",
+    "tutorial"
+  ],
+  "palette": {
+    "bg": "#F3EEE3",
+    "bgAlt": "#EAE3D3",
+    "surface": "#FFFDF8",
+    "ink": "#111111",
+    "inkMuted": "#8C8A84",
+    "line": "#111111",
+    "accent": "#F0531C",
+    "accentSoft": "#FFD9C7",
+    "ok": "#2FA84F"
   },
-  "displayAccent": {
-   "family": "Fraunces",
-   "style": "italic",
-   "weight": 600,
-   "color": "accent"
+  "paletteRules": [
+    "všechny plochy mají obrys ink 2 px",
+    "stín vždy tvrdý: 5 px vpravo, 5 px dolů, ink, bez rozmazání",
+    "accent jen na aktivní záložce, čísle a jednom tlačítku"
+  ],
+  "type": {
+    "display": {
+      "family": "Space Grotesk",
+      "weight": 700,
+      "tracking": "-0.03em",
+      "lineHeight": 1.0,
+      "case": "lower"
+    },
+    "displayAccent": {
+      "family": "Fraunces",
+      "style": "italic",
+      "weight": 600,
+      "color": "accent"
+    },
+    "body": {
+      "family": "Space Grotesk",
+      "weight": 500,
+      "lineHeight": 1.25
+    },
+    "label": {
+      "family": "Space Mono",
+      "weight": 700,
+      "tracking": "0.02em",
+      "case": "lower",
+      "prefix": "// "
+    },
+    "mono": {
+      "family": "Space Mono",
+      "weight": 400
+    },
+    "scale9x16": {
+      "hero": 124,
+      "h1": 88,
+      "h2": 56,
+      "body": 36,
+      "label": 24,
+      "caption": 52
+    },
+    "scale16x9": {
+      "hero": 136,
+      "h1": 96,
+      "h2": 60,
+      "body": 36,
+      "label": 22,
+      "caption": 50
+    }
   },
-  "body": {
-   "family": "Space Grotesk",
-   "weight": 500,
-   "lineHeight": 1.25
+  "layout": {
+    "grid": {
+      "cols": 6,
+      "gutter": 20
+    },
+    "margin9x16": 56,
+    "margin16x9": 100,
+    "safe9x16": {
+      "top": 160,
+      "bottom": 340,
+      "right": 140
+    },
+    "split": {
+      "ratio": 0.5,
+      "seam": "caption-pill"
+    },
+    "radius": {
+      "card": 14,
+      "pill": 999,
+      "tab": 10
+    },
+    "stroke": 2,
+    "shadow": "5px 5px 0 #111111",
+    "tabs": true
   },
-  "label": {
-   "family": "Space Mono",
-   "weight": 700,
-   "tracking": "0.02em",
-   "case": "lower",
-   "prefix": "// "
+  "texture": {
+    "base": "paper",
+    "paper": {
+      "color": "#F3EEE3"
+    },
+    "overlay": "halftone-dots",
+    "halftone": {
+      "dotPx": 2.2,
+      "spacing": 7,
+      "opacity": 0.18
+    },
+    "grain": {
+      "opacity": 0.05,
+      "scale": 1.0
+    },
+    "vignette": 0
   },
-  "mono": {
-   "family": "Space Mono",
-   "weight": 400
+  "motion": {
+    "easing": {
+      "enter": {
+        "name": "backOut",
+        "bezier": [
+          0.34,
+          1.56,
+          0.64,
+          1
+        ]
+      },
+      "exit": {
+        "name": "cubicIn",
+        "bezier": [
+          0.32,
+          0,
+          0.67,
+          0
+        ]
+      },
+      "move": {
+        "name": "cubicInOut",
+        "bezier": [
+          0.65,
+          0,
+          0.35,
+          1
+        ]
+      },
+      "emphasis": {
+        "name": "backOut",
+        "bezier": [
+          0.34,
+          1.56,
+          0.64,
+          1
+        ]
+      }
+    },
+    "springs": {
+      "enter": {
+        "damping": 13,
+        "stiffness": 220,
+        "mass": 0.7
+      },
+      "tab": {
+        "damping": 20,
+        "stiffness": 300,
+        "mass": 0.6
+      }
+    },
+    "frames30": {
+      "enter": 10,
+      "exit": 7,
+      "hold": 18,
+      "stagger": 3,
+      "transition": 10,
+      "typePerChar": 1.2
+    },
+    "signatureMoves": [
+      "karta dopadne: y -40→0 a stín 0→5 px (jako by dosedla na papír)",
+      "záložka se přepne: aktivní vyjede nahoru 6 px a zbarví se akcentem",
+      "text se píše psacím strojem v mono",
+      "pixel maskot poskakuje na 8 fps (step easing)",
+      "zaškrtnutí ✓ v kruhu vyskočí s overshoot"
+    ],
+    "forbiddenMoves": [
+      "měkké stíny",
+      "rozostření",
+      "gradienty",
+      "sklo"
+    ],
+    "camera": "statická; skoky (cut) místo pojezdů",
+    "idle": "maskot 2 snímky na 0.5 s; kurzor bliká"
   },
-  "scale9x16": {
-   "hero": 124,
-   "h1": 88,
-   "h2": 56,
-   "body": 36,
-   "label": 24,
-   "caption": 52
+  "transitions": {
+    "default": "hardCut",
+    "allowed": [
+      "hardCut",
+      "slideStack",
+      "tabSwitch"
+    ],
+    "frames": 8
   },
-  "scale16x9": {
-   "hero": 136,
-   "h1": 96,
-   "h2": 60,
-   "body": 36,
-   "label": 22,
-   "caption": 50
+  "captions": {
+    "variant": "karaoke-pill",
+    "maxWords": 2,
+    "font": "display",
+    "extra": "bílá pilulka s obrysem 2 px, aktuální slovo ink, další slovo inkMuted"
+  },
+  "scenes": {
+    "recommended": [
+      "TabPanel",
+      "CardGrid",
+      "WeekCalendar",
+      "TerminalPrompt",
+      "Checklist",
+      "StatSerif",
+      "PixelMascot",
+      "ThumbnailWall"
+    ],
+    "forbidden": [
+      "PerspectiveStage",
+      "CosmicScene",
+      "DocumentZoom"
+    ]
+  },
+  "assets": {
+    "icons": {
+      "set": "tabler",
+      "stroke": 2,
+      "color": "ink"
+    },
+    "illustration": "pixel-art (8×8 až 32×32 mřížka) kreslená v kódu nebo z Kenney.nl assetů; obrysové doodly",
+    "photo": "v kartě s obrysem 2 px a tvrdým stínem",
+    "footageGradeCss": "contrast(1.05) saturate(1.0)"
+  },
+  "audio": {
+    "music": "lo-fi / indie elektronika 95–105 BPM, hravá",
+    "sfx": [
+      "klik tlačítka",
+      "psací stroj",
+      "8-bit 'blip' u maskota",
+      "'pop' u checkmarku"
+    ],
+    "vo": "osobní, rychlý, s úsměvem (stability 0.4, style 0.4)"
+  },
+  "aiPromptSuffix": "flat illustration with thick black outlines, hard offset shadow, cream paper background with halftone dots, single orange accent, playful neo-brutalist graphic design, no text",
+  "qa": {
+    "minContrastText": 4.5,
+    "minContrastLargeText": 3.0,
+    "maxAccentElementsPerFrame": 1,
+    "maxTextLines9x16": 3,
+    "maxTextLines16x9": 2,
+    "maxWordsOnScreen": 12,
+    "readingWordsPerSecond": 3.0,
+    "minSceneMs": 1500,
+    "maxStaticMs": 3500,
+    "glyphTest": "Příliš žluťoučký kůň úpěl ďábelské ódy – 1 234,5 % „uvozovky“"
+  },
+  "fps": 30,
+  "ratios": [
+    "9:16",
+    "16:9"
+  ],
+  "timing": {
+    "leadInMs": 150,
+    "tailMs": 600,
+    "minSceneMs": 1500
   }
- },
- "layout": {
-  "grid": {
-   "cols": 6,
-   "gutter": 20
-  },
-  "margin9x16": 56,
-  "margin16x9": 100,
-  "safe9x16": {
-   "top": 160,
-   "bottom": 340,
-   "right": 140
-  },
-  "split": {
-   "ratio": 0.5,
-   "seam": "caption-pill"
-  },
-  "radius": {
-   "card": 14,
-   "pill": 999,
-   "tab": 10
-  },
-  "stroke": 2,
-  "shadow": "5px 5px 0 #111111",
-  "tabs": true
- },
- "texture": {
-  "base": "paper",
-  "paper": {
-   "color": "#F3EEE3"
-  },
-  "overlay": "halftone-dots",
-  "halftone": {
-   "dotPx": 2.2,
-   "spacing": 7,
-   "opacity": 0.18
-  },
-  "grain": {
-   "opacity": 0.05,
-   "scale": 1.0
-  },
-  "vignette": 0
- },
- "motion": {
-  "easing": {
-   "enter": {
-    "name": "backOut",
-    "bezier": [
-     0.34,
-     1.56,
-     0.64,
-     1
-    ]
-   },
-   "exit": {
-    "name": "cubicIn",
-    "bezier": [
-     0.32,
-     0,
-     0.67,
-     0
-    ]
-   },
-   "move": {
-    "name": "cubicInOut",
-    "bezier": [
-     0.65,
-     0,
-     0.35,
-     1
-    ]
-   },
-   "emphasis": {
-    "name": "backOut",
-    "bezier": [
-     0.34,
-     1.56,
-     0.64,
-     1
-    ]
-   }
-  },
-  "springs": {
-   "enter": {
-    "damping": 13,
-    "stiffness": 220,
-    "mass": 0.7
-   },
-   "tab": {
-    "damping": 20,
-    "stiffness": 300,
-    "mass": 0.6
-   }
-  },
-  "frames30": {
-   "enter": 10,
-   "exit": 7,
-   "hold": 18,
-   "stagger": 3,
-   "transition": 10,
-   "typePerChar": 1.2
-  },
-  "signatureMoves": [
-   "karta dopadne: y -40→0 a stín 0→5 px (jako by dosedla na papír)",
-   "záložka se přepne: aktivní vyjede nahoru 6 px a zbarví se akcentem",
-   "text se píše psacím strojem v mono",
-   "pixel maskot poskakuje na 8 fps (step easing)",
-   "zaškrtnutí ✓ v kruhu vyskočí s overshoot"
-  ],
-  "forbiddenMoves": [
-   "měkké stíny",
-   "rozostření",
-   "gradienty",
-   "sklo"
-  ],
-  "camera": "statická; skoky (cut) místo pojezdů",
-  "idle": "maskot 2 snímky na 0.5 s; kurzor bliká"
- },
- "transitions": {
-  "default": "hardCut",
-  "allowed": [
-   "hardCut",
-   "slideStack",
-   "tabSwitch"
-  ],
-  "frames": 8
- },
- "captions": {
-  "variant": "karaoke-pill",
-  "maxWords": 2,
-  "font": "display",
-  "extra": "bílá pilulka s obrysem 2 px, aktuální slovo ink, další slovo inkMuted"
- },
- "scenes": {
-  "recommended": [
-   "TabPanel",
-   "CardGrid",
-   "WeekCalendar",
-   "TerminalPrompt",
-   "Checklist",
-   "StatSerif",
-   "PixelMascot",
-   "ThumbnailWall"
-  ],
-  "forbidden": [
-   "PerspectiveStage",
-   "CosmicScene",
-   "DocumentZoom"
-  ]
- },
- "assets": {
-  "icons": {
-   "set": "tabler",
-   "stroke": 2,
-   "color": "ink"
-  },
-  "illustration": "pixel-art (8×8 až 32×32 mřížka) kreslená v kódu nebo z Kenney.nl assetů; obrysové doodly",
-  "photo": "v kartě s obrysem 2 px a tvrdým stínem",
-  "footageGradeCss": "contrast(1.05) saturate(1.0)"
- },
- "audio": {
-  "music": "lo-fi / indie elektronika 95–105 BPM, hravá",
-  "sfx": [
-   "klik tlačítka",
-   "psací stroj",
-   "8-bit 'blip' u maskota",
-   "'pop' u checkmarku"
-  ],
-  "vo": "osobní, rychlý, s úsměvem (stability 0.4, style 0.4)"
- },
- "aiPromptSuffix": "flat illustration with thick black outlines, hard offset shadow, cream paper background with halftone dots, single orange accent, playful neo-brutalist graphic design, no text",
- "qa": {
-  "minContrastText": 4.5,
-  "minContrastLargeText": 3.0,
-  "maxAccentElementsPerFrame": 1,
-  "maxTextLines9x16": 3,
-  "maxTextLines16x9": 2,
-  "maxWordsOnScreen": 12,
-  "readingWordsPerSecond": 3.0,
-  "minSceneMs": 1500,
-  "maxStaticMs": 3500,
-  "glyphTest": "Příliš žluťoučký kůň úpěl ďábelské ódy – 1 234,5 % „uvozovky“"
- },
- "fps": 30,
- "ratios": [
-  "9:16",
-  "16:9"
- ],
- "timing": {
-  "leadInMs": 150,
-  "tailMs": 600,
-  "minSceneMs": 1500
- }
 }

@@ -155,6 +155,17 @@ Vzhled Studia: neutrální tmavé UI (nesoutěží s náhledem), čeština.
 3. Engine: `ImageSequence` vrstva, `Bloom` (jen na akcent), `PartCallout`, `Wordmark` (rozestup písmen); `soft-3d-clay` scény v `@remotion/three` (`IsoIsland`, `Object3DPop`, `Bar3D`).
 4. **Akceptace:** 10s ukázka v `product-3d-noir` (vlastní jednoduchý produkt, ne kopie HALCYON) a 10s `soft-3d-clay`; stills vedle `refs/product-3d-noir-halcyon-sheet.jpg`; Jirka schválí.
 
+## M14 · Vlastní motion graphics (4 dny, klíčová fáze)
+
+Podle `07-vlastni-motion-graphics.md`. Jirka: odliší kanál od ostatních, nepodceňovat.
+
+1. `engine/src/mg/kit/`: `Morph`, `Flow`, `Orbit`, `Mechanism`, `Counter`/`Bars`/`Dial`, `DrawGroup`, `Field`, `Reveal3D`, `MapZoom`, `Sidekick`, všechna z tokenů stylu a poměr-agnostická.
+2. **Prvky z Google Flow:** `vf mg prompts` (prompty po vrstvách, referenční obrázek první vrstvy, `aiPromptSuffix`), ingest přes `assets/inbox/` z M10, vyříznutí a skládání do vrstev (`LayerStack`, parallax, křížový morph).
+3. `<MGSlot rect>` a `freeRects[]` z layoutu scén (základ položen v M3); `vf mg plan|build|sheet|promote`; lint SB15/SB16, R14 (měření prázdné plochy na stillech), `qa mg-repeat`.
+4. `docs/mg-library.md` (generovaný), šablona `projects/<slug>/mg/<id>.tsx`.
+5. Skill `video-factory`: jak psát plán MG, tři testy z §7, slovník typů.
+6. **Akceptace:** 40s video „Proč černé díry nejsou díry“ ve 2 stylech (9:16 a 16:9): ≥ 2 hero MG (koncept „jednosměrná membrána“ a „zpomalené hodiny“) a ≥ 4 fillery do skutečných volných ploch; Jirka schválí koncepty na `mg-sheet.jpg` (⏸) a výsledné video.
+
 ## M13 · Registr stylů a import (1 den)
 
 `vf style new|import|validate|preview`, převod OpenMontage YAML podle tabulky v `03-styly.md` §4, Studio karta „+ Nový styl“. **Akceptace:** `vf style import openmontage C:/Users/PC/OpenMontage/styles/premium-minimalist.yaml` vytvoří validní `draft` s `TODO` jen u polí, která OpenMontage nemá; nový styl se bez úpravy kódu objeví ve Studiu.
@@ -181,6 +192,7 @@ Jednotka je **sezení** = jedna session Claude Code s jedním milníkem nebo jeh
 | M11 jirka-toon | 2–3 | ⏸ character sheet ve Flow + schválení |
 | M12 3D styly | 3–4 | ⏸ PC zapnutý s Blenderem při renderu; schválení stillů |
 | M13 Registr stylů | 1 | – |
+| M14 Vlastní motion graphics | 3–4 | ⏸ vygenerovat prvky MG ve Flow; schválení konceptů a ukázkového videa |
 | **Celkem** | **~27–37 sezení** | ~9 zastávek |
 
 Kalendářní délku určují hlavně zastávky ⏸, ne strojový čas. Pořadí dodávek: M0 → M1 (⏸ styly) → M2 → M3 (⏸ scény) → M4 → M5 (první celé video) → M6 → M10 → M11 → M7 → M8 → M12 → M13 → M9.

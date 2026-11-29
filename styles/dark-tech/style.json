@@ -1,305 +1,305 @@
 {
- "id": "dark-tech",
- "name": "Dark Tech Premium",
- "version": 2,
- "kind": "2d",
- "status": "ready-for-build",
- "summary": "Téměř černá, tečková mřížka, jeden zářící akcent, UI makety a uzlové diagramy, 3D skleněné karty na perspektivní podlaze, kapitolová lišta, rozostření jako přechod.",
- "references": [
-  "R2 (FB reel 1126047713154580)",
-  "R4 (FB reel 1018447503881522)"
- ],
- "bestFor": [
-  "AI nástroje",
-  "tutoriály aplikací",
-  "novinky z technologií",
-  "tech bez mluvčího"
- ],
- "poorFit": [
-  "historie",
-  "příroda",
-  "emoční příběhy"
- ],
- "formats": [
-  "explainer",
-  "tutorial"
- ],
- "palette": {
-  "bg": "#0A0A0B",
-  "bgAlt": "#111114",
-  "surface": "#17171B",
-  "ink": "#F4F4F5",
-  "inkMuted": "#8A8A93",
-  "line": "#2A2A30",
-  "accent": "#FF6A3D",
-  "accentSoft": "#FFB199",
-  "highlight": "#F5C518"
- },
- "paletteRules": [
-  "accent se září jen na 1 prvku",
-  "highlight (žlutá) jen jako štítek za textem",
-  "UI makety v originálních barvách aplikace, ale ztlumené 85 %"
- ],
- "type": {
-  "display": {
-   "family": "Geist",
-   "weight": 600,
-   "tracking": "-0.035em",
-   "lineHeight": 1.0,
-   "case": "sentence"
+  "id": "dark-tech",
+  "name": "Dark Tech Premium",
+  "version": 2,
+  "kind": "2d",
+  "status": "approved",
+  "summary": "Téměř černá, tečková mřížka, jeden zářící akcent, UI makety a uzlové diagramy, 3D skleněné karty na perspektivní podlaze, kapitolová lišta, rozostření jako přechod.",
+  "references": [
+    "R2 (FB reel 1126047713154580)",
+    "R4 (FB reel 1018447503881522)"
+  ],
+  "bestFor": [
+    "AI nástroje",
+    "tutoriály aplikací",
+    "novinky z technologií",
+    "tech bez mluvčího"
+  ],
+  "poorFit": [
+    "historie",
+    "příroda",
+    "emoční příběhy"
+  ],
+  "formats": [
+    "explainer",
+    "tutorial"
+  ],
+  "palette": {
+    "bg": "#0A0A0B",
+    "bgAlt": "#111114",
+    "surface": "#17171B",
+    "ink": "#F4F4F5",
+    "inkMuted": "#8A8A93",
+    "line": "#2A2A30",
+    "accent": "#FF6A3D",
+    "accentSoft": "#FFB199",
+    "highlight": "#F5C518"
   },
-  "displayAccent": {
-   "family": "Instrument Serif",
-   "style": "italic",
-   "color": "ink",
-   "frame": "selection-box"
+  "paletteRules": [
+    "accent se září jen na 1 prvku",
+    "highlight (žlutá) jen jako štítek za textem",
+    "UI makety v originálních barvách aplikace, ale ztlumené 85 %"
+  ],
+  "type": {
+    "display": {
+      "family": "Geist",
+      "weight": 600,
+      "tracking": "-0.035em",
+      "lineHeight": 1.0,
+      "case": "sentence"
+    },
+    "displayAccent": {
+      "family": "Instrument Serif",
+      "style": "italic",
+      "color": "ink",
+      "frame": "selection-box"
+    },
+    "body": {
+      "family": "Geist",
+      "weight": 500,
+      "lineHeight": 1.25
+    },
+    "label": {
+      "family": "Geist Mono",
+      "weight": 500,
+      "tracking": "0.14em",
+      "case": "upper"
+    },
+    "mono": {
+      "family": "Geist Mono",
+      "weight": 400
+    },
+    "scale9x16": {
+      "hero": 150,
+      "h1": 96,
+      "h2": 60,
+      "body": 38,
+      "label": 24,
+      "caption": 40
+    },
+    "scale16x9": {
+      "hero": 160,
+      "h1": 104,
+      "h2": 64,
+      "body": 38,
+      "label": 22,
+      "caption": 42
+    }
   },
-  "body": {
-   "family": "Geist",
-   "weight": 500,
-   "lineHeight": 1.25
+  "layout": {
+    "grid": {
+      "cols": 6,
+      "gutter": 24
+    },
+    "margin9x16": 64,
+    "margin16x9": 110,
+    "safe9x16": {
+      "top": 160,
+      "bottom": 340,
+      "right": 140
+    },
+    "split": {
+      "ratio": 0.55,
+      "speakerWindow": {
+        "radius": 28,
+        "insetPx": 40
+      }
+    },
+    "radius": {
+      "card": 20,
+      "pill": 999,
+      "key": 18
+    },
+    "stroke": 1,
+    "border": "1px solid rgba(255,255,255,.08)",
+    "shadow": "0 30px 80px rgba(0,0,0,.6)",
+    "chapterBar": {
+      "position": "top",
+      "segments": true
+    }
   },
-  "label": {
-   "family": "Geist Mono",
-   "weight": 500,
-   "tracking": "0.14em",
-   "case": "upper"
+  "texture": {
+    "base": "solid+vignette",
+    "grain": {
+      "opacity": 0.06,
+      "scale": 1.0
+    },
+    "overlay": "dotgrid",
+    "dotgrid": {
+      "spacing": 28,
+      "dot": 1.6,
+      "opacity": 0.12
+    },
+    "perspectiveGrid": {
+      "enabledIn": [
+        "PerspectiveStage"
+      ],
+      "lineOpacity": 0.1
+    },
+    "bokeh": {
+      "count": 14,
+      "blur": 30,
+      "opacity": 0.15
+    },
+    "vignette": 0.45,
+    "glow": {
+      "color": "accent",
+      "blur": 60,
+      "opacity": 0.5
+    }
   },
-  "mono": {
-   "family": "Geist Mono",
-   "weight": 400
+  "motion": {
+    "easing": {
+      "enter": {
+        "name": "expoOut",
+        "bezier": [
+          0.16,
+          1,
+          0.3,
+          1
+        ]
+      },
+      "exit": {
+        "name": "cubicIn",
+        "bezier": [
+          0.32,
+          0,
+          0.67,
+          0
+        ]
+      },
+      "move": {
+        "name": "quintInOut",
+        "bezier": [
+          0.83,
+          0,
+          0.17,
+          1
+        ]
+      },
+      "emphasis": {
+        "name": "backOut",
+        "bezier": [
+          0.34,
+          1.56,
+          0.64,
+          1
+        ]
+      }
+    },
+    "springs": {
+      "enter": {
+        "damping": 200,
+        "stiffness": 100,
+        "mass": 1
+      },
+      "key": {
+        "damping": 15,
+        "stiffness": 300,
+        "mass": 0.6
+      }
+    },
+    "frames30": {
+      "enter": 16,
+      "exit": 9,
+      "hold": 20,
+      "stagger": 4,
+      "transition": 12,
+      "dof": 10
+    },
+    "signatureMoves": [
+      "DOF přechod: scéna se rozostří blur 0→24 a ztmaví, nová zaostří",
+      "uzel se rozsvítí: border akcent + glow 0→1, pak šipka se nakreslí k dalšímu",
+      "3D klávesa se stiskne (translateY 6 px, stín se zkrátí) se zvukem",
+      "karty letí ve 3D (rotateY 25°→8°) po perspektivní podlaze, kamera dolly",
+      "číslo se načítá counterem s tabular-nums v kruhovém číselníku",
+      "kapitolová lišta: aktivní segment se vyplní akcentem"
+    ],
+    "forbiddenMoves": [
+      "víc než 1 zářící prvek",
+      "barevné gradienty pozadí",
+      "bounce na textu"
+    ],
+    "camera": "pomalý dolly-in 1.0→1.04; v PerspectiveStage 3D pojezd",
+    "idle": "bokeh drift, glow puls 0.85–1.0 / 2 s"
   },
-  "scale9x16": {
-   "hero": 150,
-   "h1": 96,
-   "h2": 60,
-   "body": 38,
-   "label": 24,
-   "caption": 40
+  "transitions": {
+    "default": "blurDof",
+    "allowed": [
+      "blurDof",
+      "slideStack",
+      "zoomThrough",
+      "hardCut"
+    ],
+    "frames": 12
   },
-  "scale16x9": {
-   "hero": 160,
-   "h1": 104,
-   "h2": 64,
-   "body": 38,
-   "label": 22,
-   "caption": 42
+  "captions": {
+    "variant": "pill-word",
+    "maxWords": 2,
+    "font": "label",
+    "extra": "tmavá pilulka rgba(10,10,11,.85), bílý text, střed spodní třetiny obrazové poloviny"
+  },
+  "scenes": {
+    "recommended": [
+      "ChapterTitle",
+      "UIMock",
+      "NodeFlow",
+      "KeyCombo",
+      "DialStat",
+      "BentoGrid",
+      "PerspectiveStage",
+      "CompareSlider",
+      "Stat",
+      "TerminalPrompt"
+    ],
+    "forbidden": [
+      "CollageBoard",
+      "PaperCutout",
+      "CosmicScene"
+    ]
+  },
+  "assets": {
+    "icons": {
+      "set": "lucide",
+      "stroke": 1.5,
+      "color": "ink",
+      "inTile": true
+    },
+    "illustration": "žádná; skutečné screenshoty a nahrávky obrazovky v rámu okna, loga produktů jen z oficiálních zdrojů (Brandfetch)",
+    "photo": "v okně s radiusem 20 a jemným odleskem",
+    "footageGradeCss": "contrast(1.05) saturate(0.9) brightness(0.95)"
+  },
+  "audio": {
+    "music": "tmavý minimal tech / ambient pulse 110–120 BPM",
+    "sfx": [
+      "UI click",
+      "soft whoosh u DOF",
+      "klávesa 'thock'",
+      "nízký 'boom' u velkého čísla"
+    ],
+    "vo": "jistý, svižný (stability 0.5, style 0.25)"
+  },
+  "aiPromptSuffix": "dark premium studio, near-black background, single warm orange rim light, glossy glass materials, shallow depth of field, floating bokeh, minimal, high-end product render look, no text, no logos",
+  "qa": {
+    "minContrastText": 4.5,
+    "minContrastLargeText": 3.0,
+    "maxAccentElementsPerFrame": 1,
+    "maxTextLines9x16": 3,
+    "maxTextLines16x9": 2,
+    "maxWordsOnScreen": 12,
+    "readingWordsPerSecond": 3.0,
+    "minSceneMs": 1800,
+    "maxStaticMs": 3500,
+    "glyphTest": "Příliš žluťoučký kůň úpěl ďábelské ódy – 1 234,5 % „uvozovky“"
+  },
+  "fps": 30,
+  "ratios": [
+    "9:16",
+    "16:9"
+  ],
+  "timing": {
+    "leadInMs": 150,
+    "tailMs": 600,
+    "minSceneMs": 1800
   }
- },
- "layout": {
-  "grid": {
-   "cols": 6,
-   "gutter": 24
-  },
-  "margin9x16": 64,
-  "margin16x9": 110,
-  "safe9x16": {
-   "top": 160,
-   "bottom": 340,
-   "right": 140
-  },
-  "split": {
-   "ratio": 0.55,
-   "speakerWindow": {
-    "radius": 28,
-    "insetPx": 40
-   }
-  },
-  "radius": {
-   "card": 20,
-   "pill": 999,
-   "key": 18
-  },
-  "stroke": 1,
-  "border": "1px solid rgba(255,255,255,.08)",
-  "shadow": "0 30px 80px rgba(0,0,0,.6)",
-  "chapterBar": {
-   "position": "top",
-   "segments": true
-  }
- },
- "texture": {
-  "base": "solid+vignette",
-  "grain": {
-   "opacity": 0.06,
-   "scale": 1.0
-  },
-  "overlay": "dotgrid",
-  "dotgrid": {
-   "spacing": 28,
-   "dot": 1.6,
-   "opacity": 0.12
-  },
-  "perspectiveGrid": {
-   "enabledIn": [
-    "PerspectiveStage"
-   ],
-   "lineOpacity": 0.1
-  },
-  "bokeh": {
-   "count": 14,
-   "blur": 30,
-   "opacity": 0.15
-  },
-  "vignette": 0.45,
-  "glow": {
-   "color": "accent",
-   "blur": 60,
-   "opacity": 0.5
-  }
- },
- "motion": {
-  "easing": {
-   "enter": {
-    "name": "expoOut",
-    "bezier": [
-     0.16,
-     1,
-     0.3,
-     1
-    ]
-   },
-   "exit": {
-    "name": "cubicIn",
-    "bezier": [
-     0.32,
-     0,
-     0.67,
-     0
-    ]
-   },
-   "move": {
-    "name": "quintInOut",
-    "bezier": [
-     0.83,
-     0,
-     0.17,
-     1
-    ]
-   },
-   "emphasis": {
-    "name": "backOut",
-    "bezier": [
-     0.34,
-     1.56,
-     0.64,
-     1
-    ]
-   }
-  },
-  "springs": {
-   "enter": {
-    "damping": 200,
-    "stiffness": 100,
-    "mass": 1
-   },
-   "key": {
-    "damping": 15,
-    "stiffness": 300,
-    "mass": 0.6
-   }
-  },
-  "frames30": {
-   "enter": 16,
-   "exit": 9,
-   "hold": 20,
-   "stagger": 4,
-   "transition": 12,
-   "dof": 10
-  },
-  "signatureMoves": [
-   "DOF přechod: scéna se rozostří blur 0→24 a ztmaví, nová zaostří",
-   "uzel se rozsvítí: border akcent + glow 0→1, pak šipka se nakreslí k dalšímu",
-   "3D klávesa se stiskne (translateY 6 px, stín se zkrátí) se zvukem",
-   "karty letí ve 3D (rotateY 25°→8°) po perspektivní podlaze, kamera dolly",
-   "číslo se načítá counterem s tabular-nums v kruhovém číselníku",
-   "kapitolová lišta: aktivní segment se vyplní akcentem"
-  ],
-  "forbiddenMoves": [
-   "víc než 1 zářící prvek",
-   "barevné gradienty pozadí",
-   "bounce na textu"
-  ],
-  "camera": "pomalý dolly-in 1.0→1.04; v PerspectiveStage 3D pojezd",
-  "idle": "bokeh drift, glow puls 0.85–1.0 / 2 s"
- },
- "transitions": {
-  "default": "blurDof",
-  "allowed": [
-   "blurDof",
-   "slideStack",
-   "zoomThrough",
-   "hardCut"
-  ],
-  "frames": 12
- },
- "captions": {
-  "variant": "pill-word",
-  "maxWords": 2,
-  "font": "label",
-  "extra": "tmavá pilulka rgba(10,10,11,.85), bílý text, střed spodní třetiny obrazové poloviny"
- },
- "scenes": {
-  "recommended": [
-   "ChapterTitle",
-   "UIMock",
-   "NodeFlow",
-   "KeyCombo",
-   "DialStat",
-   "BentoGrid",
-   "PerspectiveStage",
-   "CompareSlider",
-   "Stat",
-   "TerminalPrompt"
-  ],
-  "forbidden": [
-   "CollageBoard",
-   "PaperCutout",
-   "CosmicScene"
-  ]
- },
- "assets": {
-  "icons": {
-   "set": "lucide",
-   "stroke": 1.5,
-   "color": "ink",
-   "inTile": true
-  },
-  "illustration": "žádná; skutečné screenshoty a nahrávky obrazovky v rámu okna, loga produktů jen z oficiálních zdrojů (Brandfetch)",
-  "photo": "v okně s radiusem 20 a jemným odleskem",
-  "footageGradeCss": "contrast(1.05) saturate(0.9) brightness(0.95)"
- },
- "audio": {
-  "music": "tmavý minimal tech / ambient pulse 110–120 BPM",
-  "sfx": [
-   "UI click",
-   "soft whoosh u DOF",
-   "klávesa 'thock'",
-   "nízký 'boom' u velkého čísla"
-  ],
-  "vo": "jistý, svižný (stability 0.5, style 0.25)"
- },
- "aiPromptSuffix": "dark premium studio, near-black background, single warm orange rim light, glossy glass materials, shallow depth of field, floating bokeh, minimal, high-end product render look, no text, no logos",
- "qa": {
-  "minContrastText": 4.5,
-  "minContrastLargeText": 3.0,
-  "maxAccentElementsPerFrame": 1,
-  "maxTextLines9x16": 3,
-  "maxTextLines16x9": 2,
-  "maxWordsOnScreen": 12,
-  "readingWordsPerSecond": 3.0,
-  "minSceneMs": 1800,
-  "maxStaticMs": 3500,
-  "glyphTest": "Příliš žluťoučký kůň úpěl ďábelské ódy – 1 234,5 % „uvozovky“"
- },
- "fps": 30,
- "ratios": [
-  "9:16",
-  "16:9"
- ],
- "timing": {
-  "leadInMs": 150,
-  "tailMs": 600,
-  "minSceneMs": 1800
- }
 }

@@ -8,10 +8,14 @@ Každá fáze má vstup, výstup, příkaz `vf` (stejný jako tlačítko ve Stud
 | 1 | Brief a rešerše | Claude | – | `brief.md`, `fakta.md` (zdroj + datum u každého tvrzení) | Jirka nemá námitky (ne brána) |
 | 2 | Skript | Claude → Jirka | `vf script check` | `script.md` | beaty mají 1 myšlenku, ≤ 22 slov, délka odhadnutá 2,6 slova/s v češtině |
 | 3 | Storyboard (návrh) | Claude | `vf sb validate`, `vf sb render-md` | `storyboard.json` | validace bez chyb; každá scéna má typ z katalogu kompatibilní se stylem |
+| 3b | Plán vlastních MG | Claude | `vf mg plan` | `mg[]` ve storyboardu (hero a fillery, viz `07`) | hero ≥ ⌈délka/20 s⌉; každá volná plocha > 18 % má filler |
+| 3c | Prompty prvků MG pro Flow | Claude → Jirka | `vf mg prompts` | karty promptů po vrstvách; soubory v `assets/inbox/` | každý prvek má soubor nebo „vektorově z kitu“ |
+| 3d | Stavba MG | Claude | `vf mg build <id>` | `projects/<slug>/mg/*.tsx`, still, 3s náhled | skládá Flow prvky + kit z tokenů stylu; náhled prošel testy z `07` §7 |
 | 4 | Kandidáti assetů | server (zdarma) | `vf assets search` | `assets/candidates.json` | každý slot má ≥ 6 kandidátů nebo poznámku „generovat AI“; sloty se `subject` prošly řetězcem Asset Forge (`04` §11) |
 | 4b | Prompty pro Flow (zdarma) | Claude → Jirka | `vf assets prompts`, `vf assets ingest` | karty promptů; soubory z `assets/inbox/` přiřazené ke slotům | každý AI slot má buď soubor z Flow, nebo je označený pro placenou generaci ve fázi 10 |
 | 5 | Výběr grafiky | **Jirka ve Studiu** | – | `chosen` v každém slotu | žádný slot bez volby |
 | 6 | Náhled zdarma | engine | `vf stills`, `vf sheet` | `qa/contact-sheet-*.jpg` | Jirka viděl arch |
+| 6b | Schválení MG konceptů | **Jirka** | `vf mg sheet` | `qa/mg-sheet.jpg` | Jirka schválil, změnil nebo škrtl koncepty |
 | 7 | **Schválení** | Jirka | `vf approve --quote "…" --limit 40` | `gate` v `project.json` | výslovný souhlas |
 | 8 | 💰 Hlas | Claude/server | `vf vo` | `audio/vo.mp3`, `audio/vo.words.json` | časy slov existují |
 | 9 | Časování | engine | `vf timing` | `timings.json` | každá scéna ≥ min. délka stylu; žádné mezery |

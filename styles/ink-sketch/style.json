@@ -1,247 +1,247 @@
 {
- "id": "ink-sketch",
- "name": "Ink Sketch (Ink Theater)",
- "version": 2,
- "kind": "2d",
- "status": "draft",
- "origin": "OpenMontage: ink-theater/ engine + skills/creative/ink-theater.md",
- "summary": "Minimalistický černý tuš na bílém papíře: deadpan maskot fyzicky 'předvádí' abstraktní myšlenku na absurdních mašinkách (kliky, páky, násypky). Čáry se 'vaří' (boil), vše vektorově, deterministicky, bez AI.",
- "references": [
-  "OpenMontage ink-theater/examples"
- ],
- "bestFor": [
-  "abstraktní koncepty",
-  "produktivita a myšlení",
-  "metafory",
-  "levná výroba bez AI"
- ],
- "poorFit": [
-  "produkt",
-  "dokument s fakty a mapami"
- ],
- "formats": [
-  "explainer",
-  "story"
- ],
- "palette": {
-  "bg": "#FBFAF7",
-  "bgAlt": "#F2F0EA",
-  "surface": "#FFFFFF",
-  "ink": "#111111",
-  "inkMuted": "#7A7770",
-  "accent": "#D7262E",
-  "line": "#111111"
- },
- "paletteRules": [
-  "vše černou tuší",
-  "červená jen na 1 věc (výsledek, chyba, 'aha')",
-  "žádné výplně kromě šrafování"
- ],
- "type": {
-  "display": {
-   "family": "Caveat",
-   "weight": 700,
-   "lineHeight": 1.0,
-   "case": "sentence"
+  "id": "ink-sketch",
+  "name": "Ink Sketch (Ink Theater)",
+  "version": 2,
+  "kind": "2d",
+  "status": "approved",
+  "origin": "OpenMontage: ink-theater/ engine + skills/creative/ink-theater.md",
+  "summary": "Minimalistický černý tuš na bílém papíře: deadpan maskot fyzicky 'předvádí' abstraktní myšlenku na absurdních mašinkách (kliky, páky, násypky). Čáry se 'vaří' (boil), vše vektorově, deterministicky, bez AI.",
+  "references": [
+    "OpenMontage ink-theater/examples"
+  ],
+  "bestFor": [
+    "abstraktní koncepty",
+    "produktivita a myšlení",
+    "metafory",
+    "levná výroba bez AI"
+  ],
+  "poorFit": [
+    "produkt",
+    "dokument s fakty a mapami"
+  ],
+  "formats": [
+    "explainer",
+    "story"
+  ],
+  "palette": {
+    "bg": "#FBFAF7",
+    "bgAlt": "#F2F0EA",
+    "surface": "#FFFFFF",
+    "ink": "#111111",
+    "inkMuted": "#7A7770",
+    "accent": "#D7262E",
+    "line": "#111111"
   },
-  "body": {
-   "family": "Kalam",
-   "weight": 400,
-   "lineHeight": 1.25
+  "paletteRules": [
+    "vše černou tuší",
+    "červená jen na 1 věc (výsledek, chyba, 'aha')",
+    "žádné výplně kromě šrafování"
+  ],
+  "type": {
+    "display": {
+      "family": "Caveat",
+      "weight": 700,
+      "lineHeight": 1.0,
+      "case": "sentence"
+    },
+    "body": {
+      "family": "Kalam",
+      "weight": 400,
+      "lineHeight": 1.25
+    },
+    "label": {
+      "family": "Kalam",
+      "weight": 700,
+      "case": "lower"
+    },
+    "mono": {
+      "family": "JetBrains Mono",
+      "weight": 400
+    },
+    "scale9x16": {
+      "hero": 124,
+      "h1": 92,
+      "h2": 62,
+      "body": 42,
+      "label": 30,
+      "caption": 48
+    },
+    "scale16x9": {
+      "hero": 139,
+      "h1": 103,
+      "h2": 69,
+      "body": 42,
+      "label": 28,
+      "caption": 48
+    }
   },
-  "label": {
-   "family": "Kalam",
-   "weight": 700,
-   "case": "lower"
+  "layout": {
+    "grid": {
+      "cols": 6,
+      "gutter": 24
+    },
+    "margin9x16": 72,
+    "margin16x9": 120,
+    "safe9x16": {
+      "top": 160,
+      "bottom": 340,
+      "right": 140
+    },
+    "radius": {
+      "card": 0
+    },
+    "stroke": 4,
+    "shadow": "none"
   },
-  "mono": {
-   "family": "JetBrains Mono",
-   "weight": 400
+  "texture": {
+    "base": "paper",
+    "paper": {
+      "color": "#FBFAF7",
+      "fiber": 0.04
+    },
+    "grain": {
+      "opacity": 0.04
+    },
+    "overlay": "line-boil (feTurbulence seed krokovaný 9 fps)",
+    "vignette": 0.05
   },
-  "scale9x16": {
-   "hero": 124,
-   "h1": 92,
-   "h2": 62,
-   "body": 42,
-   "label": 30,
-   "caption": 48
+  "motion": {
+    "easing": {
+      "enter": {
+        "name": "cubicOut",
+        "bezier": [
+          0.33,
+          1,
+          0.68,
+          1
+        ]
+      },
+      "exit": {
+        "name": "cubicIn",
+        "bezier": [
+          0.32,
+          0,
+          0.67,
+          0
+        ]
+      },
+      "move": {
+        "name": "cubicInOut",
+        "bezier": [
+          0.65,
+          0,
+          0.35,
+          1
+        ]
+      },
+      "emphasis": {
+        "name": "backOut",
+        "bezier": [
+          0.34,
+          1.56,
+          0.64,
+          1
+        ]
+      }
+    },
+    "springs": {
+      "settle": {
+        "damping": 14,
+        "stiffness": 120,
+        "mass": 1
+      }
+    },
+    "frames30": {
+      "enter": 14,
+      "exit": 8,
+      "hold": 24,
+      "stagger": 4,
+      "transition": 12,
+      "wordReveal": 4,
+      "boilFps": 9
+    },
+    "signatureMoves": [
+      "čára se nakreslí tahem štětce (variable-width ribbon)",
+      "maskot sáhne rukou na cíl (IK)",
+      "mašinka se roztočí a vyplivne výsledek",
+      "čáry se vaří (boil) i v klidu",
+      "text se dopíše rukou"
+    ],
+    "forbiddenMoves": [
+      "fotky",
+      "barevné plochy",
+      "3D",
+      "gradienty"
+    ],
+    "camera": "statická, občas zoom na detail mašinky",
+    "idle": "line boil"
   },
-  "scale16x9": {
-   "hero": 139,
-   "h1": 103,
-   "h2": 69,
-   "body": 42,
-   "label": 28,
-   "caption": 48
+  "transitions": {
+    "default": "inkWipe",
+    "allowed": [
+      "inkWipe",
+      "hardCut"
+    ],
+    "frames": 12
+  },
+  "captions": {
+    "variant": "lower-sentence",
+    "maxWords": 5,
+    "font": "body"
+  },
+  "scenes": {
+    "recommended": [
+      "InkContraption",
+      "InkMascotAct",
+      "HandTitle",
+      "InkDiagram"
+    ],
+    "forbidden": [
+      "Product3DHero",
+      "PhotoCutout",
+      "MapFly3D"
+    ]
+  },
+  "assets": {
+    "icons": {
+      "set": "vlastní tuš (ink-theater parts)",
+      "color": "ink"
+    },
+    "illustration": "jen engine ink-theater (vektor z kódu)",
+    "photo": "nepoužívat",
+    "footageGradeCss": "none",
+    "engineNote": "OpenMontage engine běží v HyperFrames (GSAP). Pro továrnu převést primitiva (inkRibbon, boil, springEase, fabrik, parts) do Remotion; licence MIT (credit Ian / Xiaohei technika) – zkontrolovat THIRD_PARTY_NOTICES.md"
+  },
+  "audio": {
+    "music": "pizzicato / minimal piano 100 BPM",
+    "sfx": [
+      "škrábání pera",
+      "cvaknutí páky",
+      "drnčení mašinky"
+    ],
+    "vo": "suchý, deadpan humor"
+  },
+  "aiPromptSuffix": "(AI se v tomto stylu nepoužívá)",
+  "qa": {
+    "minContrastText": 4.5,
+    "minContrastLargeText": 3.0,
+    "maxAccentElementsPerFrame": 1,
+    "maxTextLines9x16": 3,
+    "maxTextLines16x9": 2,
+    "maxWordsOnScreen": 12,
+    "readingWordsPerSecond": 3.0,
+    "minSceneMs": 1800,
+    "maxStaticMs": 3500,
+    "glyphTest": "Příliš žluťoučký kůň úpěl ďábelské ódy – 1 234,5 % „uvozovky“"
+  },
+  "fps": 30,
+  "ratios": [
+    "9:16",
+    "16:9"
+  ],
+  "timing": {
+    "leadInMs": 150,
+    "tailMs": 600,
+    "minSceneMs": 1800
   }
- },
- "layout": {
-  "grid": {
-   "cols": 6,
-   "gutter": 24
-  },
-  "margin9x16": 72,
-  "margin16x9": 120,
-  "safe9x16": {
-   "top": 160,
-   "bottom": 340,
-   "right": 140
-  },
-  "radius": {
-   "card": 0
-  },
-  "stroke": 4,
-  "shadow": "none"
- },
- "texture": {
-  "base": "paper",
-  "paper": {
-   "color": "#FBFAF7",
-   "fiber": 0.04
-  },
-  "grain": {
-   "opacity": 0.04
-  },
-  "overlay": "line-boil (feTurbulence seed krokovaný 9 fps)",
-  "vignette": 0.05
- },
- "motion": {
-  "easing": {
-   "enter": {
-    "name": "cubicOut",
-    "bezier": [
-     0.33,
-     1,
-     0.68,
-     1
-    ]
-   },
-   "exit": {
-    "name": "cubicIn",
-    "bezier": [
-     0.32,
-     0,
-     0.67,
-     0
-    ]
-   },
-   "move": {
-    "name": "cubicInOut",
-    "bezier": [
-     0.65,
-     0,
-     0.35,
-     1
-    ]
-   },
-   "emphasis": {
-    "name": "backOut",
-    "bezier": [
-     0.34,
-     1.56,
-     0.64,
-     1
-    ]
-   }
-  },
-  "springs": {
-   "settle": {
-    "damping": 14,
-    "stiffness": 120,
-    "mass": 1
-   }
-  },
-  "frames30": {
-   "enter": 14,
-   "exit": 8,
-   "hold": 24,
-   "stagger": 4,
-   "transition": 12,
-   "wordReveal": 4,
-   "boilFps": 9
-  },
-  "signatureMoves": [
-   "čára se nakreslí tahem štětce (variable-width ribbon)",
-   "maskot sáhne rukou na cíl (IK)",
-   "mašinka se roztočí a vyplivne výsledek",
-   "čáry se vaří (boil) i v klidu",
-   "text se dopíše rukou"
-  ],
-  "forbiddenMoves": [
-   "fotky",
-   "barevné plochy",
-   "3D",
-   "gradienty"
-  ],
-  "camera": "statická, občas zoom na detail mašinky",
-  "idle": "line boil"
- },
- "transitions": {
-  "default": "inkWipe",
-  "allowed": [
-   "inkWipe",
-   "hardCut"
-  ],
-  "frames": 12
- },
- "captions": {
-  "variant": "lower-sentence",
-  "maxWords": 5,
-  "font": "body"
- },
- "scenes": {
-  "recommended": [
-   "InkContraption",
-   "InkMascotAct",
-   "HandTitle",
-   "InkDiagram"
-  ],
-  "forbidden": [
-   "Product3DHero",
-   "PhotoCutout",
-   "MapFly3D"
-  ]
- },
- "assets": {
-  "icons": {
-   "set": "vlastní tuš (ink-theater parts)",
-   "color": "ink"
-  },
-  "illustration": "jen engine ink-theater (vektor z kódu)",
-  "photo": "nepoužívat",
-  "footageGradeCss": "none",
-  "engineNote": "OpenMontage engine běží v HyperFrames (GSAP). Pro továrnu převést primitiva (inkRibbon, boil, springEase, fabrik, parts) do Remotion; licence MIT (credit Ian / Xiaohei technika) – zkontrolovat THIRD_PARTY_NOTICES.md"
- },
- "audio": {
-  "music": "pizzicato / minimal piano 100 BPM",
-  "sfx": [
-   "škrábání pera",
-   "cvaknutí páky",
-   "drnčení mašinky"
-  ],
-  "vo": "suchý, deadpan humor"
- },
- "aiPromptSuffix": "(AI se v tomto stylu nepoužívá)",
- "qa": {
-  "minContrastText": 4.5,
-  "minContrastLargeText": 3.0,
-  "maxAccentElementsPerFrame": 1,
-  "maxTextLines9x16": 3,
-  "maxTextLines16x9": 2,
-  "maxWordsOnScreen": 12,
-  "readingWordsPerSecond": 3.0,
-  "minSceneMs": 1800,
-  "maxStaticMs": 3500,
-  "glyphTest": "Příliš žluťoučký kůň úpěl ďábelské ódy – 1 234,5 % „uvozovky“"
- },
- "fps": 30,
- "ratios": [
-  "9:16",
-  "16:9"
- ],
- "timing": {
-  "leadInMs": 150,
-  "tailMs": 600,
-  "minSceneMs": 1800
- }
 }

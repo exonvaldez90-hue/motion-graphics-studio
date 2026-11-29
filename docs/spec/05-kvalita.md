@@ -19,6 +19,8 @@ Nic se nepředává, dokud `vf qa` nevrátí 0 chyb a hodnoticí tabulka nemá p
 | SB11 | Hook: první scéna má pohyb do 15. snímku a text ≤ 8 slov | chyba |
 | SB12 | Slot s `accuracy: exact` má zdroj s licencí, 3D model, nebo AI s `reference[]` a štítkem „ilustrace“ | chyba |
 | SB13 | `presenter: character` jen se stylem `kind: character`; každá `character-pose` existuje v character sheetu | chyba |
+| SB15 | Počet `mg[]` s rolí hero ≥ ⌈délka videa / 20 s⌉; každá scéna s volnou plochou > 18 % má filler nebo `negativeSpace: true` s důvodem | chyba |
+| SB16 | Každé MG má `concept` (1 věta), `beat`, `type` a `status: approved` před renderem; stejný koncept není ve 3 po sobě jdoucích videích | chyba |
 | SB14 | Styl projektu má `status: approved` (výjimka: `--allow-draft` pro testy) | chyba |
 
 ## 2. Lint kódu (`vf qa code`, ESLint pravidla + grep)
@@ -66,6 +68,7 @@ Mřížka 4×N stillů (snímek 50 % každé scény) + pás přechodů, se jmén
 | Pohyb | nástupy se stagger, kontrast pohyb/klid, vše s easingem | lineární, vše naráz, neustálý pohyb |
 | Synchronizace s hlasem | údery na zvýrazněná slova, scény mění s větou | grafika mimo řeč |
 | Assety | kvalitní, licencované, konzistentní | rozmazané, cizí barvy, vodoznaky |
+| Vlastní grafika | hero MG vysvětlují téma a nejde je přenést na jiné téma; fillery drží oko, ale nekonkurují textu | generická výplň, stock ikony, MG žádné nebo nesouvisí s řečí |
 | Zvuk | čistý mix, SFX podtrhují pohyb | hudba přehlušuje, SFX chybí nebo ruší |
 | Obsah a fakta | ověřené, srozumitelné, hook drží | nepřesnosti, nuda |
 

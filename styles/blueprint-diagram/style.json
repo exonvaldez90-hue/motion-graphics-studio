@@ -1,245 +1,245 @@
 {
- "id": "blueprint-diagram",
- "name": "Blueprint Diagram",
- "version": 2,
- "kind": "2d",
- "status": "draft",
- "origin": "OpenMontage: styles/minimalist-diagram.yaml",
- "summary": "Technický minimalismus: světlé pozadí s jemnou mřížkou, tenké tmavé linky, postupné kreslení diagramů, jediný červený akcent. Pro architektury, algoritmy, vědu.",
- "references": [
-  "OpenMontage minimalist-diagram playbook"
- ],
- "bestFor": [
-  "jak funguje technologie",
-  "architektura systémů",
-  "matematika a věda",
-  "AI pod kapotou"
- ],
- "poorFit": [
-  "emoce a příběh",
-  "lifestyle"
- ],
- "formats": [
-  "explainer",
-  "tutorial"
- ],
- "palette": {
-  "bg": "#FAFAFA",
-  "bgAlt": "#F1F2F4",
-  "surface": "#FFFFFF",
-  "ink": "#1A1A2E",
-  "inkMuted": "#6B7280",
-  "line": "#D5D8DE",
-  "accent": "#E94560",
-  "accent2": "#0F3460"
- },
- "paletteRules": [
-  "červená je JEDINÝ akcent",
-  "diagramy monochromatické",
-  "≥ 30 % plochy prázdné"
- ],
- "type": {
-  "display": {
-   "family": "IBM Plex Sans",
-   "weight": 600,
-   "lineHeight": 1.05,
-   "case": "sentence"
+  "id": "blueprint-diagram",
+  "name": "Blueprint Diagram",
+  "version": 2,
+  "kind": "2d",
+  "status": "approved",
+  "origin": "OpenMontage: styles/minimalist-diagram.yaml",
+  "summary": "Technický minimalismus: světlé pozadí s jemnou mřížkou, tenké tmavé linky, postupné kreslení diagramů, jediný červený akcent. Pro architektury, algoritmy, vědu.",
+  "references": [
+    "OpenMontage minimalist-diagram playbook"
+  ],
+  "bestFor": [
+    "jak funguje technologie",
+    "architektura systémů",
+    "matematika a věda",
+    "AI pod kapotou"
+  ],
+  "poorFit": [
+    "emoce a příběh",
+    "lifestyle"
+  ],
+  "formats": [
+    "explainer",
+    "tutorial"
+  ],
+  "palette": {
+    "bg": "#FAFAFA",
+    "bgAlt": "#F1F2F4",
+    "surface": "#FFFFFF",
+    "ink": "#1A1A2E",
+    "inkMuted": "#6B7280",
+    "line": "#D5D8DE",
+    "accent": "#E94560",
+    "accent2": "#0F3460"
   },
-  "body": {
-   "family": "IBM Plex Sans",
-   "weight": 400,
-   "lineHeight": 1.5
+  "paletteRules": [
+    "červená je JEDINÝ akcent",
+    "diagramy monochromatické",
+    "≥ 30 % plochy prázdné"
+  ],
+  "type": {
+    "display": {
+      "family": "IBM Plex Sans",
+      "weight": 600,
+      "lineHeight": 1.05,
+      "case": "sentence"
+    },
+    "body": {
+      "family": "IBM Plex Sans",
+      "weight": 400,
+      "lineHeight": 1.5
+    },
+    "label": {
+      "family": "IBM Plex Mono",
+      "weight": 500,
+      "tracking": "0.08em",
+      "case": "upper"
+    },
+    "mono": {
+      "family": "IBM Plex Mono",
+      "weight": 400
+    },
+    "scale9x16": {
+      "hero": 112,
+      "h1": 84,
+      "h2": 56,
+      "body": 38,
+      "label": 24,
+      "caption": 44
+    },
+    "scale16x9": {
+      "hero": 125,
+      "h1": 94,
+      "h2": 63,
+      "body": 38,
+      "label": 22,
+      "caption": 44
+    }
   },
-  "label": {
-   "family": "IBM Plex Mono",
-   "weight": 500,
-   "tracking": "0.08em",
-   "case": "upper"
+  "layout": {
+    "grid": {
+      "cols": 12,
+      "gutter": 16
+    },
+    "margin9x16": 72,
+    "margin16x9": 120,
+    "safe9x16": {
+      "top": 160,
+      "bottom": 340,
+      "right": 140
+    },
+    "radius": {
+      "card": 2,
+      "node": 2
+    },
+    "stroke": 2,
+    "shadow": "none"
   },
-  "mono": {
-   "family": "IBM Plex Mono",
-   "weight": 400
+  "texture": {
+    "base": "grid",
+    "grid": {
+      "step": 40,
+      "color": "#E6E8EC"
+    },
+    "grain": {
+      "opacity": 0.02
+    },
+    "overlay": "none",
+    "vignette": 0
   },
-  "scale9x16": {
-   "hero": 112,
-   "h1": 84,
-   "h2": 56,
-   "body": 38,
-   "label": 24,
-   "caption": 44
+  "motion": {
+    "easing": {
+      "enter": {
+        "name": "cubicOut",
+        "bezier": [
+          0.33,
+          1,
+          0.68,
+          1
+        ]
+      },
+      "exit": {
+        "name": "cubicIn",
+        "bezier": [
+          0.32,
+          0,
+          0.67,
+          0
+        ]
+      },
+      "move": {
+        "name": "quintInOut",
+        "bezier": [
+          0.83,
+          0,
+          0.17,
+          1
+        ]
+      },
+      "emphasis": {
+        "name": "quartOut",
+        "bezier": [
+          0.25,
+          1,
+          0.5,
+          1
+        ]
+      }
+    },
+    "springs": {},
+    "frames30": {
+      "enter": 16,
+      "exit": 10,
+      "hold": 30,
+      "stagger": 5,
+      "transition": 14,
+      "wordReveal": 5
+    },
+    "signatureMoves": [
+      "diagram se kreslí postupně (DrawPath), nikdy celý naráz",
+      "uzel se rozsvítí akcentem, když se o něm mluví",
+      "šipka toku: tečka putuje po hraně",
+      "zoom do uzlu odhalí vnitřní diagram",
+      "popisky v mono s vodicí linkou"
+    ],
+    "forbiddenMoves": [
+      "bounce",
+      "overshoot",
+      "barevné výplně",
+      "3D"
+    ],
+    "camera": "statická, plynulý zoom/pan po mřížce",
+    "idle": "pulz toku po hranách"
   },
-  "scale16x9": {
-   "hero": 125,
-   "h1": 94,
-   "h2": 63,
-   "body": 38,
-   "label": 22,
-   "caption": 44
+  "transitions": {
+    "default": "zoomInto",
+    "allowed": [
+      "zoomInto",
+      "fade",
+      "hardCut"
+    ],
+    "frames": 14
+  },
+  "captions": {
+    "variant": "lower-sentence",
+    "maxWords": 6,
+    "font": "body"
+  },
+  "scenes": {
+    "recommended": [
+      "DiagramDraw",
+      "FlowGraph",
+      "CodeBlock",
+      "Stat",
+      "TitleMono",
+      "Timeline"
+    ],
+    "forbidden": [
+      "CharacterTalk",
+      "PaperCollage",
+      "Product3DHero"
+    ]
+  },
+  "assets": {
+    "icons": {
+      "set": "tabler",
+      "stroke": 1.5,
+      "color": "ink"
+    },
+    "illustration": "jen diagramy z kódu",
+    "photo": "výjimečně v rámu 1 px, černobíle",
+    "footageGradeCss": "grayscale(1) contrast(1.1)"
+  },
+  "audio": {
+    "music": "minimal ambient, téměř neslyšný",
+    "sfx": [
+      "tah pera při kreslení",
+      "tiché cvaknutí u uzlu"
+    ],
+    "vo": "klidný, přesný, profesorský"
+  },
+  "aiPromptSuffix": "minimal technical blueprint diagram, thin dark lines on light grid background, monochrome with a single red #E94560 accent, no text",
+  "qa": {
+    "minContrastText": 7.0,
+    "minContrastLargeText": 3.0,
+    "maxAccentElementsPerFrame": 1,
+    "maxTextLines9x16": 3,
+    "maxTextLines16x9": 2,
+    "maxWordsOnScreen": 12,
+    "readingWordsPerSecond": 3.0,
+    "minSceneMs": 1800,
+    "maxStaticMs": 3500,
+    "glyphTest": "Příliš žluťoučký kůň úpěl ďábelské ódy – 1 234,5 % „uvozovky“"
+  },
+  "fps": 30,
+  "ratios": [
+    "9:16",
+    "16:9"
+  ],
+  "timing": {
+    "leadInMs": 150,
+    "tailMs": 600,
+    "minSceneMs": 1800
   }
- },
- "layout": {
-  "grid": {
-   "cols": 12,
-   "gutter": 16
-  },
-  "margin9x16": 72,
-  "margin16x9": 120,
-  "safe9x16": {
-   "top": 160,
-   "bottom": 340,
-   "right": 140
-  },
-  "radius": {
-   "card": 2,
-   "node": 2
-  },
-  "stroke": 2,
-  "shadow": "none"
- },
- "texture": {
-  "base": "grid",
-  "grid": {
-   "step": 40,
-   "color": "#E6E8EC"
-  },
-  "grain": {
-   "opacity": 0.02
-  },
-  "overlay": "none",
-  "vignette": 0
- },
- "motion": {
-  "easing": {
-   "enter": {
-    "name": "cubicOut",
-    "bezier": [
-     0.33,
-     1,
-     0.68,
-     1
-    ]
-   },
-   "exit": {
-    "name": "cubicIn",
-    "bezier": [
-     0.32,
-     0,
-     0.67,
-     0
-    ]
-   },
-   "move": {
-    "name": "quintInOut",
-    "bezier": [
-     0.83,
-     0,
-     0.17,
-     1
-    ]
-   },
-   "emphasis": {
-    "name": "quartOut",
-    "bezier": [
-     0.25,
-     1,
-     0.5,
-     1
-    ]
-   }
-  },
-  "springs": {},
-  "frames30": {
-   "enter": 16,
-   "exit": 10,
-   "hold": 30,
-   "stagger": 5,
-   "transition": 14,
-   "wordReveal": 5
-  },
-  "signatureMoves": [
-   "diagram se kreslí postupně (DrawPath), nikdy celý naráz",
-   "uzel se rozsvítí akcentem, když se o něm mluví",
-   "šipka toku: tečka putuje po hraně",
-   "zoom do uzlu odhalí vnitřní diagram",
-   "popisky v mono s vodicí linkou"
-  ],
-  "forbiddenMoves": [
-   "bounce",
-   "overshoot",
-   "barevné výplně",
-   "3D"
-  ],
-  "camera": "statická, plynulý zoom/pan po mřížce",
-  "idle": "pulz toku po hranách"
- },
- "transitions": {
-  "default": "zoomInto",
-  "allowed": [
-   "zoomInto",
-   "fade",
-   "hardCut"
-  ],
-  "frames": 14
- },
- "captions": {
-  "variant": "lower-sentence",
-  "maxWords": 6,
-  "font": "body"
- },
- "scenes": {
-  "recommended": [
-   "DiagramDraw",
-   "FlowGraph",
-   "CodeBlock",
-   "Stat",
-   "TitleMono",
-   "Timeline"
-  ],
-  "forbidden": [
-   "CharacterTalk",
-   "PaperCollage",
-   "Product3DHero"
-  ]
- },
- "assets": {
-  "icons": {
-   "set": "tabler",
-   "stroke": 1.5,
-   "color": "ink"
-  },
-  "illustration": "jen diagramy z kódu",
-  "photo": "výjimečně v rámu 1 px, černobíle",
-  "footageGradeCss": "grayscale(1) contrast(1.1)"
- },
- "audio": {
-  "music": "minimal ambient, téměř neslyšný",
-  "sfx": [
-   "tah pera při kreslení",
-   "tiché cvaknutí u uzlu"
-  ],
-  "vo": "klidný, přesný, profesorský"
- },
- "aiPromptSuffix": "minimal technical blueprint diagram, thin dark lines on light grid background, monochrome with a single red #E94560 accent, no text",
- "qa": {
-  "minContrastText": 7.0,
-  "minContrastLargeText": 3.0,
-  "maxAccentElementsPerFrame": 1,
-  "maxTextLines9x16": 3,
-  "maxTextLines16x9": 2,
-  "maxWordsOnScreen": 12,
-  "readingWordsPerSecond": 3.0,
-  "minSceneMs": 1800,
-  "maxStaticMs": 3500,
-  "glyphTest": "Příliš žluťoučký kůň úpěl ďábelské ódy – 1 234,5 % „uvozovky“"
- },
- "fps": 30,
- "ratios": [
-  "9:16",
-  "16:9"
- ],
- "timing": {
-  "leadInMs": 150,
-  "tailMs": 600,
-  "minSceneMs": 1800
- }
 }
