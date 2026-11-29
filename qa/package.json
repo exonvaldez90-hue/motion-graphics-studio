@@ -1,0 +1,11 @@
+{
+  "name": "qa",
+  "private": true,
+  "type": "module",
+  "description": "QA lint, kontaktní archy, rubric – staví M6",
+  "scripts": {
+    "build": "tsc -p tsconfig.json --noEmit",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": { "typescript": "5.9.3" }
+}

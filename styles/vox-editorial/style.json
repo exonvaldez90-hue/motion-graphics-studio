@@ -1,0 +1,276 @@
+{
+ "id": "vox-editorial",
+ "name": "Collage Explainer (Vox-like)",
+ "version": 2,
+ "kind": "2d",
+ "status": "ready-for-build",
+ "summary": "Novinářský koláž-explainer: papírová textura, výstřižky fotek s rastrem, zvýrazňovač, archivní dokumenty, mapy s ručními značkami, Ken Burns.",
+ "references": [
+  "žánr: datová žurnalistika na YouTube; principy, ne konkrétní grafika"
+ ],
+ "bestFor": [
+  "vysvětlení zprávy",
+  "historie",
+  "geopolitika",
+  "ekonomika"
+ ],
+ "poorFit": [
+  "produktové promo",
+  "tutoriál UI"
+ ],
+ "formats": [
+  "explainer",
+  "documentary"
+ ],
+ "palette": {
+  "bg": "#F1EADB",
+  "bgAlt": "#E6DCC6",
+  "surface": "#FBF7EE",
+  "ink": "#141414",
+  "inkMuted": "#5E574B",
+  "line": "#BDB29C",
+  "accent": "#F2C230",
+  "accent2": "#E5432D",
+  "cool": "#2F6FA3"
+ },
+ "paletteRules": [
+  "accent (žlutá) = zvýrazňovač za textem, nikdy výplň plochy",
+  "accent2 (červená) = šipky, kroužky, podtržení",
+  "fotky černobílé/sepie, barevná jen ta, o které se mluví"
+ ],
+ "type": {
+  "display": {
+   "family": "Archivo",
+   "weight": 800,
+   "width": "condensed (Archivo SemiCondensed)",
+   "tracking": "-0.02em",
+   "lineHeight": 1.0,
+   "case": "sentence"
+  },
+  "body": {
+   "family": "Source Serif 4",
+   "weight": 500,
+   "lineHeight": 1.3
+  },
+  "label": {
+   "family": "IBM Plex Mono",
+   "weight": 500,
+   "tracking": "0.06em",
+   "case": "upper"
+  },
+  "mono": {
+   "family": "IBM Plex Mono",
+   "weight": 400
+  },
+  "scale9x16": {
+   "hero": 120,
+   "h1": 88,
+   "h2": 60,
+   "body": 40,
+   "label": 28,
+   "caption": 46
+  },
+  "scale16x9": {
+   "hero": 140,
+   "h1": 100,
+   "h2": 68,
+   "body": 38,
+   "label": 26,
+   "caption": 44
+  }
+ },
+ "layout": {
+  "grid": {
+   "cols": 12,
+   "gutter": 20
+  },
+  "margin9x16": 64,
+  "margin16x9": 110,
+  "safe9x16": {
+   "top": 160,
+   "bottom": 340,
+   "right": 140
+  },
+  "radius": {
+   "card": 2,
+   "pill": 6
+  },
+  "stroke": 3,
+  "shadow": "0 6px 14px rgba(0,0,0,.25)",
+  "paperCut": {
+   "edge": "torn",
+   "rotationDeg": [
+    -3,
+    3
+   ],
+   "tape": true
+  }
+ },
+ "texture": {
+  "base": "paper",
+  "paper": {
+   "color": "#F1EADB",
+   "fiber": 0.08
+  },
+  "grain": {
+   "opacity": 0.09,
+   "scale": 1.6
+  },
+  "overlay": "halftone-on-photos",
+  "halftone": {
+   "dotPx": 5,
+   "angle": 45
+  },
+  "vignette": 0.18
+ },
+ "motion": {
+  "easing": {
+   "enter": {
+    "name": "cubicOut",
+    "bezier": [
+     0.33,
+     1,
+     0.68,
+     1
+    ]
+   },
+   "exit": {
+    "name": "cubicIn",
+    "bezier": [
+     0.32,
+     0,
+     0.67,
+     0
+    ]
+   },
+   "move": {
+    "name": "cubicInOut",
+    "bezier": [
+     0.65,
+     0,
+     0.35,
+     1
+    ]
+   },
+   "emphasis": {
+    "name": "backOut",
+    "bezier": [
+     0.34,
+     1.56,
+     0.64,
+     1
+    ]
+   }
+  },
+  "springs": {
+   "enter": {
+    "damping": 18,
+    "stiffness": 140,
+    "mass": 1
+   },
+   "stamp": {
+    "damping": 10,
+    "stiffness": 220,
+    "mass": 0.6
+   }
+  },
+  "frames30": {
+   "enter": 12,
+   "exit": 8,
+   "hold": 30,
+   "stagger": 3,
+   "transition": 12,
+   "highlighterSweep": 10
+  },
+  "signatureMoves": [
+   "zvýrazňovač se táhne zleva za slovem (scaleX 0→1, 10 f)",
+   "výstřižek fotky 'přiletí' a dosedne (scale 1.15→1, rotace -6→-2°, stín se zkrátí)",
+   "červený kroužek se ručně dokreslí kolem detailu (DrawPath s jitterem 1.5 px)",
+   "Ken Burns na každé fotce 1.0→1.08",
+   "kamera přejíždí po velké stole-koláži (pan), ne střih"
+  ],
+  "forbiddenMoves": [
+   "sklo/blur karty",
+   "neonová záře",
+   "3D rotace"
+  ],
+  "camera": "pan/zoom po jedné velké ploše; 'stop-motion' 12 fps u výstřižků (posterize time)",
+  "idle": "papír se jemně hýbe 0.5 px šum"
+ },
+ "transitions": {
+  "default": "paperSlide",
+  "allowed": [
+   "paperSlide",
+   "tearReveal",
+   "hardCut",
+   "whipPan"
+  ],
+  "frames": 12
+ },
+ "captions": {
+  "variant": "lower-sentence",
+  "maxWords": 7,
+  "font": "body",
+  "extra": "klíčové slovo dostane žlutý zvýrazňovač"
+ },
+ "scenes": {
+  "recommended": [
+   "CollageBoard",
+   "DocumentZoom",
+   "MapAnnotate",
+   "PhotoCutout",
+   "QuoteCard",
+   "Timeline",
+   "BarChartPaper",
+   "Stat"
+  ],
+  "forbidden": [
+   "PerspectiveStage",
+   "GlassToggleList",
+   "PixelMascot"
+  ]
+ },
+ "assets": {
+  "icons": {
+   "set": "phosphor",
+   "weight": "bold",
+   "color": "ink"
+  },
+  "illustration": "výstřižky fotek s rastrem (rembg + halftone filtr), archivní dokumenty, novinové titulky",
+  "photo": "halftone černobílý výřez s bílým okrajem 6 px",
+  "footageGradeCss": "grayscale(0.6) sepia(0.15) contrast(1.1)",
+  "map": "natural-earth 1:50m, pevnina #D9CFB8, moře #F1EADB, hranice tečkované"
+ },
+ "audio": {
+  "music": "pizzicato/elektronický puls 100–110 BPM, napětí",
+  "sfx": [
+   "papírový šelest při výstřižku",
+   "marker squeak u zvýrazňovače",
+   "razítko 'thump'"
+  ],
+  "vo": "rychlejší novinářský, energický (stability 0.45, style 0.35)"
+ },
+ "aiPromptSuffix": "vintage archival photograph style, black and white halftone print, newspaper paper texture, high contrast, documentary, no text, no logos",
+ "qa": {
+  "minContrastText": 4.5,
+  "minContrastLargeText": 3.0,
+  "maxAccentElementsPerFrame": 1,
+  "maxTextLines9x16": 3,
+  "maxTextLines16x9": 2,
+  "maxWordsOnScreen": 12,
+  "readingWordsPerSecond": 3.0,
+  "minSceneMs": 1500,
+  "maxStaticMs": 3500,
+  "glyphTest": "Příliš žluťoučký kůň úpěl ďábelské ódy – 1 234,5 % „uvozovky“"
+ },
+ "fps": 30,
+ "ratios": [
+  "9:16",
+  "16:9"
+ ],
+ "timing": {
+  "leadInMs": 150,
+  "tailMs": 600,
+  "minSceneMs": 1500
+ }
+}

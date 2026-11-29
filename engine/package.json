@@ -1,0 +1,37 @@
+{
+  "name": "engine",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "registry": "tsx scripts/build-registry.ts",
+    "build": "pnpm registry && tsc -p tsconfig.json --noEmit",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "studio": "pnpm registry && remotion studio src/index.ts",
+    "compositions": "pnpm registry && remotion compositions src/index.ts",
+    "test:schema": "pnpm registry"
+  },
+  "dependencies": {
+    "remotion": "4.0.540",
+    "@remotion/cli": "4.0.540",
+    "@remotion/player": "4.0.540",
+    "@remotion/renderer": "4.0.540",
+    "@remotion/transitions": "4.0.540",
+    "@remotion/paths": "4.0.540",
+    "@remotion/shapes": "4.0.540",
+    "@remotion/noise": "4.0.540",
+    "@remotion/lottie": "4.0.540",
+    "@remotion/google-fonts": "4.0.540",
+    "@remotion/captions": "4.0.540",
+    "@remotion/layout-utils": "4.0.540",
+    "@remotion/motion-blur": "4.0.540",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "@types/node": "22.20.7",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3"
+  }
+}

@@ -1,0 +1,190 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Video Factory storyboard.json",
+ "type": "object",
+ "required": [
+  "revision",
+  "style",
+  "scenes"
+ ],
+ "properties": {
+  "revision": {
+   "type": "integer",
+   "minimum": 1
+  },
+  "style": {
+   "type": "string"
+  },
+  "scenes": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "type",
+     "layout",
+     "vo",
+     "props",
+     "assets"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^s[0-9]{2,3}$"
+     },
+     "beat": {
+      "type": "string",
+      "description": "odkaz na beat ve script.md"
+     },
+     "chapter": {
+      "type": "integer"
+     },
+     "vo": {
+      "type": "string",
+      "description": "přesný úsek komentáře této scény"
+     },
+     "onScreenText": {
+      "type": "string"
+     },
+     "type": {
+      "type": "string",
+      "description": "název scény z katalogu (engine/src/scenes)"
+     },
+     "layout": {
+      "enum": [
+       "full",
+       "splitV",
+       "splitH",
+       "window",
+       "bubble",
+       "speaker"
+      ]
+     },
+     "props": {
+      "type": "object",
+      "description": "validuje zod schéma daného typu scény"
+     },
+     "assets": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "slot",
+        "kind"
+       ],
+       "properties": {
+        "slot": {
+         "type": "string"
+        },
+        "kind": {
+         "enum": [
+          "icon",
+          "photo",
+          "footage",
+          "map",
+          "lottie",
+          "illustration",
+          "ui",
+          "subject",
+          "model3d",
+          "render3d",
+          "character-pose",
+          "ai-image",
+          "ai-video",
+          "avatar"
+         ]
+        },
+        "query": {
+         "type": "string"
+        },
+        "prompt": {
+         "type": "string",
+         "description": "jen pro ai-*; musí končit style.aiPromptSuffix"
+        },
+        "chosen": {
+         "type": "string",
+         "description": "id z assets.json; nastavuje Jirka ve Studiu, Claude nepřepisuje"
+        },
+        "label": {
+         "type": "string",
+         "description": "např. 'ilustrační rekonstrukce'"
+        },
+        "subject": {
+         "type": "string",
+         "description": "reálná věc, o které video mluví (např. 'SpaceX Starship'); spouští řetězec Asset Forge"
+        },
+        "accuracy": {
+         "enum": [
+          "exact",
+          "representative",
+          "illustrative"
+         ],
+         "description": "exact = musí odpovídat realitě (reálný produkt, osoba, místo) → jen ověřené zdroje nebo AI s referencí + kontrola; illustrative = volná ilustrace"
+        },
+        "treatment": {
+         "type": "string",
+         "description": "úprava podle stylu: cutout-paper | halftone | duotone | 3d-render | none (default ze style.assets)"
+        },
+        "reference": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         },
+         "description": "referenční obrázky pro AI (soubor nebo URL se zdrojem)"
+        },
+        "source": {
+         "enum": [
+          "library",
+          "flow-inbox",
+          "ai-auto",
+          "blender",
+          "upload"
+         ],
+         "description": "odkud asset nakonec přišel; zapisuje server"
+        }
+       }
+      }
+     },
+     "emphasis": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "transitionOut": {
+      "type": "string"
+     },
+     "sfx": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "name": {
+         "type": "string"
+        },
+        "atWord": {
+         "type": "string"
+        },
+        "offsetMs": {
+         "type": "number"
+        }
+       }
+      }
+     },
+     "overrides": {
+      "type": "object",
+      "properties": {
+       "16:9": {
+        "type": "object"
+       },
+       "9:16": {
+        "type": "object"
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

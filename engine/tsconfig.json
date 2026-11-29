@@ -1,0 +1,5 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": { "allowImportingTsExtensions": true, "noEmit": true, "lib": ["DOM", "ES2022"], "types": ["node"] },
+  "include": ["src", "scripts", "remotion.config.ts"]
+}

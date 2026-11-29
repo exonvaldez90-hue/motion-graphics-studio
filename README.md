@@ -1,4 +1,24 @@
-# motion-graphics-studio
+# VALDEZ STUDIO
+
+Továrna na motion-graphics videa: vybereš formát, grafický styl a poměr stran (9:16 / 16:9) a dostaneš profesionální video. Jádrem je Remotion; Claude píše skript a storyboard, Studio ti dává kontrolu nad výběrem grafiky a schválením.
+
+- **Specifikace:** `docs/spec/` (začni `README.md`, plán stavby je `06-plan-faze-2.md`).
+- **Styly:** `styles/<id>/` (`style.json`, `bible.md`, `refs/`). Nový styl = nová složka, registr ho najde sám (`pnpm --filter engine registry`).
+- **Workspace:** `engine/` (Remotion), `studio/`, `server/`, `cli/` (`vf`), `qa/`, `projects/<slug>/`, `blender/`.
+- **Průběh stavby:** `docs/progress.md`.
+
+```bash
+pnpm i
+pnpm build                 # validuje styly (registr) + typecheck všech balíčků
+pnpm compositions          # vypíše Remotion kompozice
+pnpm --filter engine studio
+```
+
+V cloudovém kontejneru přidej k Remotion příkazům `--browser-executable=/opt/pw-browsers/chromium`.
+
+---
+
+## Původní knihovna `/style` (zůstává)
 
 # Motion Graphics Style Library
 

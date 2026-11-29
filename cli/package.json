@@ -1,0 +1,11 @@
+{
+  "name": "cli",
+  "private": true,
+  "type": "module",
+  "description": "CLI vf – staví M5",
+  "scripts": {
+    "build": "tsc -p tsconfig.json --noEmit",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": { "typescript": "5.9.3" }
+}

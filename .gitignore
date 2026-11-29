@@ -1,0 +1,13 @@
+node_modules/
+dist/
+out/
+.env
+.DS_Store
+*.log
+# projekty: v gitu jen popisné soubory, ne média
+projects/*/*
+!projects/*/project.json
+!projects/*/storyboard.json
+!projects/*/script.md
+!projects/*/brief.md
+engine/src/style/styles.index.json

@@ -1,0 +1,245 @@
+{
+ "id": "watercolor-storybook",
+ "name": "Watercolor Storybook",
+ "version": 2,
+ "kind": "2d",
+ "status": "draft",
+ "origin": "OpenMontage: styles/anime-ghibli.yaml (přejmenováno; bez napodobování konkrétního studia)",
+ "summary": "Ručně malovaný akvarel: vrstvené krajiny, měkké světlo zlaté hodinky, částice (světlušky, pyl), pomalé prolínání 2–3 obrazů na scénu. Klidné, poetické vyprávění.",
+ "references": [
+  "OpenMontage anime-ghibli playbook"
+ ],
+ "bestFor": [
+  "příběh",
+  "příroda a historie s emocí",
+  "dětské a rodinné téma"
+ ],
+ "poorFit": [
+  "tech UI",
+  "data a grafy"
+ ],
+ "formats": [
+  "story",
+  "documentary",
+  "explainer"
+ ],
+ "palette": {
+  "bg": "#0A0A1A",
+  "bgAlt": "#1B4332",
+  "surface": "rgba(10,10,26,.7)",
+  "ink": "#F5F0E8",
+  "inkMuted": "#8B9A7E",
+  "accent": "#FFB347",
+  "accent2": "#A8E6CF",
+  "blossom": "#FF6B9D",
+  "glow": "#FFF3B0"
+ },
+ "paletteRules": [
+  "každý obraz obsahuje lesní zeleň a teplé zlato",
+  "magické prvky září tyrkysovou nebo světle zlatou",
+  "nikdy neonové barvy"
+ ],
+ "type": {
+  "display": {
+   "family": "Fraunces",
+   "weight": 500,
+   "tracking": "0.01em",
+   "lineHeight": 1.05,
+   "case": "sentence"
+  },
+  "body": {
+   "family": "Nunito",
+   "weight": 400,
+   "lineHeight": 1.6
+  },
+  "label": {
+   "family": "Nunito",
+   "weight": 700,
+   "tracking": "0.08em",
+   "case": "upper"
+  },
+  "mono": {
+   "family": "JetBrains Mono",
+   "weight": 400
+  },
+  "scale9x16": {
+   "hero": 112,
+   "h1": 84,
+   "h2": 58,
+   "body": 38,
+   "label": 24,
+   "caption": 44
+  },
+  "scale16x9": {
+   "hero": 125,
+   "h1": 94,
+   "h2": 65,
+   "body": 38,
+   "label": 22,
+   "caption": 44
+  }
+ },
+ "layout": {
+  "grid": {
+   "cols": 6,
+   "gutter": 24
+  },
+  "margin9x16": 80,
+  "margin16x9": 140,
+  "safe9x16": {
+   "top": 160,
+   "bottom": 340,
+   "right": 140
+  },
+  "radius": {
+   "card": 16,
+   "pill": 999
+  },
+  "stroke": 1,
+  "shadow": "0 4px 30px rgba(168,230,207,.15)"
+ },
+ "texture": {
+  "base": "painted-image",
+  "grain": {
+   "opacity": 0.06
+  },
+  "overlay": "particles (fireflies #FFE082)",
+  "vignette": 0.3
+ },
+ "motion": {
+  "easing": {
+   "enter": {
+    "name": "sineInOut",
+    "bezier": [
+     0.37,
+     0,
+     0.63,
+     1
+    ]
+   },
+   "exit": {
+    "name": "sineInOut",
+    "bezier": [
+     0.37,
+     0,
+     0.63,
+     1
+    ]
+   },
+   "move": {
+    "name": "sineInOut",
+    "bezier": [
+     0.37,
+     0,
+     0.63,
+     1
+    ]
+   },
+   "emphasis": {
+    "name": "cubicOut",
+    "bezier": [
+     0.33,
+     1,
+     0.68,
+     1
+    ]
+   }
+  },
+  "springs": {
+   "enter": {
+    "damping": 20,
+    "stiffness": 60,
+    "mass": 1
+   }
+  },
+  "frames30": {
+   "enter": 30,
+   "exit": 24,
+   "hold": 60,
+   "stagger": 8,
+   "transition": 30,
+   "wordReveal": 8
+  },
+  "signatureMoves": [
+   "2–3 varianty obrazu se prolínají (simulace pohybu listí/světla)",
+   "paralaxa 3 vrstev (popředí, střed, pozadí)",
+   "světlušky driftují",
+   "světlo se během scény posune (lightingFrom→lightingTo)",
+   "titulek se zjeví fade + drift nahoru 8 px"
+  ],
+  "forbiddenMoves": [
+   "rychlé střihy",
+   "bounce",
+   "glitch",
+   "tvrdé geometrické tvary"
+  ],
+  "camera": "pomalý Ken Burns / paralaxa",
+  "idle": "částice"
+ },
+ "transitions": {
+  "default": "crossDissolve",
+  "allowed": [
+   "crossDissolve",
+   "drift"
+  ],
+  "frames": 30
+ },
+ "captions": {
+  "variant": "lower-sentence",
+  "maxWords": 6,
+  "font": "body"
+ },
+ "scenes": {
+  "recommended": [
+   "PaintedScene",
+   "ParallaxLayers",
+   "TitleSerif",
+   "QuoteCard"
+  ],
+  "forbidden": [
+   "UIMock",
+   "WarRoomHUD",
+   "KaraokeCaptions"
+  ]
+ },
+ "assets": {
+  "icons": {
+   "set": "none"
+  },
+  "illustration": "AI malby (Nano Banana) se seed managementem, 2–3 varianty na scénu; bez textu v obraze",
+  "photo": "nepoužívat",
+  "footageGradeCss": "none"
+ },
+ "audio": {
+  "music": "ambientní klavír, smyčce, zvuky přírody",
+  "sfx": [
+   "vítr",
+   "voda",
+   "jemné zvonky u magických prvků"
+  ],
+  "vo": "vřelý, nespěchající vypravěč"
+ },
+ "aiPromptSuffix": "hand-painted watercolor storybook illustration, soft diffused golden-hour light, lush layered natural environment, deep forest greens and warm golds, painterly brushstrokes, atmospheric depth, no text",
+ "qa": {
+  "minContrastText": 4.5,
+  "minContrastLargeText": 3.0,
+  "maxAccentElementsPerFrame": 1,
+  "maxTextLines9x16": 3,
+  "maxTextLines16x9": 2,
+  "maxWordsOnScreen": 12,
+  "readingWordsPerSecond": 3.0,
+  "minSceneMs": 3500,
+  "maxStaticMs": 7000,
+  "glyphTest": "Příliš žluťoučký kůň úpěl ďábelské ódy – 1 234,5 % „uvozovky“"
+ },
+ "fps": 30,
+ "ratios": [
+  "9:16",
+  "16:9"
+ ],
+ "timing": {
+  "leadInMs": 150,
+  "tailMs": 600,
+  "minSceneMs": 1800
+ }
+}

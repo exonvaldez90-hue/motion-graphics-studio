@@ -1,0 +1,298 @@
+{
+ "id": "product-3d-noir",
+ "name": "Product 3D Noir",
+ "version": 2,
+ "kind": "3d",
+ "status": "draft",
+ "origin": "Jirkovo video halcyon-one.mp4 (Claude, dříve)",
+ "summary": "Prémiová 3D produktová prezentace: černá prázdnota, jedno měkké světlo shora, kartáčovaný kov, perforace, teplá oranžová záře uvnitř. Explodovaný pohled po svislé ose, pomalý orbit, prostrkaný wordmark a serifová kurzíva.",
+ "references": [
+  "refs/halcyon-sheet.jpg"
+ ],
+ "bestFor": [
+  "produkt a hardware",
+  "jak to funguje uvnitř",
+  "tech launch",
+  "prémiový explainer o technologii"
+ ],
+ "poorFit": [
+  "zprávy",
+  "osobní vlog",
+  "dětský obsah"
+ ],
+ "formats": [
+  "explainer",
+  "story"
+ ],
+ "render3d": {
+  "engine": "blender-cycles",
+  "where": "Jirkův PC přes Blender MCP (je připojený), nebo AI (obraz → video)",
+  "output": "PNG sekvence s alfou nebo EXR, 30 fps; Remotion jen kompozice + typografie + zvuk",
+  "lighting": "1 velký softbox shora-zezadu, rim světlo vlevo, žádné HDRI barvy; emisní materiál (#FF7A1A) uvnitř produktu",
+  "materials": [
+   "kartáčovaný hliník/ocel (roughness 0.35)",
+   "černý eloxovaný kov s perforací",
+   "sklo s mírným zakalením",
+   "emisní oranžová"
+  ],
+  "camera": "50–85 mm, pomalý orbit ≤ 25° za 4 s, mírný dolly-in; DOF f/2.8 na produkt",
+  "shots": [
+   "hero celek",
+   "explodovaný pohled (díly se rozjedou po ose Y s rozestupem 18 %)",
+   "detail dílu s popiskem",
+   "zpětné složení",
+   "packshot s wordmarkem"
+  ]
+ },
+ "palette": {
+  "bg": "#07080A",
+  "bgAlt": "#0E1013",
+  "surface": "#16181C",
+  "ink": "#E9E7E2",
+  "inkMuted": "#8A8D93",
+  "metal": "#B9BDC3",
+  "accent": "#FF7A1A",
+  "accentGlow": "#FFB15C",
+  "line": "#2A2D33"
+ },
+ "paletteRules": [
+  "oranžová jen jako světlo vycházející z produktu, nikdy plocha UI",
+  "text bílý nebo šedý, nikdy barevný",
+  "pozadí vždy černé se slabým kuželem světla"
+ ],
+ "type": {
+  "display": {
+   "family": "Inter Tight",
+   "weight": 300,
+   "tracking": "0.45em",
+   "lineHeight": 1.0,
+   "case": "upper"
+  },
+  "displayAccent": {
+   "family": "Inter Tight",
+   "weight": 700,
+   "tracking": "0.45em"
+  },
+  "body": {
+   "family": "Inter Tight",
+   "weight": 400,
+   "lineHeight": 1.3
+  },
+  "label": {
+   "family": "Inter Tight",
+   "weight": 500,
+   "tracking": "0.3em",
+   "case": "upper"
+  },
+  "tagline": {
+   "family": "Instrument Serif",
+   "style": "italic",
+   "color": "inkMuted"
+  },
+  "mono": {
+   "family": "JetBrains Mono",
+   "weight": 400
+  },
+  "scale9x16": {
+   "hero": 72,
+   "h1": 56,
+   "h2": 40,
+   "body": 34,
+   "label": 22,
+   "caption": 40
+  },
+  "scale16x9": {
+   "hero": 81,
+   "h1": 63,
+   "h2": 45,
+   "body": 34,
+   "label": 20,
+   "caption": 40
+  }
+ },
+ "layout": {
+  "grid": {
+   "cols": 6,
+   "gutter": 24
+  },
+  "margin9x16": 80,
+  "margin16x9": 140,
+  "safe9x16": {
+   "top": 160,
+   "bottom": 340,
+   "right": 140
+  },
+  "radius": {
+   "card": 4,
+   "pill": 999
+  },
+  "stroke": 1,
+  "shadow": "none",
+  "callout": "tenká linka 1 px od dílu k popisku (label + 1 řádek body), konec linky = tečka 6 px"
+ },
+ "texture": {
+  "base": "black-void",
+  "spot": {
+   "center": [
+    0.5,
+    0.4
+   ],
+   "radius": 0.55,
+   "from": "#14161A",
+   "to": "#07080A"
+  },
+  "grain": {
+   "opacity": 0.04,
+   "scale": 1.0
+  },
+  "overlay": "none",
+  "vignette": 0.35,
+  "bloom": {
+   "threshold": 0.8,
+   "intensity": 0.6,
+   "onlyOn": "accent"
+  }
+ },
+ "motion": {
+  "easing": {
+   "enter": {
+    "name": "quartOut",
+    "bezier": [
+     0.25,
+     1,
+     0.5,
+     1
+    ]
+   },
+   "exit": {
+    "name": "cubicIn",
+    "bezier": [
+     0.32,
+     0,
+     0.67,
+     0
+    ]
+   },
+   "move": {
+    "name": "sineInOut",
+    "bezier": [
+     0.37,
+     0,
+     0.63,
+     1
+    ]
+   },
+   "emphasis": {
+    "name": "expoOut",
+    "bezier": [
+     0.16,
+     1,
+     0.3,
+     1
+    ]
+   }
+  },
+  "springs": {
+   "enter": {
+    "damping": 200,
+    "stiffness": 60,
+    "mass": 1.2
+   }
+  },
+  "frames30": {
+   "enter": 24,
+   "exit": 14,
+   "hold": 45,
+   "stagger": 6,
+   "transition": 18,
+   "wordReveal": 4
+  },
+  "signatureMoves": [
+   "explodovaný pohled: díly se rozjedou po svislé ose a zase složí",
+   "vnitřní oranžová záře se rozsvítí s bloomem (0→1 za 20 snímků)",
+   "wordmark: písmena se rozestoupí z tracking 0.2em→0.45em + opacity",
+   "popisek dílu: linka se dokreslí od dílu (DrawPath), pak text",
+   "pomalý orbit kamery bez střihu"
+  ],
+  "forbiddenMoves": [
+   "rychlé střihy < 1,5 s",
+   "bounce",
+   "barevné přechody",
+   "víc než 1 světelný akcent"
+  ],
+  "camera": "vždy v pohybu, ale pomalu (orbit/dolly); žádné třesení",
+  "idle": "kamera driftuje 1° / 2 s"
+ },
+ "transitions": {
+  "default": "fadeThroughBlack",
+  "allowed": [
+   "fadeThroughBlack",
+   "matchCut",
+   "dofCross"
+  ],
+  "frames": 18
+ },
+ "captions": {
+  "variant": "lower-sentence",
+  "maxWords": 6,
+  "font": "label"
+ },
+ "scenes": {
+  "recommended": [
+   "Product3DHero",
+   "ExplodedView",
+   "PartCallout",
+   "Wordmark",
+   "SpecList",
+   "Stat"
+  ],
+  "forbidden": [
+   "CharacterTalk",
+   "PaperCollage",
+   "KaraokeCaptions"
+  ]
+ },
+ "assets": {
+  "icons": {
+   "set": "lucide",
+   "stroke": 1,
+   "color": "inkMuted"
+  },
+  "illustration": "žádná; jen 3D rendery a typografie",
+  "photo": "jen jako odraz/textura v 3D",
+  "footageGradeCss": "saturate(0.8) contrast(1.15) brightness(0.9)",
+  "model3d": "zdroje: vlastní model v Blenderu (procedurálně Claude přes Blender MCP), Sketchfab (CC, ověřit licenci), Poly Haven (CC0 materiály a HDRI), NASA 3D Resources (PD), AI image→3D (Higgsfield generate_3d, creative-claw image_to_3d) jen jako hrubý tvar"
+ },
+ "audio": {
+  "music": "temný ambient, sub-bas, 70 BPM, bez melodie",
+  "sfx": [
+   "kovové 'clink' u rozjetí dílů",
+   "nízký hum při rozsvícení",
+   "whoosh u orbitu"
+  ],
+  "vo": "hluboký, pomalý, sebevědomý (stability 0.65)"
+ },
+ "aiPromptSuffix": "premium product render, pure black seamless void, single soft overhead key light, brushed metal and black anodized perforated aluminum, warm orange internal glow #FF7A1A, shallow depth of field, cinematic, no text",
+ "qa": {
+  "minContrastText": 4.5,
+  "minContrastLargeText": 3.0,
+  "maxAccentElementsPerFrame": 1,
+  "maxTextLines9x16": 3,
+  "maxTextLines16x9": 2,
+  "maxWordsOnScreen": 8,
+  "readingWordsPerSecond": 3.0,
+  "minSceneMs": 2500,
+  "maxStaticMs": 5000,
+  "glyphTest": "Příliš žluťoučký kůň úpěl ďábelské ódy – 1 234,5 % „uvozovky“"
+ },
+ "fps": 30,
+ "ratios": [
+  "9:16",
+  "16:9"
+ ],
+ "timing": {
+  "leadInMs": 150,
+  "tailMs": 600,
+  "minSceneMs": 1800
+ }
+}

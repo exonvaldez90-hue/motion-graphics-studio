@@ -1,0 +1,275 @@
+{
+ "id": "soft-3d-clay",
+ "name": "Soft 3D Clay",
+ "version": 2,
+ "kind": "3d",
+ "status": "draft",
+ "origin": "Jirkův požadavek na 3D styly (29. 11. 2026); žánr 3D ikon a 'clay' explainerů",
+ "summary": "Hravé měkké 3D: matné 'plastelínové' objekty se zaoblenými hranami, pastelová paleta, měkké globální osvětlení, izometrická kamera. Ideální pro explainery, kde se objekty skládají a přesouvají.",
+ "references": [
+  "žánr: 3D ikony a clay explainery; principy, ne konkrétní grafika"
+ ],
+ "bestFor": [
+  "jak to funguje",
+  "finance a data hravě",
+  "aplikace a služby",
+  "vzdělávání"
+ ],
+ "poorFit": [
+  "vážný dokument",
+  "válka"
+ ],
+ "formats": [
+  "explainer",
+  "tutorial"
+ ],
+ "render3d": {
+  "engine": "@remotion/three pro jednoduché scény (izometrie, matné materiály – tady three.js stačí) nebo Blender (Eevee/Cycles) pro hero snímky",
+  "output": "Remotion přímo, nebo PNG sekvence s alfou",
+  "lighting": "měkké plošné světlo + ambient occlusion, stíny rozmazané",
+  "materials": [
+   "matný plast (roughness 0.6)",
+   "clay (subsurface 0.1)"
+  ],
+  "camera": "izometrická 35°/45°, ortografická; pomalé posuny"
+ },
+ "palette": {
+  "bg": "#F3EFFA",
+  "bgAlt": "#E8E1F5",
+  "surface": "#FFFFFF",
+  "ink": "#231F3A",
+  "inkMuted": "#6E6890",
+  "accent": "#6C4CF1",
+  "accent2": "#FF8A65",
+  "mint": "#7ED6B5",
+  "sun": "#FFD166"
+ },
+ "paletteRules": [
+  "objekty pastelové, pozadí světlé a jednolité s jemným přechodem",
+  "akcent (fialová) jen na hlavní objekt nebo slovo",
+  "max 4 barvy objektů ve scéně"
+ ],
+ "type": {
+  "display": {
+   "family": "Plus Jakarta Sans",
+   "weight": 800,
+   "tracking": "-0.02em",
+   "lineHeight": 1.02,
+   "case": "sentence"
+  },
+  "displayAccent": {
+   "family": "Plus Jakarta Sans",
+   "weight": 800,
+   "color": "accent"
+  },
+  "body": {
+   "family": "Plus Jakarta Sans",
+   "weight": 500,
+   "lineHeight": 1.3
+  },
+  "label": {
+   "family": "Plus Jakarta Sans",
+   "weight": 700,
+   "tracking": "0.04em",
+   "case": "upper"
+  },
+  "mono": {
+   "family": "JetBrains Mono",
+   "weight": 500
+  },
+  "scale9x16": {
+   "hero": 120,
+   "h1": 90,
+   "h2": 60,
+   "body": 40,
+   "label": 26,
+   "caption": 46
+  },
+  "scale16x9": {
+   "hero": 134,
+   "h1": 101,
+   "h2": 67,
+   "body": 40,
+   "label": 24,
+   "caption": 46
+  }
+ },
+ "layout": {
+  "grid": {
+   "cols": 6,
+   "gutter": 24
+  },
+  "margin9x16": 72,
+  "margin16x9": 120,
+  "safe9x16": {
+   "top": 160,
+   "bottom": 340,
+   "right": 140
+  },
+  "radius": {
+   "card": 28,
+   "pill": 999
+  },
+  "stroke": 0,
+  "shadow": "0 24px 48px rgba(35,31,58,.14)"
+ },
+ "texture": {
+  "base": "soft-gradient",
+  "gradient": {
+   "from": "#F7F4FC",
+   "to": "#E8E1F5",
+   "angle": 160
+  },
+  "grain": {
+   "opacity": 0.03,
+   "scale": 1.0
+  },
+  "overlay": "none",
+  "vignette": 0.05
+ },
+ "motion": {
+  "easing": {
+   "enter": {
+    "name": "backOut",
+    "bezier": [
+     0.34,
+     1.56,
+     0.64,
+     1
+    ]
+   },
+   "exit": {
+    "name": "cubicIn",
+    "bezier": [
+     0.32,
+     0,
+     0.67,
+     0
+    ]
+   },
+   "move": {
+    "name": "cubicInOut",
+    "bezier": [
+     0.65,
+     0,
+     0.35,
+     1
+    ]
+   },
+   "emphasis": {
+    "name": "backOut",
+    "bezier": [
+     0.34,
+     1.56,
+     0.64,
+     1
+    ]
+   }
+  },
+  "springs": {
+   "enter": {
+    "damping": 13,
+    "stiffness": 140,
+    "mass": 0.9
+   },
+   "pop": {
+    "damping": 10,
+    "stiffness": 200,
+    "mass": 0.7
+   }
+  },
+  "frames30": {
+   "enter": 16,
+   "exit": 10,
+   "hold": 24,
+   "stagger": 4,
+   "transition": 14,
+   "wordReveal": 4
+  },
+  "signatureMoves": [
+   "objekt spadne a 'žuchne' (squash 0.85→1.05→1)",
+   "díly se skládají jako stavebnice",
+   "kamera přejede izometricky na další 'ostrůvek'",
+   "číslo vyroste jako 3D sloupec",
+   "objekt se pomalu otáčí na podstavci"
+  ],
+  "forbiddenMoves": [
+   "fotoreal",
+   "ostré stíny",
+   "glitch",
+   "tmavé pozadí"
+  ],
+  "camera": "izometrický pan mezi ostrůvky, žádné střihy uvnitř kapitoly",
+  "idle": "objekty se vznáší ±4 px / 3 s"
+ },
+ "transitions": {
+  "default": "isoPan",
+  "allowed": [
+   "isoPan",
+   "popSwap",
+   "hardCut"
+  ],
+  "frames": 14
+ },
+ "captions": {
+  "variant": "pill-word",
+  "maxWords": 3,
+  "font": "label"
+ },
+ "scenes": {
+  "recommended": [
+   "IsoIsland",
+   "Object3DPop",
+   "Bar3D",
+   "StepsStack",
+   "TitleBold",
+   "Stat"
+  ],
+  "forbidden": [
+   "MapFly3D",
+   "PaperCollage",
+   "WarRoomHUD"
+  ]
+ },
+ "assets": {
+  "icons": {
+   "set": "3d-icons (IconScout 3D / vlastní render)",
+   "color": "palette"
+  },
+  "illustration": "3D objekty: vlastní Blender/three.js, Kenney a Quaternius (CC0), IconScout 3D (licence per položka), AI 3D (Higgsfield generate_3d)",
+  "photo": "nepoužívat",
+  "footageGradeCss": "none"
+ },
+ "audio": {
+  "music": "hravá elektronika / marimba 110 BPM",
+  "sfx": [
+   "měkké 'bonk' u dopadu",
+   "bubble pop",
+   "whoosh u panu"
+  ],
+  "vo": "přátelský, energický"
+ },
+ "aiPromptSuffix": "soft 3D clay render, matte pastel materials, rounded edges, soft global illumination, ambient occlusion, isometric view, light lavender background #F3EFFA, violet #6C4CF1 accent, no text",
+ "qa": {
+  "minContrastText": 4.5,
+  "minContrastLargeText": 3.0,
+  "maxAccentElementsPerFrame": 1,
+  "maxTextLines9x16": 3,
+  "maxTextLines16x9": 2,
+  "maxWordsOnScreen": 12,
+  "readingWordsPerSecond": 3.0,
+  "minSceneMs": 1800,
+  "maxStaticMs": 3500,
+  "glyphTest": "Příliš žluťoučký kůň úpěl ďábelské ódy – 1 234,5 % „uvozovky“"
+ },
+ "fps": 30,
+ "ratios": [
+  "9:16",
+  "16:9"
+ ],
+ "timing": {
+  "leadInMs": 150,
+  "tailMs": 600,
+  "minSceneMs": 1800
+ }
+}
