@@ -195,4 +195,4 @@ Jednotka je **sezení** = jedna session Claude Code s jedním milníkem nebo jeh
 | M14 Vlastní motion graphics | 3–4 | ⏸ vygenerovat prvky MG ve Flow; schválení konceptů a ukázkového videa |
 | **Celkem** | **~27–37 sezení** | ~9 zastávek |
 
-Kalendářní délku určují hlavně zastávky ⏸, ne strojový čas. Pořadí dodávek: M0 → M1 (⏸ styly) → M2 → M3 (⏸ scény) → M4 → M5 (první celé video) → M6 → M10 → M11 → M7 → M8 → M12 → M13 → M9.
+Kalendářní délku určují hlavně zastávky ⏸, ne strojový čas. Pořadí dodávek: M0 → M1 (⏸ styly) → M2 → M3 (⏸ scény) → M4 → M5 (první celé video) → M6 → M10 → M14 (vlastní MG) → M11 → M7 → M8 → M12 → M13 → M9.
