@@ -5,3 +5,4 @@ Jednotka odhadu je sezení (viz `docs/spec/06-plan-faze-2.md`, „Odhad“). Po 
 | Datum | Milník | Sezení | Aktivní čas | Ověřeno | Co brzdilo / poznámky |
 |---|---|---|---|---|---|
 | 2026-11-29 | M0 Repo a kostra | 1 | ~25 min | `pnpm i && pnpm -r build` projde; registr validuje 13 stylů; `remotion compositions` vypíše `StyleGallery` (9:16) a `StyleGallery-16x9`; testovací still se vyrenderoval | Validace odhalila chybějící `palette.accent` ve `war-room-doc` (doplněno #C82835). Větev `add-paper-thread-profile` mergnuta (fast-forward). Remotion pinnut na 4.0.540, React 19.3.1, zod 4.6.7. |
+| M1 | fonty z tokenů (latin-ext), Text/Em/Label, StyleBackground, 10 hero 2D stylů | hotovo, čeká na schválení vzhledu (Jirka) |

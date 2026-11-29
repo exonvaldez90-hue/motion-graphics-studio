@@ -1,9 +1,8 @@
 import React from "react";
 import { Composition } from "remotion";
-import { StyleGallery, GALLERY_SECONDS_PER_STYLE } from "./compositions/StyleGallery";
-import { STYLE_IDS } from "./style/registry";
+import { StyleGallery, GALLERY_SECONDS_PER_STYLE, GALLERY_IDS } from "./compositions/StyleGallery";
 
-const galleryFrames = STYLE_IDS.length * GALLERY_SECONDS_PER_STYLE * 30;
+const galleryFrames = GALLERY_IDS.length * GALLERY_SECONDS_PER_STYLE * 30;
 
 export const RemotionRoot: React.FC = () => (
   <>
