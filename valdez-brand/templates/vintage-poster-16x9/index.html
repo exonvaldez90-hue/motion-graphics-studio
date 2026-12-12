@@ -84,7 +84,7 @@
         d.className = "ln" + (/^\*.*\*$/.test(t) ? " k" : "");
         d.textContent = t.replace(/\*/g, ""); box.appendChild(d); return d;
       });
-      const maxH = P ? 1150 : 780;
+      const maxH = P ? 1040 : 780;
       function fit() {
         let total = 0;
         const fss = lnEls.map((d) => { d.style.fontSize = "100px"; return 100 * L.lw / (d.offsetWidth || 1); });
