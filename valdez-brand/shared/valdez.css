@@ -1,0 +1,51 @@
+/* Valdez Video brand v1 – sdílené tokeny pro HyperFrames šablony (schváleno 2026-12-12) */
+:root{
+  --v-black:#0B0B0C; --v-orange:#FE5A05; --v-paper:#F4EEE1; --v-white:#FFFFFF;
+  --v-s1:#161618; --v-s2:#232326; --v-glow:#FF8A3D; --v-deep:#C2410C; --v-muted:#A1A1A6; --v-rec:#FF3B30;
+  --v-glass:rgba(255,255,255,.08); --v-glass-line:rgba(255,255,255,.14);
+  --v-pw:#FAF7F0; --v-ink:#111111; --v-kraft:#D9D0BE; --v-dot:#8A857C;
+  --f-display:"Inter Tight",system-ui,sans-serif;
+  --f-caption:"Barlow Condensed",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,monospace;
+  --f-poster:"Anton",sans-serif;
+  --f-main:"Gabarito","Inter Tight",sans-serif;
+  --f-serif:"Instrument Serif",Georgia,serif;
+  --slant:6deg;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{overflow:hidden;background:var(--v-black)}
+.clip{position:absolute;inset:0}
+/* panel = absolutně umístěný box, tvar dává clip-path z valdez-motion.js */
+.panel{position:absolute;overflow:visible}
+.panel>.fill{position:absolute;inset:0}
+.panel>.body{position:absolute;inset:0}
+.panel svg.edge{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.chip{position:absolute;display:inline-flex;align-items:center;gap:.55em;border-radius:999px;font:600 var(--chip,30px)/1 var(--f-mono);letter-spacing:.06em;color:#fff;background:rgba(0,0,0,.62);padding:.55em 1em;white-space:nowrap}
+.chip .dot{width:.55em;height:.55em;border-radius:50%;background:var(--v-rec);box-shadow:0 0 .6em var(--v-rec)}
+.glass .chip{background:rgba(255,255,255,.10);border:1.5px solid rgba(255,255,255,.22);backdrop-filter:blur(14px)}
+.mono{font-family:var(--f-mono)}
+.caret{display:inline-block;width:.55em;height:1.05em;background:var(--v-orange);vertical-align:-.15em;margin-left:.05em}
+.placeholder{position:absolute;inset:0;background:radial-gradient(80% 70% at 70% 30%,#3a3a40,#121214);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.35);font:600 28px var(--f-mono);letter-spacing:.2em}
+img.cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* toggle */
+.toggle{position:relative;border-radius:999px;background:#151517;box-shadow:inset 0 0 0 3px rgba(255,255,255,.12),inset 0 6px 14px rgba(0,0,0,.6)}
+.toggle .lbl{position:absolute;left:12%;top:50%;transform:translateY(-50%);font:600 var(--tg-font,44px) var(--f-display);color:#e9e9ec}
+.toggle .knob{position:absolute;top:7%;bottom:7%;border-radius:999px;background:linear-gradient(180deg,var(--v-glow),var(--v-orange) 55%,var(--v-deep));box-shadow:0 0 40px rgba(254,90,5,.75),inset 0 2px 0 rgba(255,255,255,.45)}
+.toggle .knob i{position:absolute;right:5%;top:8%;bottom:8%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 35%,rgba(255,255,255,.85),rgba(255,210,180,.35) 60%,rgba(255,255,255,.15));box-shadow:inset 0 0 0 3px rgba(255,255,255,.55)}
+.toggle .knob b{position:absolute;left:14%;top:50%;transform:translateY(-50%);display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
+.toggle .knob b span{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.35);box-shadow:inset 0 1px 1px rgba(0,0,0,.35)}
+/* captions */
+.caps{position:absolute;display:flex;flex-wrap:wrap;align-content:flex-start;gap:16px 18px}
+.cap{display:inline-block;font:800 var(--cap,72px)/1 var(--f-caption);text-transform:uppercase;color:#fff;padding:.12em .28em .08em;border-radius:.16em;white-space:nowrap}
+.classic .cap{background:#0B0B0C}
+.glass .cap{background:rgba(255,255,255,.09);border:2px solid rgba(255,255,255,.2);backdrop-filter:blur(12px)}
+.cap.k{background:var(--v-orange)!important;border-color:var(--v-glow)!important;color:#fff}
+/* vintage */
+.paper{background-color:var(--v-pw)}
+.halftone{background-image:radial-gradient(rgba(17,17,17,.075) 1.4px,transparent 1.7px);background-size:9px 9px}
+.poster{font-family:var(--f-poster);text-transform:uppercase;line-height:.9;color:var(--v-ink)}
+.poster em{font-style:normal;color:var(--v-orange)}
+.torn{background:#fff;box-shadow:0 12px 28px rgba(0,0,0,.16)}
+.tape{position:absolute;background:rgba(217,208,190,.85);box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.stamp{font:700 var(--st,26px)/1 var(--f-mono);border:4px solid var(--v-ink);padding:.45em .9em;letter-spacing:.08em;color:var(--v-ink)}
+.serif{font-family:var(--f-serif);font-style:italic}

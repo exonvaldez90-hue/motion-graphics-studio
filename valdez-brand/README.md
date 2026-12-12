@@ -1,0 +1,50 @@
+# Valdez Video – brand v1 (2026)
+
+Sjednocený brand pro videa **Valdez Video**: dva styly, oba formáty, šablony v [HyperFrames](https://hyperframes.heygen.com) (HTML + GSAP → MP4).
+Schváleno: barvy a fonty (12. 12. 2026). Šablony a styl animace čekají na schválení.
+
+## Barvy (jádro)
+| Token | HEX | Použití |
+|---|---|---|
+| Černá | `#0B0B0C` | pozadí DARK, inkoust (logo zůstává `#000000`) |
+| Oranžová | `#FE5A05` | sekundární DARK / akcent VINTAGE (změřeno z loga) |
+| Papír | `#F4EEE1` | karty DARK, papír VINTAGE |
+| Bílá | `#FFFFFF` | akcent DARK, text |
+
+Doplňkové odstíny a mapování starých barev (`#FA8003` → `#FE5A05` atd.) jsou v [`tokens.json`](tokens.json).
+
+## Fonty (Google Fonts, OFL – lokální kopie v `shared/fonts/`)
+- **DARK_NEW**: nadpisy a text Inter Tight · titulky Barlow Condensed · mono JetBrains Mono
+- **VINTAGE_LIGHT**: titulky/plakát Anton · hlavní Gabarito · akcent Instrument Serif Italic · mono JetBrains Mono
+
+## Šablony (`templates/`)
+| Šablona | Formát | Popis |
+|---|---|---|
+| `dark-split-16x9` | 1920×1080 | Médium + lišta moderátora + karta promptu + karta nástroje s přepínačem. Rozvržení 1:1 podle originálu, varianta `glass` / `classic`. |
+| `dark-stack-9x16` | 1080×1920 | Médium + karta nástroje + panel moderátora s titulky a výřezem osoby. Rozvržení podle originálu REEL, `glass` / `classic`. |
+| `vintage-poster-16x9`, `vintage-poster-9x16` | oba | Plakátový titulek (Anton) + ČB výřez s oranžovou konturou + bubliny + serif akcent. |
+| `vintage-torn-16x9`, `vintage-torn-9x16` | oba | Titulek + roztržený papírový pás se serif větou + patička. Pozadí `orange` / `paper`. |
+
+Texty ve výchozích hodnotách jsou jen ilustrativní, vše se mění přes proměnné.
+
+### Geometrie DARK (šikmá hrana 6°)
+- 16:9 – médium `19,27 → 1079,737`, lišta `19,761 → 1079,1053`, avatar Ø316 se středem `202,891`, prompt `1098,27 → 1899,540/624`, nástroj `1098,648/564 → 1899,1053`, mezery 24 px, rádius 44.
+- 9:16 – médium `53,53 → 1027,700/802`, nástroj `53,728/830 → 1027,1157`, moderátor `53,1190 → 1027,1598`, pod ním oranžová podlaha a výřez osoby, rádius 52.
+
+## Použití
+```bash
+cd valdez-brand/templates/dark-split-16x9
+npm run dev        # sync sdílených souborů + náhled v prohlížeči
+npm run render -- --variables '{"variant":"classic","prompt":"…","toolName":"Kling"}'
+```
+`npm run sync` (spouští se automaticky) zkopíruje `shared/` a `assets/` do šablony – HyperFrames servíruje jen složku projektu. Zkopírované složky se necommitují.
+
+## Pohybový jazyk
+**DARK_NEW** (30 fps, plynule): panely najíždí zespodu s rozostřením (`expo.out`, 0,7 s, rozestup 0,08 s) · světelný přejezd přes sklo · prompt se píše po znacích s oranžovým kurzorem · přepínač naskočí s `back.out` · titulky vyskakují po slovech, klíčové slovo oranžově · odchod zoom + rozostření.
+**VINTAGE_LIGHT** (krokově, 12 fps): slova dopadají jako razítka (`steps(3)`) · výstřižky vyjedou s přetažením · papír se chvěje (boil, deterministický) · roztržení papíru · psaní serif akcentu.
+**Přechod mezi záběry**: šikmý wipe pod úhlem brandu 6° – oranžový v DARK, černý/oranžový krokový ve VINTAGE.
+
+Sdílené funkce: [`shared/valdez-motion.js`](shared/valdez-motion.js) (`shapePanel`, `panelsIn/Out`, `sweep`, `typeText`, `toggleOn`, `wordsPop`, `slantWipe`, `boil`, `stamp`, `cutIn`, `tornClip`, `swapWord`).
+
+## Assety
+`assets/placeholder/` obsahuje jen dočasné ukázky z Jirkových podkladů. Finální assety (textury papíru, výřezy, 3D objekty, ikony) se generují v Google Flow (Nano Banana 3) podle samostatného návodu s prompty.
