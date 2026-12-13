@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="cs" data-composition-variables='[
+  {"id":"title","type":"string","label":"Nadpis ukázky","default":"VALDEZ · KÁMEN UI"},
+  {"id":"progress","type":"number","label":"Progress bar (0–100)","default":60},
+  {"id":"slider","type":"number","label":"Slider (0–100)","default":75}
+]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="shared/fonts.css" />
+    <link rel="stylesheet" href="shared/valdez.css" />
+    <link rel="stylesheet" href="shared/stone-ui.css" />
+    <script src="shared/valdez-motion.js"></script>
+    <style>
+      html, body { width: 1920px; height: 1080px; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: radial-gradient(110% 80% at 35% 0%, #2a2a2e, #161618 45%, #0B0B0C 82%); }
+      .it { position: absolute; }
+      #title { left: 90px; top: 64px; font: 800 34px/1 var(--f-display); letter-spacing: .16em; color: #f4eee1; }
+      #title i { font-style: normal; color: #ff8a3d; }
+      .cap2 { position: absolute; font: 600 15px/1 var(--f-mono); letter-spacing: .14em; color: #b4b2ad; text-transform: uppercase; }
+      #wipe { position: absolute; left: -400px; top: -200px; width: 2720px; height: 1480px; background: var(--v-orange); transform: skewX(-6deg); z-index: 50; }
+    </style>
+  </head>
+  <body>
+    <div id="root" class="sui stone" data-composition-id="main" data-start="0" data-duration="8" data-width="1920" data-height="1080">
+      <div id="title" class="it"></div>
+
+      <!-- řada 1: tlačítka, checkbox, přepínač -->
+      <div class="cap2" data-layout-ignore style="left:90px;top:150px">Tlačítka</div>
+      <div id="b1" class="it sbtn stone-face rim" style="left:90px;top:180px">Submit</div>
+      <div id="b2" class="it sbtn stone-face pressed" style="left:400px;top:180px">Loading…</div>
+      <div id="b3" class="it sbtn stone-face disabled" style="left:760px;top:180px">Nedostupné</div>
+      <div class="cap2" data-layout-ignore style="left:1170px;top:150px">Checkbox</div>
+      <div id="chk" class="it scheck stone-face" style="left:1170px;top:168px"><svg viewBox="0 0 82 82"><path id="chkP" d="M10 44 L32 66 L74 14" /></svg></div>
+      <div class="cap2" data-layout-ignore style="left:1360px;top:150px">Přepínač</div>
+      <div id="tgl" class="it toggle" style="left:1360px;top:172px;width:400px;height:110px;--tg-font:34px"><span class="lbl">ON</span><div class="knob" id="knob" style="left:36%;right:2%"><b></b><i></i></div></div>
+
+      <!-- řada 2: slider, progress, záložky -->
+      <div class="cap2" data-layout-ignore style="left:90px;top:350px">Slider</div>
+      <div id="sld" class="it sslider" style="left:90px;top:370px"><div class="groove stone-face"></div><div class="fillm"></div><div class="thumb"></div><div class="val stone-face rim">0%</div></div>
+      <div class="cap2" data-layout-ignore style="left:740px;top:350px">Progress</div>
+      <div id="prg" class="it sprog stone-face" style="left:740px;top:400px"><div class="tr"></div><div class="fillm"></div><div class="txt">Zpracovávám 0 %</div></div>
+      <div class="cap2" data-layout-ignore style="left:1360px;top:350px">Záložky</div>
+      <div id="tabs" class="it stabs stone-face" style="left:1360px;top:386px"><div class="pill"></div><div class="t" style="color:#1a0800">Video</div><div class="t">Prompt</div><div class="t">Export</div></div>
+
+      <!-- řada 3: kroky, karta, toasty -->
+      <div class="cap2" data-layout-ignore style="left:90px;top:580px">Kroky procesu</div>
+      <div id="steps" class="it ssteps" style="left:96px;top:620px"><div class="bar stone-face"></div><div class="barm"></div><div class="o"></div><div class="o"></div><div class="o"></div><div class="o"></div><div class="o"></div></div>
+      <div class="cap2" data-layout-ignore style="left:96px;top:730px" id="stepLbl">Krok 1 · Nápad</div>
+      <div class="cap2" data-layout-ignore style="left:740px;top:580px">Karta</div>
+      <div id="card" class="it scard stone-face rim" style="left:740px;top:610px"><h4>Zhlédnutí</h4><svg viewBox="0 0 360 110"><path id="spark" d="M0 96 C40 90 52 60 86 66 S140 30 170 44 S220 92 252 56 S310 10 360 18" /></svg><div class="st">+38 % za týden</div></div>
+      <div class="cap2" data-layout-ignore style="left:1250px;top:580px">Notifikace</div>
+      <div id="t1" class="it stoast ok stone-face" style="left:1250px;top:614px"><b>Hotovo:</b> video vyrenderováno</div>
+      <div id="t2" class="it stoast warn stone-face" style="left:1250px;top:694px"><b>Pozor:</b> slabé připojení</div>
+      <div id="t3" class="it stoast err stone-face" style="left:1250px;top:774px"><b>Chyba:</b> chybí titulky</div>
+
+      <img class="smoke" id="smoke1" src="brand-assets/stone/smoke.png" style="left:-140px;top:640px;width:560px" alt="" />
+      <img class="smoke" id="smoke2" src="brand-assets/stone/smoke.png" style="left:1540px;top:560px;width:520px" alt="" />
+      <div id="wipe"></div>
+    </div>
+
+    <script>
+      const VARS = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
+      const v = Object.assign({ title: "VALDEZ · KÁMEN UI", progress: 60, slider: 75 }, VARS);
+      const $ = (id) => document.getElementById(id);
+      $("title").innerHTML = v.title.replace("·", "<i>·</i>");
+      $("knob").querySelector("b").innerHTML = "<span></span>".repeat(15);
+      const P = Math.max(0, Math.min(100, +v.progress)), S = Math.max(0, Math.min(100, +v.slider));
+
+      const tl = gsap.timeline({ paused: true });
+      const items = ["#b1", "#b2", "#b3", "#chk", "#tgl", "#sld", "#prg", "#tabs", "#steps", "#card", "#t1", "#t2", "#t3"];
+      tl.fromTo(items, { y: 40, opacity: 0, scale: 0.94 }, { y: 0, opacity: 1, scale: 1, duration: 0.6, ease: "expo.out", stagger: 0.06 }, 0.1);
+      tl.fromTo(".cap2", { opacity: 0 }, { opacity: 1, duration: 0.4, stagger: 0.03 }, 0.4);
+      // tlačítko: stisk
+      tl.to("#b1", { scale: 0.95, duration: 0.12, ease: "power2.in" }, 1.6).to("#b1", { scale: 1, duration: 0.35, ease: "back.out(3)" }, 1.72);
+      // checkbox: tah fajfky
+      const cl = 100; $("chkP").style.strokeDasharray = cl;
+      tl.fromTo("#chkP", { strokeDashoffset: cl }, { strokeDashoffset: 0, duration: 0.45, ease: "power2.out" }, 1.3);
+      // přepínač
+      Valdez.toggleOn(tl, "#knob", 150, 1.5);
+      // slider a progress (čísla počítaná deterministicky z času)
+      const sw = 552, pw = 542;
+      const so = { p: 0 }, po = { p: 0 };
+      tl.fromTo(so, { p: 0 }, { p: S, duration: 1.6, ease: "power2.inOut", onUpdate: () => { const x = so.p / 100 * sw; gsap.set("#sld .thumb", { x }); gsap.set("#sld .val", { x }); gsap.set("#sld .fillm", { scaleX: Math.max(0.001, x / sw), transformOrigin: "0 50%" }); $("sld").querySelector(".val").textContent = Math.round(so.p) + "%"; } }, 1.4);
+      gsap.set("#sld .val", { xPercent: -50 });
+      gsap.set("#sld .fillm", { width: sw, scaleX: 0.001, transformOrigin: "0 50%" });
+      gsap.set("#prg .fillm", { width: pw, scaleX: 0.001, transformOrigin: "0 50%" });
+      tl.fromTo(po, { p: 0 }, { p: P, duration: 2.2, ease: "power1.inOut", onUpdate: () => { gsap.set("#prg .fillm", { scaleX: Math.max(0.001, po.p / 100) }); $("prg").querySelector(".txt").textContent = "Zpracovávám " + Math.round(po.p) + " %"; } }, 1.5);
+      // záložky: aktivní pilulka přejede
+      const tabs = [...document.querySelectorAll("#tabs .t")];
+      const pill = document.querySelector("#tabs .pill");
+      const tabPos = () => tabs.map((t) => ({ x: t.offsetLeft, w: t.offsetWidth }));
+      const tp = tabPos();
+      gsap.set(pill, { left: 0, x: tp[0].x, width: tp[0].w });
+      [1, 2].forEach((k, i) => {
+        const at = 2.2 + i * 1.3;
+        tl.to(pill, { x: tp[k].x, width: tp[k].w, duration: 0.45, ease: "expo.inOut" }, at);
+        tl.to(tabs[k], { color: "#1a0800", duration: 0.25 }, at + 0.15);
+        tl.to(tabs[k - 1], { color: "#d8d6d2", duration: 0.25 }, at + 0.1);
+      });
+      // kroky procesu
+      const orbs = [...document.querySelectorAll("#steps .o")], names = ["Nápad", "Prompt", "Generování", "Střih", "Export"];
+      const stepW = orbs[4].offsetLeft - orbs[0].offsetLeft;
+      gsap.set("#steps .barm", { width: stepW, scaleX: 0.001, transformOrigin: "0 50%" });
+      orbs.forEach((o, i) => {
+        const at = 1.3 + i * 0.9;
+        tl.to("#steps .barm", { scaleX: Math.max(0.001, i / 4), duration: 0.5, ease: "power2.inOut" }, at - 0.4);
+        tl.call(() => { orbs.forEach((x, j) => x.classList.toggle("on", j <= i)); $("stepLbl").textContent = "Krok " + (i + 1) + " · " + names[i]; }, null, at);
+        tl.call(() => { orbs.forEach((x, j) => x.classList.toggle("on", j <= i - 1)); $("stepLbl").textContent = "Krok " + Math.max(1, i) + " · " + names[Math.max(0, i - 1)]; }, null, at - 0.01);
+        tl.fromTo(o, { scale: 1 }, { scale: 1.18, duration: 0.15, yoyo: true, repeat: 1, ease: "power2.out" }, at);
+      });
+      // karta: graf se vykreslí
+      const sp = $("spark"), sl = sp.getTotalLength(); sp.style.strokeDasharray = sl;
+      tl.fromTo(sp, { strokeDashoffset: sl }, { strokeDashoffset: 0, duration: 1.4, ease: "power2.inOut" }, 1.2);
+      // toasty: vyjedou zprava
+      tl.fromTo(["#t1", "#t2", "#t3"], { x: 80 }, { x: 0, duration: 0.5, ease: "expo.out", stagger: 0.5, immediateRender: false }, 2.4);
+      // kouř a mikropohyb
+      Valdez.smoke(tl, "#smoke1", 0.4, 7.2, 220, 40);
+      Valdez.smoke(tl, "#smoke2", 1.2, 7.2, 180, -30);
+      Valdez.drift(tl, "#title", 1.0, 7.1, { x: 10 });
+      Valdez.drift(tl, "#card", 2.8, 7.1, { scale: 1.02 }, "50% 50%");
+      // odchod
+      gsap.set("#wipe", { xPercent: -130 });
+      tl.to(["#title", ...items], { opacity: 0, y: -20, duration: 0.3, stagger: 0.015, ease: "power2.in" }, 7.05);
+      Valdez.slantWipe(tl, "#wipe", 7.35, "in");
+      tl.set({}, {}, 8);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

@@ -57,4 +57,5 @@ Podle UI kitu „kámen + kouř + rose gold“ převedeného do brand barev: gra
 - Panely mají kamennou texturu (`assets/stone/stone-dark.jpg`, karta nástroje `stone-light.jpg`), tmavý stín pod hranou a kovovou oranžovou hranu se žárem.
 - Lišta moderátora je „roztavený kov“ zasazený v kameni, avatar má kamenný prstenec s oranžovým lemem.
 - Pohyb: hrany se při nástupu „rozžhaví“ (tah se vykreslí dokola), kouř (`assets/stone/smoke.png`) pomalu stoupá, na konci jen mikropohyb.
+- UI komponenty z kitu (tlačítko normal/stisk/nedostupné, checkbox, přepínač, slider, progress, záložky, kroky procesu, karta s grafem, notifikace) jsou v `shared/stone-ui.css` (kořen s třídou `sui stone`). Animovaná ukázka a knihovna: `templates/dark-stone-ui-16x9`.
 - Textury a kouř jsou zatím zástupné (generované kódem); finální verze dodají prompty pro Google Flow se stejnými názvy souborů.
