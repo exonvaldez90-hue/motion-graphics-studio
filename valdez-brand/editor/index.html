@@ -170,7 +170,7 @@ main{position:relative;display:flex;align-items:center;justify-content:center;ov
 <script>
 const $ = (id) => document.getElementById(id);
 const NAMES = { lines: "Titulek", cut: "Výřez", logo: "Logo", ghost: "Slovo v pozadí", p1: "Bublina 1", p2: "Bublina 2", ac: "Akcent", k: "Patička" };
-const TEXT_DEF = { lines: "JE TU|NOVÝ|*KRÁL*|OBRÁZKŮ|OD|*GOOGLE?*", ghost: "NANO", pill1: "Nano Banana 3", pill2: "zdarma v Google Flow", accent: "a je to zadarmo…", kicker: "VALDEZ VIDEO" };
+const TEXT_DEF = { lines: "JE TU|NOVÝ|*KRÁL*|OBRÁZKŮ|OD|*GOOGLE?*", ghost: "NANO", pill1: "Nano Banana 3", pill2: "zdarma v Google Flow", accent: "...nebo je to flop?", kicker: "VALDEZ VIDEO" };
 /* stejné výchozí hodnoty jako šablona vintage-poster */
 const BASE = {
   "9x16": { W: 1080, H: 1920, lx: 76, ly: 220, lw: 928, maxH: 620, cut: { x: 190, y: 950, w: 700, rot: 3 }, ghost: { x: 30, y: 1080, s: 560 }, logo: { x: 770, y: 1010, w: 260, rot: 8 }, p1: { x: 40, y: 1200, f: 36, r: -3 }, p2: { x: 640, y: 1460, f: 36, r: 2 }, ac: { x: 80, y: 900, f: 64 }, k: { x: 80, y: 1000, f: 24 } },
@@ -208,7 +208,7 @@ function fitLines(w, maxH) {
   if (maxH && total > maxH) els.forEach((d) => (d.style.fontSize = parseFloat(d.style.fontSize) * maxH / total + "px"));
 }
 /* výchozí rozložení = přesně to, co šablona spočítá sama (včetně automatické pozice akcentu a patičky) */
-const PRESET = {"16x9":{"lines":{"x":111,"y":104,"w":900},"cut":{"x":1080,"y":160,"w":780,"rot":4},"ghost":{"x":760,"y":560,"s":560},"logo":{"x":760,"y":620,"w":260,"rot":8},"p1":{"x":750,"y":920,"f":32,"r":6},"p2":{"x":1496,"y":936,"f":32,"r":-7},"ac":{"x":122,"y":840,"f":58},"k":{"x":120,"y":925,"f":22}},"9x16":{"lines":{"x":76,"y":220,"w":928},"cut":{"x":190,"y":950,"w":700,"rot":3},"ghost":{"x":30,"y":1080,"s":560},"logo":{"x":770,"y":1010,"w":260,"rot":8},"p1":{"x":750,"y":1575,"f":36,"r":-3},"p2":{"x":24,"y":1800,"f":36,"r":2},"ac":{"x":80,"y":800,"f":64},"k":{"x":80,"y":906,"f":24}}};
+const PRESET = {"16x9":{"lines":{"x":111,"y":104,"w":900},"cut":{"x":1080,"y":160,"w":780,"rot":4},"ghost":{"x":770,"y":594,"s":560},"logo":{"x":563,"y":343,"w":547,"rot":10},"p1":{"x":606,"y":783,"f":32,"r":6},"p2":{"x":1496,"y":936,"f":32,"r":-7},"ac":{"x":122,"y":840,"f":58},"k":{"x":120,"y":925,"f":22}},"9x16":{"lines":{"x":76,"y":220,"w":928},"cut":{"x":190,"y":950,"w":700,"rot":3},"ghost":{"x":30,"y":1080,"s":560},"logo":{"x":815,"y":663,"w":229,"rot":0},"p1":{"x":750,"y":879,"f":36,"r":-3},"p2":{"x":24,"y":1800,"f":36,"r":2},"ac":{"x":80,"y":800,"f":64},"k":{"x":80,"y":906,"f":24}}};
 function defaultLayout() {
   if (PRESET[fmt]) return JSON.parse(JSON.stringify(PRESET[fmt]));
   const B = BASE[fmt];
