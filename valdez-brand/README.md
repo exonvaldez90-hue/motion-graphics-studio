@@ -23,6 +23,7 @@ Doplňkové odstíny a mapování starých barev (`#FA8003` → `#FE5A05` atd.) 
 | `dark-split-16x9` | 1920×1080 | Médium + lišta moderátora + karta promptu + karta nástroje s přepínačem. Rozvržení 1:1 podle originálu, varianta `glass` / `classic`. |
 | `dark-stack-9x16` | 1080×1920 | Médium + karta nástroje + panel moderátora s titulky a výřezem osoby. Rozvržení podle originálu REEL, `glass` / `classic`. |
 | `vintage-poster-16x9`, `vintage-poster-9x16` | oba | Plakátový titulek (Anton) + ČB výřez s oranžovou konturou + bubliny + serif akcent. |
+| `editor/` | prohlížeč | Editor plakátu: přesouvání, zvětšování a otáčení prvků, texty; vygeneruje proměnné `layout` pro šablony vintage-poster. |
 | `vintage-torn-16x9`, `vintage-torn-9x16` | oba | Titulek + roztržený papírový pás se serif větou + patička. Pozadí `orange` / `paper`. |
 
 Texty ve výchozích hodnotách jsou jen ilustrativní, vše se mění přes proměnné.

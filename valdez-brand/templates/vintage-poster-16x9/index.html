@@ -6,6 +6,7 @@
   {"id":"pill2","type":"string","label":"Bublina 2","default":"zdarma v Google Flow"},
   {"id":"accent","type":"string","label":"Akcent (serif kurzíva)","default":"a je to zadarmo…"},
   {"id":"kicker","type":"string","label":"Patička","default":"VALDEZ VIDEO"},
+  {"id":"layout","type":"string","label":"Rozložení z editoru (JSON, prázdné = výchozí)","default":""},
   {"id":"cutout","type":"string","label":"Výřez osoby/objektu (PNG s průhledností)","default":"brand-assets/placeholder/host-cutout.png"}
 ]'>
   <head>
@@ -63,7 +64,7 @@
     </div>
     <script>
       const VARS = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
-      const D = { lines: "JE TU|NOVÝ|*KRÁL*|OBRÁZKŮ|OD|*GOOGLE?*", ghost: "NANO", pill1: "Nano Banana 3", pill2: "zdarma v Google Flow", accent: "a je to zadarmo…", kicker: "VALDEZ VIDEO", cutout: "brand-assets/placeholder/host-cutout.png" };
+      const D = { lines: "JE TU|NOVÝ|*KRÁL*|OBRÁZKŮ|OD|*GOOGLE?*", ghost: "NANO", pill1: "Nano Banana 3", pill2: "zdarma v Google Flow", accent: "a je to zadarmo…", kicker: "VALDEZ VIDEO", cutout: "brand-assets/placeholder/host-cutout.png", layout: "" };
       const v = Object.assign({}, D, VARS);
       const root = document.getElementById("root");
       const W = +root.dataset.width, H = +root.dataset.height, P = H > W;
@@ -75,6 +76,12 @@
       const L = P
         ? { lx: 76, ly: 220, lw: 928, cut: { x: 190, y: 950, w: 700, rot: 3 }, ghost: { x: 30, y: 1080, s: 560 }, p1: { x: 40, y: 1200, f: 36 }, p2: { x: 640, y: 1460, f: 36 }, ac: { x: 80, y: 900, f: 64 }, k: { x: 80, y: 1000, f: 24 } }
         : { lx: 110, ly: 110, lw: 900, cut: { x: 1080, y: 160, w: 780, rot: 4 }, ghost: { x: 760, y: 560, s: 560 }, p1: { x: 940, y: 150, f: 32 }, p2: { x: 1260, y: 870, f: 32 }, ac: { x: 116, y: 905, f: 58 }, k: { x: 112, y: 1000, f: 22 } };
+
+      /* rozložení uložené v editoru (proměnná layout) přepíše výchozí pozice a velikosti */
+      let LO = {};
+      try { LO = (typeof v.layout === "string" ? JSON.parse(v.layout || "{}") : v.layout || {})[P ? "9x16" : "16x9"] || {}; } catch (e) { LO = {}; }
+      if (LO.lines) { L.lx = LO.lines.x; L.ly = LO.lines.y; L.lw = LO.lines.w; }
+      ["cut", "ghost", "p1", "p2", "ac", "k"].forEach((n) => { if (LO[n]) Object.assign(L[n], LO[n]); });
 
       /* titulek: každý řádek roztažený na stejnou šířku (plakátový blok) */
       const lines = v.lines.split("|").map((s) => s.trim()).filter(Boolean);
@@ -95,10 +102,11 @@
         const fss = lnEls.map((d) => { d.style.fontSize = "100px"; return 100 * L.lw / (d.offsetWidth || 1); });
         const med = fss.slice().sort((a, b) => a - b)[Math.floor(fss.length / 2)];
         lnEls.forEach((d, i) => { const fs = Math.min(fss[i], med * 1.45); d.style.fontSize = fs + "px"; total += fs * 0.9; });
-        if (total > maxH) lnEls.forEach((d) => (d.style.fontSize = parseFloat(d.style.fontSize) * maxH / total + "px"));
+        if (total > maxH && !LO.lines) lnEls.forEach((d) => (d.style.fontSize = parseFloat(d.style.fontSize) * maxH / total + "px"));
         { /* akcent a patička hned pod blokem titulku */
           const bottom = L.ly + box.offsetHeight;
-          $("accent").style.top = bottom + 34 + "px"; $("kicker").style.top = bottom + 34 + L.ac.f * 1.25 + 26 + "px";
+          if (!LO.ac) $("accent").style.top = bottom + 34 + "px";
+          if (!LO.k) $("kicker").style.top = bottom + 34 + L.ac.f * 1.25 + 26 + "px";
         }
       }
       fit(); if (document.fonts) { document.fonts.load("100px Anton").then(fit); document.fonts.ready.then(fit); }
@@ -115,6 +123,7 @@
       const tl = gsap.timeline({ paused: true });
       tl.call(fit, null, 0);
       gsap.set("#wipe", { xPercent: -140 });
+      gsap.set("#ghost", { rotation: L.ghost.r || 0 }); gsap.set("#accent", { rotation: L.ac.r || 0 }); gsap.set("#kicker", { rotation: L.k.r || 0 });
       tl.fromTo("#ghost", { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 1.2, ease: "steps(8)" }, 0);
       const rots = [-2, 1.5, -1, 2, -1.5, 1];
       lnEls.forEach((d, i) => Valdez.stamp(tl, d, 0.25 + i * 0.22, rots[i % rots.length] * 0.6));
@@ -122,8 +131,8 @@
       tl.fromTo("#cut", { yPercent: 40, rotation: L.cut.rot + 8, opacity: 0 }, { yPercent: 0, rotation: L.cut.rot, opacity: 1, duration: 0.5, ease: "back.out(1.6)" }, tCut - 0.3);
       Valdez.boil(tl, ["#cutImg"], tCut + 0.3, 7.2, 11, 4);
       Valdez.boil(tl, ["#lines"], tCut + 0.2, 7.2, 23, 2);
-      tl.fromTo("#pill1", { scale: 0, rotation: -8 }, { scale: 1, rotation: -3, duration: 0.3, ease: "back.out(2.5)" }, tCut + 0.2);
-      tl.fromTo("#pill2", { scale: 0, rotation: 8 }, { scale: 1, rotation: 2, duration: 0.3, ease: "back.out(2.5)" }, tCut + 0.45);
+      tl.fromTo("#pill1", { scale: 0, rotation: -8 }, { scale: 1, rotation: L.p1.r ?? -3, duration: 0.3, ease: "back.out(2.5)" }, tCut + 0.2);
+      tl.fromTo("#pill2", { scale: 0, rotation: 8 }, { scale: 1, rotation: L.p2.r ?? 2, duration: 0.3, ease: "back.out(2.5)" }, tCut + 0.45);
       tl.fromTo("#accent", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.8, ease: "steps(10)" }, tCut + 0.7);
       tl.fromTo("#kicker", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3, ease: "steps(3)" }, tCut + 1.0);
       tl.to("#wipe", { xPercent: 0, duration: 0.5, ease: "steps(6)" }, 7.45);
