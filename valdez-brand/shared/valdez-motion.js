@@ -52,6 +52,28 @@
     return { x: x0, y: y0, w: w, h: h, d: d };
   };
 
+  /* --- kámen: stín pod hranou, oranžový žár a kovová hrana (vrací hlavní cestu pro „rozžhavení“) --- */
+  V.stoneEdge = function (el, box) {
+    const svg = el.querySelector("svg.edge"), NS = "http://www.w3.org/2000/svg";
+    const mk = (cls, stroke, w) => { const p = document.createElementNS(NS, "path"); p.setAttribute("d", box.d); p.setAttribute("class", cls); p.setAttribute("fill", "none"); p.setAttribute("stroke", stroke); p.setAttribute("stroke-width", w); return p; };
+    const main = svg.querySelector("path:not(.glow):not(.shade)");
+    svg.insertBefore(mk("glow", "rgba(254,90,5,.42)", 9), main);
+    svg.insertBefore(mk("shade", "rgba(0,0,0,.6)", 28), svg.querySelector("path.glow"));
+    return main;
+  };
+  /* rozžhavení hrany: tah se vykreslí dokola */
+  V.heatEdge = function (tl, path, at, dur) {
+    const len = path.getTotalLength ? path.getTotalLength() : 4000;
+    const glow = path.parentNode.querySelector("path.glow");
+    [path, glow].forEach(p => { if (p) { p.style.strokeDasharray = len; tl.fromTo(p, { strokeDashoffset: len }, { strokeDashoffset: 0, duration: dur || 1.1, ease: "power2.inOut" }, at); } });
+  };
+  /* kouř: pomalu stoupá, rozšiřuje se a mizí */
+  V.smoke = function (tl, el, from, to, dy, dx) {
+    tl.fromTo(el, { y: 0, x: 0, scale: 1 }, { y: -(dy || 160), x: dx || 0, scale: 1.18, duration: to - from, ease: "sine.inOut", immediateRender: false }, from);
+    tl.fromTo(el, { opacity: 0 }, { opacity: 0.55, duration: 1.4, ease: "sine.out", immediateRender: false }, from);
+    tl.to(el, { opacity: 0, duration: 1.2, ease: "sine.in" }, to - 1.2);
+  };
+
   /* --- šikmá hrana: y na přímce mezi dvěma body --- */
   V.slantY = (xL, yL, xR, yR, x) => yL + ((yR - yL) * (x - xL)) / (xR - xL);
 

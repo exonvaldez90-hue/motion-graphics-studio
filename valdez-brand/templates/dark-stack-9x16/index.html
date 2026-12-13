@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="cs" data-composition-variables='[
-  {"id":"variant","type":"string","label":"Varianta: glass | classic","default":"glass"},
+  {"id":"variant","type":"string","label":"Varianta: glass | classic | stone","default":"glass"},
   {"id":"chip","type":"string","label":"Štítek nad médiem","default":"FILM · SEEDANCE 2.5"},
   {"id":"toolName","type":"string","label":"Název nástroje","default":"Seedance"},
   {"id":"toolLogo","type":"string","label":"Logo nástroje (cesta, prázdné = monogram)","default":""},
@@ -52,6 +52,13 @@
       .cap { transform-origin: 50% 60%; }
       .glass .cap { color: #fff; }
 
+      /* KÁMEN */
+      .stone { background: radial-gradient(120% 70% at 40% 0%, #2a2a2e, #161618 45%, #0B0B0C 80%) !important; }
+      .stone .bgglow { filter: blur(150px); }
+      .stone #media .fill, .stone #hostp .fill { background: #1c1c1f url(brand-assets/stone/stone-dark.jpg) center/cover; backdrop-filter: none; }
+      .stone #tool .fill { background: #6a6a70 url(brand-assets/stone/stone-light.jpg) center/cover; }
+      .stone #toolLogo .name { color: #0B0B0C; text-shadow: 0 1px 0 rgba(255,255,255,.25); }
+      .stone #floor { background: radial-gradient(70% 90% at 50% 0%, rgba(254,90,5,.7), rgba(194,65,12,.3) 50%, transparent 80%); }
       .glass svg.edge path.glow { filter: blur(10px); opacity: .9; }
       #wipe { position: absolute; left: -500px; top: -100px; width: 2100px; height: 2200px; background: var(--v-orange); transform: skewY(6deg); z-index: 50; }
     </style>
@@ -76,6 +83,9 @@
       <img id="hostImg" alt="" />
       <div id="capsL" class="caps"></div>
       <div id="capsR" class="caps"></div>
+      <img class="smoke" id="smoke1" src="brand-assets/stone/smoke.png" style="left:-160px;top:1150px;width:560px" alt="" />
+      <img class="smoke" id="smoke2" src="brand-assets/stone/smoke.png" style="left:700px;top:1100px;width:520px" alt="" />
+      <img class="smoke" id="smoke3" src="brand-assets/stone/smoke.png" style="left:620px;top:420px;width:460px" alt="" />
       <div id="wipe"></div>
     </div>
 
@@ -84,8 +94,8 @@
       const D = { variant: "glass", chip: "FILM · SEEDANCE 2.5", toolName: "Seedance", toolLogo: "", toggleLabel: "ON", captions: "SMYSLUPLNÉ|*VÝSLEDKY,*|TAK|ŽE *MYSLÍME*|I NA JINÉ", media: "brand-assets/placeholder/media-sample.jpg", host: "brand-assets/placeholder/host-cutout.png" };
       const v = Object.assign({}, D, VARS);
       const root = document.getElementById("root");
-      root.className = v.variant === "classic" ? "classic" : "glass";
-      const glass = root.className === "glass";
+      root.className = ["classic", "stone"].includes(v.variant) ? v.variant : "glass";
+      const glass = root.className === "glass", stone = root.className === "stone";
       const $ = (id) => document.getElementById(id);
 
       $("mediaImg").src = v.media; $("hostImg").src = v.host; $("chipText").textContent = v.chip; $("tgLbl").textContent = v.toggleLabel;
@@ -116,10 +126,13 @@
         tool:  [[53, 728], [1027, 830], [1027, 1157], [53, 1157]],
         hostp: [[53, 1190], [1027, 1190], [1027, 1598], [53, 1598]],
       };
+      const stoneGrad = ["#ffc49a", "#ff8a3d", "#fe5a05", "#7a2405"];
+      const heat = {};
       const edgeGrad = { media: ["#ffffff", "#ff8a3d", "#fe5a05"], tool: ["#ffffff", "#ffffff", "#ff8a3d"], hostp: ["#ffffff", "#ff8a3d", "#fe5a05"] };
       for (const id in G) {
         const el = $(id);
-        const box = Valdez.shapePanel(el, G[id], R, glass ? { stroke: 2.5, strokeGradient: edgeGrad[id] } : {});
+        const box = Valdez.shapePanel(el, G[id], R, glass ? { stroke: 2.5, strokeGradient: edgeGrad[id] } : stone ? { stroke: 4, strokeGradient: stoneGrad } : {});
+        if (stone) heat[id] = Valdez.stoneEdge(el, box);
         if (glass) {
           const svg = el.querySelector("svg.edge");
           const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
@@ -135,6 +148,13 @@
 
       const tl = gsap.timeline({ paused: true });
       if (glass) tl.to(".bgglow", { opacity: 0.5, duration: 1.2, ease: "power2.out" }, 0);
+      if (stone) {
+        tl.to(".bgglow", { opacity: 0.22, duration: 1.6, ease: "power2.out" }, 0);
+        ["media", "tool", "hostp"].forEach((id, i) => Valdez.heatEdge(tl, heat[id], 0.4 + i * 0.12, 1.2));
+        Valdez.smoke(tl, "#smoke1", 0.4, 7.3, 260, 40);
+        Valdez.smoke(tl, "#smoke2", 1.0, 7.3, 220, -30);
+        Valdez.smoke(tl, "#smoke3", 1.8, 7.3, 160, 20);
+      }
       Valdez.panelsIn(tl, ["#media", "#tool", "#hostp"], 0.1, { y: 60, scale: 0.95 });
       tl.fromTo("#floor", { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power2.out" }, 0.3);
       tl.fromTo("#hostImg", { y: 140, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: "expo.out" }, 0.45);
@@ -154,6 +174,7 @@
       });
       gsap.set("#wipe", { yPercent: -130 });
       Valdez.panelsOut(tl, ["#media", "#tool", "#hostp", "#hostImg", "#floor", ".caps"], 7.1);
+      if (stone) tl.to(".smoke", { opacity: 0, duration: 0.3 }, 7.1);
       tl.fromTo("#wipe", { yPercent: 130 }, { yPercent: 0, duration: 0.55, ease: "power4.inOut" }, 7.35);
       tl.set({}, {}, 8);
       window.__timelines["main"] = tl;

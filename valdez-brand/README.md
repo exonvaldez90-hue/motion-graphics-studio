@@ -20,8 +20,8 @@ Doplňkové odstíny a mapování starých barev (`#FA8003` → `#FE5A05` atd.) 
 ## Šablony (`templates/`)
 | Šablona | Formát | Popis |
 |---|---|---|
-| `dark-split-16x9` | 1920×1080 | Médium + lišta moderátora + karta promptu + karta nástroje s přepínačem. Rozvržení 1:1 podle originálu, varianta `glass` / `classic`. |
-| `dark-stack-9x16` | 1080×1920 | Médium + karta nástroje + panel moderátora s titulky a výřezem osoby. Rozvržení podle originálu REEL, `glass` / `classic`. |
+| `dark-split-16x9` | 1920×1080 | Médium + lišta moderátora + karta promptu + karta nástroje s přepínačem. Rozvržení 1:1 podle originálu, varianta `glass` / `classic` / `stone`. |
+| `dark-stack-9x16` | 1080×1920 | Médium + karta nástroje + panel moderátora s titulky a výřezem osoby. Rozvržení podle originálu REEL, `glass` / `classic` / `stone`. |
 | `vintage-poster-16x9`, `vintage-poster-9x16` | oba | Plakátový titulek (Anton) + ČB výřez s oranžovou konturou + bubliny + serif akcent. |
 | `editor/` | prohlížeč | Editor plakátu: přesouvání, zvětšování a otáčení prvků, texty; vygeneruje proměnné `layout` pro šablony vintage-poster. |
 | `vintage-torn-16x9`, `vintage-torn-9x16` | oba | Titulek + roztržený papírový pás se serif větou + patička. Pozadí `orange` / `paper`. |
@@ -49,3 +49,12 @@ Sdílené funkce: [`shared/valdez-motion.js`](shared/valdez-motion.js) (`shapePa
 
 ## Assety
 `assets/placeholder/` obsahuje jen dočasné ukázky z Jirkových podkladů. Finální assety (textury papíru, výřezy, 3D objekty, ikony) se generují v Google Flow (Nano Banana 3) podle samostatného návodu s prompty.
+
+## Vzhled „kámen“ (`variant: "stone"`, jen DARK_NEW)
+
+Podle UI kitu „kámen + kouř + rose gold“ převedeného do brand barev: grafit `#0B0B0C` / `#161618` / `#232326`, rose gold → oranžový kov `#FE5A05` / `#FF8A3D`.
+
+- Panely mají kamennou texturu (`assets/stone/stone-dark.jpg`, karta nástroje `stone-light.jpg`), tmavý stín pod hranou a kovovou oranžovou hranu se žárem.
+- Lišta moderátora je „roztavený kov“ zasazený v kameni, avatar má kamenný prstenec s oranžovým lemem.
+- Pohyb: hrany se při nástupu „rozžhaví“ (tah se vykreslí dokola), kouř (`assets/stone/smoke.png`) pomalu stoupá, na konci jen mikropohyb.
+- Textury a kouř jsou zatím zástupné (generované kódem); finální verze dodají prompty pro Google Flow se stejnými názvy souborů.

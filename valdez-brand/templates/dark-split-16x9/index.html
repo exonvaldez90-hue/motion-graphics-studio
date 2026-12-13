@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="cs" data-composition-variables='[
-  {"id":"variant","type":"string","label":"Varianta: glass | classic","default":"glass"},
+  {"id":"variant","type":"string","label":"Varianta: glass | classic | stone","default":"glass"},
   {"id":"chip","type":"string","label":"Štítek nad médiem","default":"FILM · SEEDANCE 2.5"},
   {"id":"promptTitle","type":"string","label":"Nadpis karty","default":"Prompt:"},
   {"id":"prompt","type":"string","label":"Text promptu (píše se po znacích)","default":"Dynamic handheld shot, a police officer in tactical gear wrestling a large animal to the ground in a suburban backyard, late afternoon, realistic documentary style, natural lighting, shallow depth of field, no text, no logos."},
@@ -72,6 +72,17 @@
       .glass #toggle { background: rgba(20,20,22,.55); box-shadow: inset 0 0 0 2.5px rgba(255,255,255,.55), inset 0 6px 14px rgba(0,0,0,.35); }
       #toggle .knob { left: 34%; right: 1.5%; }
 
+      /* KÁMEN */
+      .stone { background: radial-gradient(110% 80% at 35% 0%, #2a2a2e, #161618 45%, #0B0B0C 80%) !important; }
+      .stone .bgglow { filter: blur(140px); }
+      .stone #media .fill, .stone #host .fill, .stone #prompt .fill { background: #1c1c1f url(brand-assets/stone/stone-dark.jpg) center/cover; backdrop-filter: none; }
+      .stone #media .inner { left: 20px; top: 20px; right: 20px; bottom: 20px; border-radius: 28px; box-shadow: inset 0 0 0 2px rgba(255,138,61,.7), inset 0 0 30px rgba(0,0,0,.6); }
+      .stone #hostInner { left: 290px; top: 38px; right: 38px; bottom: 38px; background: linear-gradient(100deg, #7a2405, #fe5a05 28%, #ff8a3d 52%, #fe5a05 74%, #9a3006); box-shadow: 0 0 0 7px rgba(10,10,11,.85), 0 0 60px rgba(254,90,5,.55), inset 0 3px 6px rgba(255,220,190,.55), inset 0 -8px 14px rgba(60,15,0,.55); }
+      .stone #avatar .ring { background: #1c1c1f url(brand-assets/stone/stone-dark.jpg) center/cover; box-shadow: 0 0 0 4px #ff8a3d, 0 0 44px rgba(254,90,5,.6), inset 0 4px 10px rgba(255,255,255,.12); }
+      .stone #promptTitle { color: #ff8a3d; text-shadow: 0 0 24px rgba(254,90,5,.55); }
+      .stone #tool .fill { background: #6a6a70 url(brand-assets/stone/stone-light.jpg) center/cover; }
+      .stone #toolLogo .name { color: #0B0B0C; text-shadow: 0 1px 0 rgba(255,255,255,.25); }
+
       /* glass edge light */
       .glass svg.edge path.glow { filter: blur(10px); opacity: .9; }
       #wipe { position: absolute; left: -400px; top: -200px; width: 2720px; height: 1480px; background: var(--v-orange); transform: skewX(-6deg); z-index: 50; }
@@ -103,6 +114,9 @@
       </div></div>
 
       <div id="avatar"><div class="ring"></div><div class="ph"><img id="avatarImg" alt="" /></div></div>
+      <img class="smoke" id="smoke1" src="brand-assets/stone/smoke.png" style="left:-120px;top:560px;width:620px" alt="" />
+      <img class="smoke" id="smoke2" src="brand-assets/stone/smoke.png" style="left:1520px;top:420px;width:520px" alt="" />
+      <img class="smoke" id="smoke3" src="brand-assets/stone/smoke.png" style="left:900px;top:520px;width:420px" alt="" />
       <div id="wipe"></div>
     </div>
 
@@ -111,8 +125,8 @@
       const D = { variant: "glass", chip: "FILM · SEEDANCE 2.5", promptTitle: "Prompt:", prompt: "Dynamic handheld shot, a police officer in tactical gear wrestling a large animal to the ground in a suburban backyard, late afternoon, realistic documentary style, natural lighting, shallow depth of field, no text, no logos.", hostName: "Jirka Valdez", hostRole: "AI VIDEOMAKING", toolName: "Seedance", toolLogo: "", toggleLabel: "ON", media: "brand-assets/placeholder/media-sample.jpg", avatar: "brand-assets/placeholder/host-avatar.jpg" };
       const v = Object.assign({}, D, VARS);
       const root = document.getElementById("root");
-      root.className = v.variant === "classic" ? "classic" : "glass";
-      const glass = root.className === "glass";
+      root.className = ["classic", "stone"].includes(v.variant) ? v.variant : "glass";
+      const glass = root.className === "glass", stone = root.className === "stone";
       const $ = (id) => document.getElementById(id);
 
       $("mediaImg").src = v.media; $("avatarImg").src = v.avatar;
@@ -129,10 +143,13 @@
         prompt: [[1098, 27], [1899, 27], [1899, 540], [1098, 624]],
         tool:   [[1098, 648], [1899, 564], [1899, 1053], [1098, 1053]],
       };
+      const stoneGrad = ["#ffc49a", "#ff8a3d", "#fe5a05", "#7a2405"];
+      const heat = {};
       const edgeGrad = { media: ["#ffffff", "#ff8a3d", "#fe5a05"], host: ["#ffffff", "#fe5a05"], prompt: ["#ffffff", "#ff8a3d", "#fe5a05"], tool: ["#ffffff", "#ffffff", "#ff8a3d"] };
       for (const id in G) {
         const el = $(id);
-        const box = Valdez.shapePanel(el, G[id], R, glass ? { stroke: 2.5, strokeGradient: edgeGrad[id] } : {});
+        const box = Valdez.shapePanel(el, G[id], R, glass ? { stroke: 2.5, strokeGradient: edgeGrad[id] } : stone ? { stroke: 4, strokeGradient: stoneGrad } : {});
+        if (stone) heat[id] = Valdez.stoneEdge(el, box);
         if (glass) {
           const svg = el.querySelector("svg.edge");
           const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
@@ -147,6 +164,15 @@
       const tl = gsap.timeline({ paused: true });
       const panels = ["#media", "#prompt", "#host", "#tool"];
       if (glass) tl.to(".bgglow", { opacity: 0.55, duration: 1.2, ease: "power2.out", stagger: 0.1 }, 0);
+      if (stone) {
+        tl.to(".bgglow", { opacity: 0.22, duration: 1.6, ease: "power2.out", stagger: 0.1 }, 0);
+        ["media", "prompt", "host", "tool"].forEach((id, i) => Valdez.heatEdge(tl, heat[id], 0.45 + i * 0.12, 1.2));
+        Valdez.smoke(tl, "#smoke1", 0.3, 7.3, 220, 40);
+        Valdez.smoke(tl, "#smoke2", 0.9, 7.3, 180, -30);
+        Valdez.smoke(tl, "#smoke3", 1.6, 7.3, 150, 20);
+        Valdez.drift(tl, "#hostName", 1.4, 7.1, { x: 10 });
+        Valdez.drift(tl, "#promptBody", 1.4, 7.1, { x: 8 });
+      }
       Valdez.panelsIn(tl, panels, 0.15, { y: 50, scale: 0.95 });
       tl.fromTo("#avatar", { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6, ease: "back.out(1.9)" }, 0.55);
       tl.fromTo("#mediaImg", { scale: 1.12 }, { scale: 1.0, duration: 7.5, ease: "power1.out" }, 0.15);
@@ -168,6 +194,7 @@
       /* odchod: oranžový šikmý wipe (přechod na další záběr) */
       gsap.set("#wipe", { xPercent: -130 });
       Valdez.panelsOut(tl, [...panels, "#avatar"], 7.1);
+      if (stone) tl.to(".smoke", { opacity: 0, duration: 0.3 }, 7.1);
       Valdez.slantWipe(tl, "#wipe", 7.35, "in");
       tl.set({}, {}, 8);
       window.__timelines["main"] = tl;
