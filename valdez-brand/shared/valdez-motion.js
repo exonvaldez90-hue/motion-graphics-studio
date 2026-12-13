@@ -107,6 +107,13 @@
     for (let t = from; t < to; t += step)
       els.forEach(e => tl.set(e, { x: (r() - 0.5) * (amp ?? 3), y: (r() - 0.5) * (amp ?? 3), rotation: (r() - 0.5) * 0.6 }, t));
   };
+  /* mikropohyb na konci: velmi pomalé zvětšení nebo posun (místo chvění) */
+  V.drift = function (tl, el, from, to, props, origin) {
+    const a = {}, b = Object.assign({ duration: to - from, ease: "sine.inOut", immediateRender: false }, props);
+    Object.keys(props).forEach(k => a[k] = k === "scale" ? 1 : 0);
+    if (origin) a.transformOrigin = b.transformOrigin = origin;
+    tl.fromTo(el, a, b, from);
+  };
   /* razítko: slovo dopadne se zvětšením a krokovým easingem */
   V.stamp = function (tl, el, at, rot) {
     tl.fromTo(el, { opacity: 0, scale: 1.6, rotation: (rot ?? 0) * 3 }, { opacity: 1, scale: 1, rotation: rot ?? 0, duration: 0.25, ease: "steps(3)" }, at);
