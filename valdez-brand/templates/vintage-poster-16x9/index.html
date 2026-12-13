@@ -24,7 +24,7 @@
       #ghost { position: absolute; font: 400 var(--gs) / .82 var(--f-poster); color: #ebe2cf; white-space: nowrap; letter-spacing: -0.01em; }
       #lines { position: absolute; display: flex; flex-direction: column; align-items: flex-start; }
       #lines .ln { font: 400 100px/.9 var(--f-poster); text-transform: uppercase; color: var(--v-ink); white-space: nowrap; transform-origin: 0% 70%; }
-      #lines .ln.k { color: var(--v-orange); }
+      #lines .ln .k { color: var(--v-orange); }
       #cut { position: absolute; }
       #cut img { display: block; width: 100%; filter: url(#bwOutline); }
       .pill { position: absolute; font: 600 var(--pf) / 1 var(--f-main); color: var(--v-ink); background: var(--v-pw); border: 3px solid var(--v-orange); border-radius: 999px; padding: .5em 1em .55em; white-space: nowrap; box-shadow: 0 8px 0 rgba(17,17,17,.08); }
@@ -73,24 +73,33 @@
 
       /* Rozvržení: 9:16 = titulek vlevo nahoře, výřez vpravo dole; 16:9 = titulek vlevo, výřez vpravo */
       const L = P
-        ? { lx: 70, ly: 230, lw: 600, cut: { x: 400, y: 860, w: 840, rot: 4 }, ghost: { x: 40, y: 1060, s: 520 }, p1: { x: 650, y: 690, f: 38 }, p2: { x: 76, y: 1425, f: 38 }, ac: { x: 76, y: 1320, f: 66 }, k: { x: 76, y: 1545, f: 24 } }
-        : { lx: 110, ly: 96, lw: 760, cut: { x: 1080, y: 160, w: 780, rot: 4 }, ghost: { x: 760, y: 560, s: 560 }, p1: { x: 940, y: 150, f: 32 }, p2: { x: 1260, y: 870, f: 32 }, ac: { x: 116, y: 905, f: 58 }, k: { x: 112, y: 1000, f: 22 } };
+        ? { lx: 76, ly: 220, lw: 928, cut: { x: 190, y: 950, w: 700, rot: 3 }, ghost: { x: 30, y: 1080, s: 560 }, p1: { x: 40, y: 1200, f: 36 }, p2: { x: 640, y: 1460, f: 36 }, ac: { x: 80, y: 900, f: 64 }, k: { x: 80, y: 1000, f: 24 } }
+        : { lx: 110, ly: 110, lw: 900, cut: { x: 1080, y: 160, w: 780, rot: 4 }, ghost: { x: 760, y: 560, s: 560 }, p1: { x: 940, y: 150, f: 32 }, p2: { x: 1260, y: 870, f: 32 }, ac: { x: 116, y: 905, f: 58 }, k: { x: 112, y: 1000, f: 22 } };
 
       /* titulek: každý řádek roztažený na stejnou šířku (plakátový blok) */
       const lines = v.lines.split("|").map((s) => s.trim()).filter(Boolean);
       const box = $("lines"); box.style.left = L.lx + "px"; box.style.top = L.ly + "px";
-      const lnEls = lines.map((t) => {
+      /* řádky se spojí po dvou, aby blok vyplnil šířku formátu */
+      const rows = [];
+      const per = 2;
+      for (let i = 0; i < lines.length; i += per) rows.push(lines.slice(i, i + per));
+      const lnEls = rows.map((r) => {
         const d = document.createElement("div");
-        d.className = "ln" + (/^\*.*\*$/.test(t) ? " k" : "");
-        d.textContent = t.replace(/\*/g, ""); box.appendChild(d); return d;
+        d.className = "ln";
+        d.innerHTML = r.map((t) => '<span class="' + (/^\*.*\*$/.test(t) ? "k" : "") + '">' + t.replace(/\*/g, "") + "</span>").join(" ");
+        box.appendChild(d); return d;
       });
-      const maxH = P ? 1040 : 780;
+      const maxH = P ? 620 : 700;
       function fit() {
         let total = 0;
         const fss = lnEls.map((d) => { d.style.fontSize = "100px"; return 100 * L.lw / (d.offsetWidth || 1); });
         const med = fss.slice().sort((a, b) => a - b)[Math.floor(fss.length / 2)];
         lnEls.forEach((d, i) => { const fs = Math.min(fss[i], med * 1.45); d.style.fontSize = fs + "px"; total += fs * 0.9; });
         if (total > maxH) lnEls.forEach((d) => (d.style.fontSize = parseFloat(d.style.fontSize) * maxH / total + "px"));
+        { /* akcent a patička hned pod blokem titulku */
+          const bottom = L.ly + box.offsetHeight;
+          $("accent").style.top = bottom + 34 + "px"; $("kicker").style.top = bottom + 34 + L.ac.f * 1.25 + 26 + "px";
+        }
       }
       fit(); if (document.fonts) { document.fonts.load("100px Anton").then(fit); document.fonts.ready.then(fit); }
 
@@ -100,6 +109,7 @@
       pl("pill1", L.p1, v.pill1); pl("pill2", L.p2, v.pill2);
       const a = $("accent"); a.innerHTML = "<u>" + v.accent + "</u>"; a.style.left = L.ac.x + "px"; a.style.top = L.ac.y + "px"; a.style.setProperty("--af", L.ac.f + "px");
       const k = $("kicker"); k.textContent = v.kicker; k.style.left = L.k.x + "px"; k.style.top = L.k.y + "px"; k.style.setProperty("--kf", L.k.f + "px");
+      fit();
 
       /* Pohyb VINTAGE: krokově (12 fps), razítka, výstřižky, chvění papíru */
       const tl = gsap.timeline({ paused: true });
