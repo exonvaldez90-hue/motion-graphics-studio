@@ -59,3 +59,20 @@ Podle UI kitu „kámen + kouř + rose gold“ převedeného do brand barev: gra
 - Pohyb: hrany se při nástupu „rozžhaví“ (tah se vykreslí dokola), kouř (`assets/stone/smoke.png`) pomalu stoupá, na konci jen mikropohyb.
 - UI komponenty z kitu (tlačítko normal/stisk/nedostupné, checkbox, přepínač, slider, progress, záložky, kroky procesu, karta s grafem, notifikace) jsou v `shared/stone-ui.css` (kořen s třídou `sui stone`). Animovaná ukázka a knihovna: `templates/dark-stone-ui-16x9`.
 - Textury a kouř jsou zatím zástupné (generované kódem); finální verze dodají prompty pro Google Flow se stejnými názvy souborů.
+
+## Kompozice (titulní karta, před/po, data, seznam, závěr)
+
+Každá je v 16:9 i 9:16, DARK kompozice mají proměnnou `variant` (`glass | classic | stone`).
+
+| Šablona | Co dělá | Hlavní proměnné |
+|---|---|---|
+| `dark-title-*` / `vintage-title-*` | úvodní titulní karta dílu | `kicker`, `title` (`*slovo*` = oranžově), `sub` / `accent`, `pill`, `cutout` |
+| `dark-compare-*` / `vintage-compare-*` | před/po: DARK šikmý posuvník 6°, VINTAGE dvě fotky s razítky a šipkou | `before`, `after`, `beforeLabel`, `afterLabel` |
+| `dark-data-*` / `vintage-data-*` | velké číslo s odpočtem + sloupcový graf (poslední sloupec oranžový) | `stat`, `unit`, `bars` (`popisek:hodnota|…`), `source` |
+| `dark-list-*` / `vintage-list-*` | číslovaný seznam 3–6 položek | `items` (`název~popis|…`), VINTAGE 16:9 i `cutout` |
+| `dark-end-*` / `vintage-end-*` | závěrečná karta: logo, výzva, tlačítko odběru, další díl | `cta`/`title`, `button`, `nextTitle`, `nextImg` |
+
+- Loga: `assets/logo-wordmark.png` (světlé na tmavé) a `assets/logo-wordmark-ink.png` (tmavé na papír) jsou průhledné ořezy `logo.png`.
+- Konec každé kompozice: jen mikropohyb (`Valdez.drift`), pak šikmý oranžový přechod.
+- VINTAGE kompozice se generují z `../gen`-skriptu mimo repo; zdrojem pravdy je `index.html` v každé šabloně.
+- 9:16: hlavní texty začínají od y ≈ 250 px. Kontrola HyperFrames hlásí přísné sjednocené bezpečné zóny TikTok + Reels + Shorts jako varování; rozvržení je referenční.

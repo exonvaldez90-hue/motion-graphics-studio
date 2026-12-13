@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="cs" data-composition-variables='[
+  {"id":"variant","type":"string","label":"Varianta: glass | classic | stone","default":"glass"},
+  {"id":"kicker","type":"string","label":"Štítek","default":"PŘED / PO"},
+  {"id":"title","type":"string","label":"Titulek, *slovo* = oranžově","default":"Jeden prompt, *úplně* jiný výsledek"},
+  {"id":"before","type":"string","label":"Obrázek PŘED","default":"brand-assets/placeholder/media-sample.jpg"},
+  {"id":"after","type":"string","label":"Obrázek PO","default":"brand-assets/placeholder/media-sample.jpg"},
+  {"id":"beforeLabel","type":"string","label":"Popisek PŘED","default":"PŘED"},
+  {"id":"afterLabel","type":"string","label":"Popisek PO","default":"PO"}
+]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="shared/fonts.css" />
+    <link rel="stylesheet" href="shared/valdez.css" />
+    <script src="shared/valdez-motion.js"></script>
+    <style>
+      #root { position: relative; overflow: hidden; background: var(--v-black); font-family: var(--f-display); }
+      .stone#root { background: radial-gradient(110% 80% at 35% 0%, #2a2a2e, #161618 45%, #0B0B0C 82%); }
+      .glow { position: absolute; border-radius: 50%; filter: blur(140px); background: #fe5a05; opacity: 0; }
+      .classic .glow { display: none; }
+      #head { position: absolute; }
+      #kick { position: relative; display: inline-flex; --chip: 26px; }
+      #title { font: 800 var(--ts) / 1 var(--f-display); letter-spacing: -0.035em; color: #fff; margin-top: 22px; }
+      #title .w { display: inline-block; margin-right: .22em; }
+      #title .w.k { color: #ff8a3d; }
+      #frame { position: absolute; border-radius: 34px; overflow: hidden; background: #161618; }
+      .glass #frame { box-shadow: 0 0 0 2px rgba(255,255,255,.16), 0 30px 80px rgba(0,0,0,.6), 0 0 90px rgba(254,90,5,.18); }
+      .classic #frame { box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+      .stone #frame { box-shadow: 0 0 0 10px #1c1c1f, 0 0 0 12px rgba(254,90,5,.55), 0 30px 90px rgba(0,0,0,.7); }
+      #frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      #bImg { filter: grayscale(1) contrast(.8) brightness(.75) blur(1.5px); }
+      #divider { position: absolute; top: -40px; bottom: -40px; width: 8px; margin-left: -4px; background: var(--v-orange); box-shadow: 0 0 30px rgba(254,90,5,.8); transform: rotate(6deg); }
+      .stone #divider { background: linear-gradient(#ffc49a, #fe5a05 40%, #7a2405); width: 12px; margin-left: -6px; }
+      #knob { position: absolute; top: 50%; left: -38px; width: 84px; height: 84px; margin-top: -42px; border-radius: 50%; background: var(--v-orange); box-shadow: 0 0 0 6px rgba(11,11,12,.85); display: flex; align-items: center; justify-content: center; transform: rotate(-6deg); }
+      #knob::before { content: "◀ ▶"; font: 700 22px/1 var(--f-mono); color: #fff; letter-spacing: -.1em; }
+      .lab { position: absolute; top: 30px; --chip: 28px; }
+      #labA { left: 30px; }
+      #labB { right: 30px; background: var(--v-orange); }
+      #logo { position: absolute; height: 52px; opacity: .9; }
+      #wipe { position: absolute; left: -40%; top: -40%; width: 180%; height: 180%; background: var(--v-orange); transform: skewX(-6deg); z-index: 50; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="7" data-width="1920" data-height="1080">
+      <div class="glow" id="g1" data-layout-allow-overflow></div>
+      <div id="head"><div id="kick" class="chip"><span class="dot"></span><span id="kickT"></span></div><div id="title"></div></div>
+      <div id="frame">
+        <img id="aImg" alt="" />
+        <img id="bImg" alt="" />
+        <div id="divider" data-layout-allow-overflow><div id="knob"></div></div>
+        <div id="labA" class="chip lab" data-layout-ignore></div>
+        <div id="labB" class="chip lab" data-layout-ignore></div>
+      </div>
+      <img id="logo" src="brand-assets/logo-wordmark.png" alt="" />
+      <div id="wipe"></div>
+    </div>
+    <script>
+      const VARS = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
+      const v = Object.assign({ variant: "glass", kicker: "PŘED / PO", title: "Jeden prompt, *úplně* jiný výsledek", before: "brand-assets/placeholder/media-sample.jpg", after: "brand-assets/placeholder/media-sample.jpg", beforeLabel: "PŘED", afterLabel: "PO" }, VARS);
+      const root = document.getElementById("root"), $ = (id) => document.getElementById(id);
+      const W = +root.dataset.width, H = +root.dataset.height, P = H > W;
+      root.style.width = W + "px"; root.style.height = H + "px"; document.documentElement.style.cssText += ";width:" + W + "px;height:" + H + "px";
+      root.className = ["classic", "stone"].includes(v.variant) ? v.variant : "glass";
+      const stone = root.className === "stone";
+      const L = P
+        ? { hx: 90, hy: 250, hw: 920, ts: 88, f: [70, 650, 940, 1060], logo: [90, 1790], g: [300, 700, 800, 800] }
+        : { hx: 100, hy: 70, hw: 1500, ts: 72, f: [100, 270, 1720, 720], logo: [1640, 140], g: [700, 300, 900, 700] };
+      Object.assign($("head").style, { left: L.hx + "px", top: L.hy + "px", width: L.hw + "px" });
+      $("head").style.setProperty("--ts", L.ts + "px");
+      const [fx, fy, fw, fh] = L.f;
+      Object.assign($("frame").style, { left: fx + "px", top: fy + "px", width: fw + "px", height: fh + "px" });
+      Object.assign($("logo").style, { left: L.logo[0] + "px", top: L.logo[1] + "px" });
+      Object.assign($("g1").style, { left: L.g[0] + "px", top: L.g[1] + "px", width: L.g[2] + "px", height: L.g[3] + "px" });
+      $("aImg").src = v.after; $("bImg").src = v.before;
+      $("kickT").textContent = v.kicker; $("labA").textContent = v.beforeLabel; $("labB").textContent = v.afterLabel;
+      const words = v.title.split(/\s+/).map((w) => { const s = document.createElement("span"); s.className = "w" + (/\*/.test(w) ? " k" : ""); s.textContent = w.replace(/\*/g, ""); $("title").appendChild(s); return s; });
+      // šikmá dělicí čára (6°) mezi PŘED a PO
+      const t6 = Math.tan(6 * Math.PI / 180) * fh / 2;
+      const S = { p: 0.92 };
+      const setP = () => { const x = S.p * fw; $("bImg").style.clipPath = `polygon(0 0, ${x + t6}px 0, ${x - t6}px 100%, 0 100%)`; $("divider").style.left = x + "px"; };
+      setP();
+
+      const tl = gsap.timeline({ paused: true });
+      tl.to(".glow", { opacity: stone ? 0.18 : root.className === "glass" ? 0.32 : 0, duration: 1.2 }, 0);
+      tl.fromTo("#kick", { x: -24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: "expo.out" }, 0.1);
+      words.forEach((w, i) => tl.fromTo(w, { yPercent: 35, opacity: 1 }, { yPercent: 0, opacity: 1, duration: 0.5, ease: "expo.out" }, i * 0.06));
+      tl.fromTo("#frame", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "expo.out" }, 0.2);
+      tl.fromTo(".lab", { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.35, stagger: 0.1 }, 0.7);
+      tl.fromTo("#logo", { opacity: 0 }, { opacity: 0.9, duration: 0.5 }, 0.8);
+      // posuvník: PŘED → PO → zpět do půlky
+      tl.to(S, { p: 0.1, duration: 1.4, ease: "power2.inOut", onUpdate: setP }, 1.1);
+      tl.to(S, { p: 0.5, duration: 1.0, ease: "power2.inOut", onUpdate: setP }, 2.8);
+      // mikropohyb: obrázky pomalu rostou, titulek se posouvá
+      Valdez.drift(tl, "#aImg", 0.4, 6.4, { scale: 1.04 });
+      Valdez.drift(tl, "#bImg", 0.4, 6.4, { scale: 1.04 });
+      Valdez.drift(tl, "#title", 0.9, 6.4, { x: 12 });
+      gsap.set("#wipe", { xPercent: -130 });
+      Valdez.panelsOut(tl, ["#head", "#frame", "#logo"], 6.15);
+      Valdez.slantWipe(tl, "#wipe", 6.4, "in");
+      tl.set({}, {}, 7);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

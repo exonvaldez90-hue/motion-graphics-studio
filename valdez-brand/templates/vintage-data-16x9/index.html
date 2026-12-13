@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="cs" data-composition-variables='[
+  {
+    "id": "title",
+    "type": "string",
+    "label": "Titulek, *slovo* = oranžově",
+    "default": "AI video *roste*"
+  },
+  {
+    "id": "stat",
+    "type": "number",
+    "label": "Hlavní číslo",
+    "default": 312
+  },
+  {
+    "id": "unit",
+    "type": "string",
+    "label": "Jednotka",
+    "default": "%"
+  },
+  {
+    "id": "accent",
+    "type": "string",
+    "label": "Popis čísla (serif kurzíva), _slovo_ = podtržení",
+    "default": "meziroční nárůst _zhlédnutí_"
+  },
+  {
+    "id": "bars",
+    "type": "string",
+    "label": "Sloupce: popisek:hodnota oddělené |",
+    "default": "2022:12|2023:28|2024:46|2025:71|2026:100"
+  },
+  {
+    "id": "source",
+    "type": "string",
+    "label": "Zdroj",
+    "default": "ZDROJ: ILUSTRAČNÍ DATA"
+  }
+]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="shared/fonts.css" />
+    <link rel="stylesheet" href="shared/valdez.css" />
+    <script src="shared/valdez-motion.js"></script>
+    <style>
+      html, body { background: var(--v-pw); }
+      #root { position: relative; overflow: hidden; background: var(--v-pw); font-family: var(--f-main); color: var(--v-ink); }
+      #paper { position: absolute; inset: 0; background: radial-gradient(120% 90% at 30% 20%, #fbf8f1 0%, var(--v-paper) 60%, #e9e0cd 100%); }
+      #grain { position: absolute; inset: 0; opacity: .35; mix-blend-mode: multiply; }
+      #dots { position: absolute; inset: 0; opacity: .8; }
+      .ttl { position: absolute; font: 400 var(--ts) / 1.08 var(--f-poster); text-transform: uppercase; color: var(--v-ink); -webkit-text-stroke: .07em var(--v-pw); paint-order: stroke fill; }
+      .ttl .w { display: inline-block; margin-right: .2em; padding-top: .07em; }
+      .ttl .w.k { color: var(--v-orange); }
+      .kick { position: absolute; font: 700 var(--kf, 22px) / 1 var(--f-mono); letter-spacing: .32em; color: var(--v-ink); white-space: nowrap; }
+      .kick::after { content: ""; position: absolute; left: 0; bottom: -.6em; height: 4px; width: 2.2em; background: var(--v-orange); }
+      .pill { position: absolute; font: 600 var(--pf, 32px) / 1 var(--f-main); color: var(--v-ink); background: var(--v-pw); border: 3px solid var(--v-orange); border-radius: 999px; padding: .5em 1em .55em; white-space: nowrap; box-shadow: 0 8px 0 rgba(17,17,17,.08); }
+      .pill.o { background: var(--v-orange); color: #fff; }
+      .acc { position: absolute; font: 400 var(--af, 56px) / 1.05 var(--f-serif); font-style: italic; color: var(--v-ink); }
+      .acc u { text-decoration: none; background: linear-gradient(transparent 78%, rgba(254,90,5,.55) 78% 92%, transparent 92%); }
+      .photo { position: absolute; background: #fff; padding: 18px 18px 18px; box-shadow: 0 18px 30px rgba(40,20,0,.22); }
+      .photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+      .tape { position: absolute; width: 170px; height: 46px; background: rgba(244,238,225,.78); box-shadow: 0 2px 6px rgba(40,20,0,.15); }
+      .vlogo { position: absolute; }
+      #wipe { position: absolute; left: -30%; top: -30%; width: 160%; height: 160%; background: var(--v-orange); transform: skewX(-6deg); z-index: 50; }
+      #num { position: absolute; font: 400 var(--ns) / .85 var(--f-poster); color: var(--v-orange); -webkit-text-stroke: .04em var(--v-pw); paint-order: stroke fill; white-space: nowrap; }
+      #num small { font-size: .42em; color: var(--v-ink); margin-left: .04em; }
+      #chart { position: absolute; display: flex; align-items: flex-end; gap: var(--gap); }
+      .bar { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
+      .bar .col { width: 100%; background: var(--v-ink); transform-origin: 50% 100%; box-shadow: 0 10px 0 rgba(17,17,17,.08); }
+      .bar.hi .col { background: var(--v-orange); }
+      .bar .val { font: 400 44px/1 var(--f-poster); margin-bottom: 12px; }
+      .bar .yr { font: 700 24px/1 var(--f-mono); letter-spacing: .12em; margin-top: 16px; }
+      #base { position: absolute; height: 6px; background: var(--v-ink); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="7" data-width="1920" data-height="1080">
+      <div id="paper"></div>
+      <svg id="grain" width="100%" height="100%"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" /><feColorMatrix values="0 0 0 0 .1  0 0 0 0 .08  0 0 0 0 .06  0 0 0 .55 0" /></filter><rect width="100%" height="100%" filter="url(#n)" /></svg>
+      <div id="dots" class="halftone"></div>
+      <div id="title" class="ttl"></div>
+      <div id="num"><span id="nv">0</span><small id="u"></small></div>
+      <div id="acc" class="acc"></div>
+      <div id="chart"></div><div id="base"></div>
+      <div id="src" class="kick"></div>
+      <img id="logo" class="vlogo" src="brand-assets/logo-wordmark-ink.png" alt="" />
+      <div id="wipe"></div>
+      <svg width="0" height="0" style="position:absolute">
+        <filter id="bwOutline" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+          <feColorMatrix in="SourceGraphic" type="saturate" values="0" result="g" />
+          <feComponentTransfer in="g" result="bw"><feFuncR type="linear" slope="1.35" intercept="-.12" /><feFuncG type="linear" slope="1.35" intercept="-.12" /><feFuncB type="linear" slope="1.35" intercept="-.12" /></feComponentTransfer>
+          <feMorphology in="SourceAlpha" operator="dilate" radius="9" result="d1" />
+          <feFlood flood-color="#F4EEE1" /><feComposite in2="d1" operator="in" result="white" />
+          <feMorphology in="SourceAlpha" operator="dilate" radius="22" result="d2" />
+          <feFlood flood-color="#FE5A05" /><feComposite in2="d2" operator="in" result="orange" />
+          <feMerge><feMergeNode in="orange" /><feMergeNode in="white" /><feMergeNode in="bw" /></feMerge>
+        </filter>
+      </svg>
+    </div>
+    <script>
+      const VARS = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
+      const v = Object.assign({"title": "AI video *roste*", "stat": 312, "unit": "%", "accent": "meziroční nárůst _zhlédnutí_", "bars": "2022:12|2023:28|2024:46|2025:71|2026:100", "source": "ZDROJ: ILUSTRAČNÍ DATA"}, VARS);
+      const root = document.getElementById("root"), $ = (id) => document.getElementById(id);
+      const W = +root.dataset.width, H = +root.dataset.height, P = H > W;
+      root.style.width = W + "px"; root.style.height = H + "px"; document.documentElement.style.cssText += ";width:" + W + "px;height:" + H + "px";
+      const pos = (id, a) => { const s = $(id).style; s.left = a[0] + "px"; s.top = a[1] + "px"; if (a[2]) s.width = a[2] + "px"; if (a[3]) s.height = a[3] + "px"; };
+      // titulek: *slovo* = oranžově; každé slovo zvlášť kvůli animaci
+      const words = (el, txt) => txt.split(/\s+/).map((w) => { const s = document.createElement("span"); s.className = "w" + (/\*/.test(w) ? " k" : ""); s.textContent = w.replace(/\*/g, ""); el.appendChild(s); return s; });
+      const tl = gsap.timeline({ paused: true });
+      const L = P
+        ? { title: [90, 250, 920], ts: 160, num: [80, 580], ns: 330, acc: [96, 900, 900], af: 56, chart: [100, 1000, 880, 580], gap: 30, src: [100, 1660], logo: [790, 1780, 210] }
+        : { title: [110, 80, 900], ts: 150, num: [100, 290], ns: 380, acc: [120, 660, 760], af: 54, chart: [1000, 170, 800, 720], gap: 30, src: [120, 960], logo: [1660, 990, 200] };
+      pos("title", L.title); pos("num", L.num); pos("acc", L.acc); pos("chart", L.chart); pos("src", L.src); pos("logo", L.logo);
+      pos("base", [L.chart[0] - 20, L.chart[1] + L.chart[3] - 52, L.chart[2] + 40]);
+      $("title").style.setProperty("--ts", L.ts + "px"); $("num").style.setProperty("--ns", L.ns + "px"); $("acc").style.setProperty("--af", L.af + "px"); $("chart").style.setProperty("--gap", L.gap + "px");
+      $("u").textContent = v.unit; $("src").textContent = v.source; $("acc").innerHTML = v.accent.replace(/_(.+?)_/g, "<u>$1</u>");
+      const data = String(v.bars).split("|").map((s) => { const [c, n] = s.split(":"); return { c, n: +n || 0 }; });
+      const max = Math.max(...data.map((d) => d.n), 1), colH = L.chart[3] - 130;
+      // sloupce jako vystřižené proužky papíru (roztřepený vršek)
+      const cols = data.map((d, i) => { const b = document.createElement("div"); b.className = "bar" + (i === data.length - 1 ? " hi" : ""); b.innerHTML = `<div class="val">${d.n}</div><div class="col" style="height:${Math.max(16, Math.round(colH * d.n / max))}px;clip-path:${Valdez.tornClip(20 + i, 8).replace(/(\d+\.\d)% (9[1-9]\.\d|100\.0)%/g, "$1% 100%")}"></div><div class="yr">${d.c}</div>`; $("chart").appendChild(b); return b; });
+      const ws = words($("title"), v.title);
+      const C = { n: 0 }, setN = () => { $("nv").textContent = Math.round(C.n).toLocaleString("cs-CZ"); };
+      ws.forEach((w, i) => tl.fromTo(w, { yPercent: 18, rotation: i % 2 ? 3 : -3 }, { yPercent: 0, rotation: 0, duration: 0.3, ease: "steps(3)" }, i * 0.12));
+      tl.to(C, { n: +v.stat || 0, duration: 1.4, ease: "steps(14)", onUpdate: setN }, 0.4);
+      tl.fromTo("#acc", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.3, ease: "steps(3)" }, 1.2);
+      tl.fromTo("#base", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "steps(4)", transformOrigin: "0 50%" }, 0.5);
+      cols.forEach((b, i) => { tl.fromTo(b.querySelector(".col"), { scaleY: 0 }, { scaleY: 1, duration: 0.4, ease: "steps(5)" }, 0.7 + i * 0.18); tl.fromTo(b.querySelector(".val"), { opacity: 0 }, { opacity: 1, duration: 0.1 }, 1.0 + i * 0.18); });
+      tl.fromTo(["#src", "#logo"], { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "steps(3)" }, 1.4);
+      Valdez.drift(tl, "#num", 1.9, 6.4, { scale: 1.03 }, "0% 100%");
+      Valdez.drift(tl, "#chart", 1.9, 6.4, { scale: 1.015 }, "50% 100%");
+      Valdez.drift(tl, "#acc", 1.5, 6.4, { x: 12 });
+      const outEls = Array.from(root.children).filter((e) => !["paper", "grain", "dots", "wipe"].includes(e.id) && e.getAttribute("width") !== "0");
+      tl.to(outEls, { opacity: 0, duration: 0.2, ease: "steps(2)" }, 6.4 + 0.12);
+      gsap.set("#wipe", { xPercent: -130 });
+      Valdez.slantWipe(tl, "#wipe", 6.4, "in");
+      tl.set({}, {}, 7);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

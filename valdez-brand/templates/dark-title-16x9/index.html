@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="cs" data-composition-variables='[
+  {"id":"variant","type":"string","label":"Varianta: glass | classic | stone","default":"glass"},
+  {"id":"kicker","type":"string","label":"Štítek nad titulkem","default":"DÍL 12 · AI VIDEO"},
+  {"id":"title","type":"string","label":"Titulek, *slovo* = oranžově","default":"Jak natočit *reklamu* bez kamery"},
+  {"id":"sub","type":"string","label":"Podtitulek","default":"Celý postup od promptu po hotový spot"}
+]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="shared/fonts.css" />
+    <link rel="stylesheet" href="shared/valdez.css" />
+    <script src="shared/valdez-motion.js"></script>
+    <style>
+      #root { position: relative; overflow: hidden; background: var(--v-black); font-family: var(--f-display); }
+      .stone#root { background: radial-gradient(110% 80% at 35% 0%, #2a2a2e, #161618 45%, #0B0B0C 82%); }
+      #bar { position: absolute; background: linear-gradient(100deg, #ff6a18, var(--v-orange) 50%, #d9480a); transform: skewY(-6deg); transform-origin: 0 50%; }
+      .glass #bar { background: linear-gradient(100deg, rgba(254,90,5,.95), rgba(255,138,61,.7)); box-shadow: 0 0 80px rgba(254,90,5,.45); }
+      .stone #bar { background: linear-gradient(100deg, #7a2405, #fe5a05 30%, #ff8a3d 55%, #fe5a05 80%, #9a3006); box-shadow: 0 0 0 8px rgba(10,10,11,.85), 0 0 70px rgba(254,90,5,.55); }
+      .glow { position: absolute; border-radius: 50%; filter: blur(140px); background: #fe5a05; opacity: 0; }
+      .classic .glow { display: none; }
+      #panel { position: absolute; }
+      #panel .fill { background: var(--v-s1); }
+      .glass #panel .fill { background: linear-gradient(160deg, rgba(255,255,255,.10), rgba(255,255,255,.03)); backdrop-filter: blur(22px); }
+      .glass svg.edge path.glow2 { filter: blur(10px); }
+      #txt { position: absolute; }
+      #kick { display: inline-flex; --chip: 28px; position: relative; }
+      #title { font: 800 var(--ts) / .98 var(--f-display); letter-spacing: -0.035em; color: #fff; margin-top: 30px; }
+      #title .w { display: inline-block; margin-right: .22em; }
+      #title .w.k { color: var(--v-orange); }
+      .glass #title .w.k, .stone #title .w.k { color: #ff8a3d; text-shadow: 0 0 30px rgba(254,90,5,.5); }
+      #sub { font: 500 var(--ss) / 1.25 var(--f-display); color: #c9c7c2; margin-top: 26px; }
+      #logo { position: absolute; height: 72px; opacity: .95; }
+      #wipe { position: absolute; left: -40%; top: -40%; width: 180%; height: 180%; background: var(--v-orange); transform: skewX(-6deg); z-index: 50; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="6" data-width="1920" data-height="1080">
+      <div class="glow" id="g1" data-layout-allow-overflow></div><div class="glow" id="g2" data-layout-allow-overflow></div>
+      <div id="bar" data-layout-allow-overflow></div>
+      <div id="panel" class="panel"><div class="fill"></div><div class="body"></div></div>
+      <div id="txt"><div id="kick" class="chip"><span class="dot" id="rec"></span><span id="kickT"></span></div><div id="title"></div><div id="sub"></div></div>
+      <img id="logo" src="brand-assets/logo-wordmark.png" alt="" />
+      <img class="smoke" id="sm1" src="brand-assets/stone/smoke.png" alt="" />
+      <div id="wipe"></div>
+    </div>
+    <script>
+      const VARS = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
+      const v = Object.assign({ variant: "glass", kicker: "DÍL 12 · AI VIDEO", title: "Jak natočit *reklamu* bez kamery", sub: "Celý postup od promptu po hotový spot" }, VARS);
+      const root = document.getElementById("root"), $ = (id) => document.getElementById(id);
+      const W = +root.dataset.width, H = +root.dataset.height, P = H > W;
+      root.style.width = W + "px"; root.style.height = H + "px"; document.documentElement.style.cssText += ";width:" + W + "px;height:" + H + "px";
+      root.className = ["classic", "stone"].includes(v.variant) ? v.variant : "glass";
+      const glass = root.className === "glass", stone = root.className === "stone";
+      // rozvržení podle formátu
+      const L = P
+        ? { panel: [[60, 560], [1020, 460], [1020, 1420], [60, 1420]], tx: 120, ty: 640, tw: 840, ts: 128, ss: 44, bar: { x: -60, y: 1380, w: 1200, h: 150 }, logo: { x: 60, y: 1700 }, g1: [520, 300, 700, 600], g2: [-200, 1300, 700, 600], sm: [600, 1100, 520] }
+        : { panel: [[90, 150], [1210, 150], [1210, 812], [90, 930]], tx: 170, ty: 250, tw: 960, ts: 108, ss: 38, bar: { x: 1080, y: 300, w: 1100, h: 520 }, logo: { x: 1500, y: 960 }, g1: [1300, 100, 700, 500], g2: [-200, 700, 700, 500], sm: [1250, 500, 560] };
+      const box = Valdez.shapePanel($("panel"), L.panel, P ? 52 : 44, glass ? { stroke: 2.5, strokeGradient: ["#ffffff", "#ff8a3d", "#fe5a05"] } : stone ? { stroke: 4, strokeGradient: ["#ffc49a", "#ff8a3d", "#fe5a05", "#7a2405"] } : {});
+      let heat = null;
+      if (stone) heat = Valdez.stoneEdge($("panel"), box);
+      if (stone) $("panel").querySelector(".fill").style.background = "#1c1c1f url(brand-assets/stone/stone-dark.jpg) center/cover";
+      Object.assign($("bar").style, { left: L.bar.x + "px", top: L.bar.y + "px", width: L.bar.w + "px", height: L.bar.h + "px" });
+      Object.assign($("txt").style, { left: L.tx + "px", top: L.ty + "px", width: L.tw + "px" });
+      $("txt").style.setProperty("--ts", L.ts + "px"); $("txt").style.setProperty("--ss", L.ss + "px");
+      Object.assign($("logo").style, { left: L.logo.x + "px", top: L.logo.y + "px" });
+      [["g1", L.g1], ["g2", L.g2]].forEach(([id, g]) => Object.assign($(id).style, { left: g[0] + "px", top: g[1] + "px", width: g[2] + "px", height: g[3] + "px" }));
+      Object.assign($("sm1").style, { left: L.sm[0] + "px", top: L.sm[1] + "px", width: L.sm[2] + "px" });
+      $("kickT").textContent = v.kicker; $("sub").textContent = v.sub;
+      const words = v.title.split(/\s+/).map((w) => { const s = document.createElement("span"); s.className = "w" + (/\*/.test(w) ? " k" : ""); s.textContent = w.replace(/\*/g, ""); $("title").appendChild(s); return s; });
+      // nadpis vejde do šířky panelu
+      const fit = () => { const t = $("title"); t.style.fontSize = L.ts + "px"; const maxH = P ? 560 : 420; if (t.offsetHeight > maxH) t.style.fontSize = L.ts * Math.sqrt(maxH / t.offsetHeight) + "px"; };
+      fit(); if (document.fonts) document.fonts.ready.then(fit);
+
+      const tl = gsap.timeline({ paused: true });
+      tl.call(fit, null, 0);
+      // titulek je čitelný už v prvním snímku (náhled na sociálních sítích)
+      tl.fromTo("#bar", { scaleX: 0.2 }, { scaleX: 1, duration: 0.6, ease: "expo.out" }, 0.05);
+      if (!stone) tl.to(".glow", { opacity: glass ? 0.45 : 0, duration: 1.2 }, 0);
+      else { tl.to(".glow", { opacity: 0.2, duration: 1.4 }, 0); Valdez.heatEdge(tl, heat, 0.3, 1.1); Valdez.smoke(tl, "#sm1", 0.4, 5.4, 200, 30); }
+      tl.fromTo("#panel", { opacity: 1, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 0);
+      tl.fromTo("#kick", { x: -24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: "expo.out" }, 0.25);
+      Valdez.blink(tl, "#rec", 0.6, 5.3, 1.0);
+      words.forEach((w, i) => tl.fromTo(w, { yPercent: 35, opacity: 1 }, { yPercent: 0, opacity: 1, duration: 0.5, ease: "expo.out" }, 0.0 + i * 0.07));
+      tl.fromTo("#sub", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "expo.out" }, 0.6);
+      tl.fromTo("#logo", { opacity: 0 }, { opacity: 0.95, duration: 0.5 }, 0.8);
+      // konec: jen mikropohyb
+      Valdez.drift(tl, "#title", 1.0, 5.3, { scale: 1.025 }, "0% 50%");
+      Valdez.drift(tl, "#sub", 1.2, 5.3, { x: 10 });
+      Valdez.drift(tl, "#bar", 0.7, 5.3, { x: -16 });
+      gsap.set("#wipe", { xPercent: -130 });
+      Valdez.panelsOut(tl, ["#panel", "#txt", "#bar", "#logo"], 5.15);
+      Valdez.slantWipe(tl, "#wipe", 5.4, "in");
+      tl.set({}, {}, 6);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

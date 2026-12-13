@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="cs" data-composition-variables='[
+  {"id":"variant","type":"string","label":"Varianta: glass | classic | stone","default":"glass"},
+  {"id":"cta","type":"string","label":"Výzva, *slovo* = oranžově","default":"Chceš víc? *Sleduj* další díl"},
+  {"id":"button","type":"string","label":"Tlačítko","default":"ODEBÍRAT"},
+  {"id":"nextLabel","type":"string","label":"Štítek dalšího videa","default":"DALŠÍ DÍL"},
+  {"id":"nextTitle","type":"string","label":"Název dalšího videa","default":"Hlas a dabing v ElevenLabs"},
+  {"id":"nextImg","type":"string","label":"Náhled dalšího videa","default":"brand-assets/placeholder/media-sample.jpg"}
+]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="shared/fonts.css" />
+    <link rel="stylesheet" href="shared/valdez.css" />
+    <script src="shared/valdez-motion.js"></script>
+    <style>
+      #root { position: relative; overflow: hidden; background: var(--v-black); font-family: var(--f-display); color: #fff; }
+      .stone#root { background: radial-gradient(110% 80% at 35% 0%, #2a2a2e, #161618 45%, #0B0B0C 82%); }
+      .glow { position: absolute; border-radius: 50%; filter: blur(140px); background: #fe5a05; opacity: 0; }
+      .classic .glow { display: none; }
+      #bar { position: absolute; background: linear-gradient(100deg, #ff6a18, var(--v-orange) 50%, #d9480a); transform: skewY(-6deg); transform-origin: 0 50%; }
+      .stone #bar { background: linear-gradient(100deg, #7a2405, #fe5a05 30%, #ff8a3d 55%, #fe5a05 80%, #9a3006); }
+      #logo { position: absolute; }
+      #cta { position: absolute; font: 800 var(--cs) / 1 var(--f-display); letter-spacing: -0.035em; }
+      #cta .w { display: inline-block; margin-right: .22em; }
+      #cta .w.k { color: #ff8a3d; }
+      #btn { position: absolute; display: inline-flex; align-items: center; gap: 18px; font: 700 34px/1 var(--f-mono); letter-spacing: .12em; padding: 26px 40px; border-radius: 999px; background: var(--v-orange); color: #fff; box-shadow: 0 16px 40px rgba(254,90,5,.4); white-space: nowrap; }
+      .stone #btn { background: linear-gradient(160deg, #ffb27a, #fe5a05 40%, #a83405); box-shadow: inset 0 2px 0 rgba(255,255,255,.4), 0 0 0 6px #1c1c1f, 0 0 40px rgba(254,90,5,.55); }
+      #btn .bell { width: 30px; height: 30px; border-radius: 50% 50% 8px 8px; background: #fff; }
+      #cursor { position: absolute; width: 0; height: 0; border-left: 22px solid transparent; border-right: 22px solid transparent; border-bottom: 56px solid #fff; transform: rotate(-30deg); filter: drop-shadow(0 6px 8px rgba(0,0,0,.5)); }
+      #next { position: absolute; border-radius: 30px; overflow: hidden; background: var(--v-s1); }
+      .glass #next { box-shadow: 0 0 0 2px rgba(255,255,255,.16), 0 30px 80px rgba(0,0,0,.6); }
+      .stone #next { box-shadow: 0 0 0 10px #1c1c1f, 0 0 0 12px rgba(254,90,5,.55), 0 30px 90px rgba(0,0,0,.7); }
+      #next img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      #next .shade { position: absolute; inset: 0; background: linear-gradient(transparent 40%, rgba(0,0,0,.85)); }
+      #next .chip { left: 28px; top: 28px; --chip: 24px; background: var(--v-orange); }
+      #next .nt { position: absolute; left: 32px; right: 32px; bottom: 30px; font: 800 48px/1.05 var(--f-display); letter-spacing: -0.02em; }
+      #wipe { position: absolute; left: -40%; top: -40%; width: 180%; height: 180%; background: var(--v-orange); transform: skewX(-6deg); z-index: 50; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="8" data-width="1920" data-height="1080">
+      <div class="glow" id="g1" data-layout-allow-overflow></div>
+      <div id="bar" data-layout-allow-overflow></div>
+      <img id="logo" src="brand-assets/logo-wordmark.png" alt="" />
+      <div id="cta"></div>
+      <div id="btn"><span class="bell"></span><span style="display:grid"><span id="btnT" style="grid-area:1/1"></span><span id="btnT2" style="grid-area:1/1;opacity:0">ODEBÍRÁNO ✓</span></span></div>
+      <div id="cursor"></div>
+      <div id="next"><img id="nImg" alt="" /><div class="shade"></div><div class="chip" id="nl" data-layout-ignore></div><div class="nt" id="nt"></div></div>
+    </div>
+    <script>
+      const VARS = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
+      const v = Object.assign({ variant: "glass", cta: "Chceš víc? *Sleduj* další díl", button: "ODEBÍRAT", nextLabel: "DALŠÍ DÍL", nextTitle: "Hlas a dabing v ElevenLabs", nextImg: "brand-assets/placeholder/media-sample.jpg" }, VARS);
+      const root = document.getElementById("root"), $ = (id) => document.getElementById(id);
+      const W = +root.dataset.width, H = +root.dataset.height, P = H > W;
+      root.style.width = W + "px"; root.style.height = H + "px"; document.documentElement.style.cssText += ";width:" + W + "px;height:" + H + "px";
+      root.className = ["classic", "stone"].includes(v.variant) ? v.variant : "glass";
+      const stone = root.className === "stone";
+      const L = P
+        ? { logo: [96, 260, 700], cta: [96, 500, 900], cs: 104, btn: [96, 880], cur: [430, 960], next: [96, 1110, 888, 500], bar: [-60, 1720, 1200, 120], g: [200, 300, 900, 800] }
+        : { logo: [130, 170, 640], cta: [130, 380, 860], cs: 96, btn: [130, 720], cur: [470, 800], next: [1100, 250, 700, 394], bar: [960, 760, 1100, 140], g: [1000, 100, 900, 700] };
+      Object.assign($("logo").style, { left: L.logo[0] + "px", top: L.logo[1] + "px", width: L.logo[2] + "px" });
+      Object.assign($("cta").style, { left: L.cta[0] + "px", top: L.cta[1] + "px", width: L.cta[2] + "px" }); $("cta").style.setProperty("--cs", L.cs + "px");
+      Object.assign($("btn").style, { left: L.btn[0] + "px", top: L.btn[1] + "px" });
+      Object.assign($("cursor").style, { left: L.cur[0] + "px", top: L.cur[1] + "px" });
+      Object.assign($("next").style, { left: L.next[0] + "px", top: L.next[1] + "px", width: L.next[2] + "px", height: L.next[3] + "px" });
+      Object.assign($("bar").style, { left: L.bar[0] + "px", top: L.bar[1] + "px", width: L.bar[2] + "px", height: L.bar[3] + "px" });
+      Object.assign($("g1").style, { left: L.g[0] + "px", top: L.g[1] + "px", width: L.g[2] + "px", height: L.g[3] + "px" });
+      $("btnT").textContent = v.button; $("nl").textContent = v.nextLabel; $("nt").textContent = v.nextTitle; $("nImg").src = v.nextImg;
+      const words = v.cta.split(/\s+/).map((w) => { const s = document.createElement("span"); s.className = "w" + (/\*/.test(w) ? " k" : ""); s.textContent = w.replace(/\*/g, ""); $("cta").appendChild(s); return s; });
+
+      const tl = gsap.timeline({ paused: true });
+      tl.to(".glow", { opacity: stone ? 0.2 : root.className === "glass" ? 0.38 : 0, duration: 1.2 }, 0);
+      tl.fromTo("#bar", { scaleX: 0.2 }, { scaleX: 1, duration: 0.6, ease: "expo.out" }, 0.05);
+      tl.fromTo("#logo", { scale: 0.92, opacity: 1 }, { scale: 1, opacity: 1, duration: 0.6, ease: "expo.out", transformOrigin: "0% 50%" }, 0);
+      words.forEach((w, i) => tl.fromTo(w, { yPercent: 35, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.5, ease: "expo.out" }, 0.3 + i * 0.07));
+      tl.fromTo("#btn", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(2)", transformOrigin: "0% 50%" }, 0.9);
+      // kurzor najede a "klikne", tlačítko ztmavne na ODEBÍRÁNO
+      tl.fromTo("#cursor", { x: 260, y: 220, opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: 0.8, ease: "power3.out" }, 1.5);
+      tl.to("#btn", { scale: 0.94, duration: 0.1, yoyo: true, repeat: 1 }, 2.35);
+      tl.to("#btn", { backgroundColor: "#2a2a2e", boxShadow: "0 0 0 2px rgba(255,255,255,.2)", duration: 0.25 }, 2.45);
+      tl.to("#btnT", { opacity: 0, duration: 0.15 }, 2.45);
+      tl.to("#btnT2", { opacity: 1, duration: 0.15 }, 2.5);
+      tl.to("#cursor", { opacity: 0, x: 60, y: 60, duration: 0.5 }, 3.0);
+      tl.fromTo("#next", { x: 80, opacity: 0 }, { x: 0, opacity: 1, duration: 0.7, ease: "expo.out" }, 1.2);
+      // mikropohyb
+      Valdez.drift(tl, "#nImg", 1.2, 7.4, { scale: 1.05 });
+      Valdez.drift(tl, "#cta", 1.2, 7.4, { x: 12 });
+      Valdez.drift(tl, "#logo", 0.6, 7.4, { scale: 1.03 }, "0% 50%");
+      Valdez.panelsOut(tl, ["#logo", "#cta", "#btn", "#next", "#bar"], 7.3);
+      tl.set({}, {}, 8);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

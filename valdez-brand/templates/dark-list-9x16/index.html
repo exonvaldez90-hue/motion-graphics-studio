@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="cs" data-composition-variables='[
+  {"id":"variant","type":"string","label":"Varianta: glass | classic | stone","default":"glass"},
+  {"id":"kicker","type":"string","label":"Štítek","default":"TOP 4 · NÁSTROJE"},
+  {"id":"title","type":"string","label":"Titulek, *slovo* = oranžově","default":"Co *opravdu* používám"},
+  {"id":"items","type":"string","label":"Položky: název~popis oddělené |","default":"Google Flow~obrázky a video zdarma|ElevenLabs~hlas a dabing|HyperFrames~motion grafika z HTML|CapCut~rychlý střih na mobilu"}
+]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="shared/fonts.css" />
+    <link rel="stylesheet" href="shared/valdez.css" />
+    <script src="shared/valdez-motion.js"></script>
+    <style>
+      #root { position: relative; overflow: hidden; background: var(--v-black); font-family: var(--f-display); color: #fff; }
+      .stone#root { background: radial-gradient(110% 80% at 35% 0%, #2a2a2e, #161618 45%, #0B0B0C 82%); }
+      .glow { position: absolute; border-radius: 50%; filter: blur(140px); background: #fe5a05; opacity: 0; }
+      .classic .glow { display: none; }
+      #head { position: absolute; }
+      #kick { position: relative; display: inline-flex; --chip: 26px; }
+      #title { font: 800 var(--ts) / 1 var(--f-display); letter-spacing: -0.035em; margin-top: 22px; }
+      #title .w { display: inline-block; margin-right: .22em; }
+      #title .w.k { color: #ff8a3d; }
+      #list { position: absolute; display: flex; flex-direction: column; gap: var(--gap); }
+      .row { position: relative; display: flex; align-items: center; gap: 34px; height: var(--rh); padding: 0 40px 0 28px; border-radius: 26px; background: var(--v-s1); transform: skewX(-6deg); }
+      .row > * { transform: skewX(6deg); }
+      .glass .row { background: linear-gradient(100deg, rgba(255,255,255,.10), rgba(255,255,255,.03)); box-shadow: inset 0 0 0 2px rgba(255,255,255,.12); }
+      .stone .row { background: #1c1c1f url(brand-assets/stone/stone-dark.jpg) center/cover; box-shadow: inset 0 0 0 2px rgba(254,90,5,.35); }
+      .row .no { flex: none; width: calc(var(--rh) - 34px); height: calc(var(--rh) - 34px); border-radius: 18px; background: var(--v-orange); display: flex; align-items: center; justify-content: center; font: 700 calc(var(--rh) * .38) / 1 var(--f-mono); color: #fff; }
+      .stone .row .no { background: linear-gradient(140deg, #ffc49a, #fe5a05 45%, #7a2405); box-shadow: 0 0 24px rgba(254,90,5,.5); }
+      .row .t { font: 800 calc(var(--rh) * .34) / 1 var(--f-display); letter-spacing: -0.02em; white-space: nowrap; }
+      .row .d { font: 600 calc(var(--rh) * .27) / 1 var(--f-caption); text-transform: uppercase; letter-spacing: .04em; color: #a1a1a6; white-space: nowrap; margin-left: auto; }
+      #logo { position: absolute; height: 52px; opacity: .9; }
+      #wipe { position: absolute; left: -40%; top: -40%; width: 180%; height: 180%; background: var(--v-orange); transform: skewX(-6deg); z-index: 50; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="8" data-width="1080" data-height="1920">
+      <div class="glow" id="g1" data-layout-allow-overflow></div>
+      <div id="head"><div id="kick" class="chip"><span class="dot"></span><span id="kickT"></span></div><div id="title"></div></div>
+      <div id="list"></div>
+      <img id="logo" src="brand-assets/logo-wordmark.png" alt="" />
+      <div id="wipe"></div>
+    </div>
+    <script>
+      const VARS = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
+      const v = Object.assign({ variant: "glass", kicker: "TOP 4 · NÁSTROJE", title: "Co *opravdu* používám", items: "Google Flow~obrázky a video zdarma|ElevenLabs~hlas a dabing|HyperFrames~motion grafika z HTML|CapCut~rychlý střih na mobilu" }, VARS);
+      const root = document.getElementById("root"), $ = (id) => document.getElementById(id);
+      const W = +root.dataset.width, H = +root.dataset.height, P = H > W;
+      root.style.width = W + "px"; root.style.height = H + "px"; document.documentElement.style.cssText += ";width:" + W + "px;height:" + H + "px";
+      root.className = ["classic", "stone"].includes(v.variant) ? v.variant : "glass";
+      const stone = root.className === "stone";
+      const items = String(v.items).split("|").map((s) => s.split("~"));
+      const n = items.length;
+      // 9:16: popis pod názvem (dva řádky), 16:9: popis vpravo
+      const L = P
+        ? { head: [90, 250, 920], ts: 92, list: [100, 640, 880], area: 1050, logo: [90, 1790], g: [300, 700, 800, 800] }
+        : { head: [130, 80, 1600], ts: 84, list: [150, 300, 1620], area: 640, logo: [1660, 990], g: [900, 200, 900, 700] };
+      const gap = P ? 34 : 24, rh = Math.min(P ? 230 : 140, Math.floor((L.area - gap * (n - 1)) / n));
+      Object.assign($("head").style, { left: L.head[0] + "px", top: L.head[1] + "px", width: L.head[2] + "px" });
+      $("head").style.setProperty("--ts", L.ts + "px");
+      Object.assign($("list").style, { left: L.list[0] + "px", top: L.list[1] + "px", width: L.list[2] + "px" });
+      $("list").style.setProperty("--gap", gap + "px"); $("list").style.setProperty("--rh", rh + "px");
+      Object.assign($("logo").style, { left: L.logo[0] + "px", top: L.logo[1] + "px" });
+      Object.assign($("g1").style, { left: L.g[0] + "px", top: L.g[1] + "px", width: L.g[2] + "px", height: L.g[3] + "px" });
+      $("kickT").textContent = v.kicker;
+      const words = v.title.split(/\s+/).map((w) => { const s = document.createElement("span"); s.className = "w" + (/\*/.test(w) ? " k" : ""); s.textContent = w.replace(/\*/g, ""); $("title").appendChild(s); return s; });
+      const rows = items.map(([t, d], i) => {
+        const r = document.createElement("div"); r.className = "row";
+        r.innerHTML = P
+          ? `<div class="no">${i + 1}</div><div><div class="t">${t || ""}</div><div class="d" style="margin:14px 0 0">${d || ""}</div></div>`
+          : `<div class="no">${i + 1}</div><div class="t">${t || ""}</div><div class="d">${d || ""}</div>`;
+        $("list").appendChild(r); return r;
+      });
+
+      const tl = gsap.timeline({ paused: true });
+      tl.to(".glow", { opacity: stone ? 0.18 : root.className === "glass" ? 0.3 : 0, duration: 1.2 }, 0);
+      tl.fromTo("#kick", { x: -24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: "expo.out" }, 0.1);
+      words.forEach((w, i) => tl.fromTo(w, { yPercent: 35, opacity: 1 }, { yPercent: 0, opacity: 1, duration: 0.5, ease: "expo.out" }, i * 0.06));
+      // řádky přijíždějí zleva po šikmé ose, aktivní řádek se rozsvítí
+      const step = Math.min(0.9, 4.2 / n);
+      rows.forEach((r, i) => {
+        const at = 0.6 + i * step;
+        tl.fromTo(r, { x: -140, opacity: 0 }, { x: 0, opacity: 1, duration: 0.55, ease: "expo.out" }, at);
+        tl.fromTo(r.querySelector(".no"), { scale: 0.4 }, { scale: 1, duration: 0.45, ease: "back.out(2)" }, at + 0.1);
+        tl.fromTo(r.querySelector(".d"), { color: "#a1a1a6" }, { color: "#ff8a3d", duration: 0.3 }, at + 0.2);
+        if (i > 0) tl.to(rows[i - 1].querySelector(".d"), { color: "#a1a1a6", duration: 0.3 }, at + 0.2);
+      });
+      tl.fromTo("#logo", { opacity: 0 }, { opacity: 0.9, duration: 0.5 }, 0.8);
+      Valdez.drift(tl, "#title", 0.9, 7.4, { x: 12 });
+      Valdez.drift(tl, "#list", 0.6 + n * step, 7.4, { x: 14 });
+      gsap.set("#wipe", { xPercent: -130 });
+      Valdez.panelsOut(tl, ["#head", "#list", "#logo"], 7.15);
+      Valdez.slantWipe(tl, "#wipe", 7.4, "in");
+      tl.set({}, {}, 8);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

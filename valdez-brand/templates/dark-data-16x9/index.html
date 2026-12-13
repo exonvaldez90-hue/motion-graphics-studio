@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="cs" data-composition-variables='[
+  {"id":"variant","type":"string","label":"Varianta: glass | classic | stone","default":"glass"},
+  {"id":"kicker","type":"string","label":"Štítek","default":"DATA · 2026"},
+  {"id":"title","type":"string","label":"Titulek, *slovo* = oranžově","default":"AI video *roste* rychleji než cokoli jiného"},
+  {"id":"stat","type":"number","label":"Hlavní číslo","default":312},
+  {"id":"unit","type":"string","label":"Jednotka za číslem","default":"%"},
+  {"id":"statLabel","type":"string","label":"Popis čísla","default":"meziroční nárůst zhlédnutí"},
+  {"id":"bars","type":"string","label":"Sloupce: popisek:hodnota oddělené |","default":"2022:12|2023:28|2024:46|2025:71|2026:100"},
+  {"id":"source","type":"string","label":"Zdroj","default":"Zdroj: ilustrační data"}
+]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="shared/fonts.css" />
+    <link rel="stylesheet" href="shared/valdez.css" />
+    <script src="shared/valdez-motion.js"></script>
+    <style>
+      #root { position: relative; overflow: hidden; background: var(--v-black); font-family: var(--f-display); color: #fff; }
+      .stone#root { background: radial-gradient(110% 80% at 35% 0%, #2a2a2e, #161618 45%, #0B0B0C 82%); }
+      .glow { position: absolute; border-radius: 50%; filter: blur(140px); background: #fe5a05; opacity: 0; }
+      .classic .glow { display: none; }
+      #head { position: absolute; }
+      #kick { position: relative; display: inline-flex; --chip: 26px; }
+      #title { font: 800 var(--ts) / 1 var(--f-display); letter-spacing: -0.035em; margin-top: 22px; }
+      #title .w { display: inline-block; margin-right: .22em; }
+      #title .w.k { color: #ff8a3d; }
+      .card { position: absolute; border-radius: 30px; background: var(--v-s1); }
+      .glass .card { background: linear-gradient(160deg, rgba(255,255,255,.10), rgba(255,255,255,.03)); box-shadow: inset 0 0 0 2px rgba(255,255,255,.14), 0 30px 80px rgba(0,0,0,.5); backdrop-filter: blur(22px); }
+      .stone .card { background: #1c1c1f url(brand-assets/stone/stone-dark.jpg) center/cover; box-shadow: inset 0 0 0 3px rgba(254,90,5,.45), 0 30px 80px rgba(0,0,0,.6); }
+      #statC .num { font: 800 var(--ns) / .9 var(--f-display); letter-spacing: -0.05em; color: var(--v-orange); white-space: nowrap; }
+      .glass #statC .num, .stone #statC .num { color: #ff8a3d; text-shadow: 0 0 40px rgba(254,90,5,.55); }
+      #statC .num small { font-size: .45em; margin-left: .05em; }
+      #statC .lbl { font: 600 var(--ls) / 1.15 var(--f-caption); text-transform: uppercase; letter-spacing: .04em; color: #d6d3cc; margin-top: 18px; }
+      #statC { padding: 50px 56px; }
+      #chart { padding: 50px 56px 40px; display: flex; align-items: flex-end; gap: var(--gap); }
+      .bar { flex: 1; position: relative; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+      .bar .col { width: 100%; border-radius: 14px 14px 4px 4px; background: linear-gradient(#ff8a3d, #fe5a05); transform-origin: 50% 100%; }
+      .bar.dim .col { background: rgba(255,255,255,.16); }
+      .stone .bar.dim .col { background: rgba(255,255,255,.12); box-shadow: inset 0 0 0 2px rgba(255,255,255,.06); }
+      .bar .val { font: 700 30px/1 var(--f-mono); margin-bottom: 14px; color: #fff; }
+      .bar .yr { font: 600 30px/1 var(--f-caption); color: #a1a1a6; margin-top: 16px; letter-spacing: .05em; }
+      #src { position: absolute; font: 500 20px/1 var(--f-mono); color: #8a8a90; letter-spacing: .04em; }
+      #logo { position: absolute; height: 52px; opacity: .9; }
+      #wipe { position: absolute; left: -40%; top: -40%; width: 180%; height: 180%; background: var(--v-orange); transform: skewX(-6deg); z-index: 50; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="7" data-width="1920" data-height="1080">
+      <div class="glow" id="g1" data-layout-allow-overflow></div>
+      <div id="head"><div id="kick" class="chip"><span class="dot"></span><span id="kickT"></span></div><div id="title"></div></div>
+      <div id="statC" class="card"><div class="num"><span id="n">0</span><small id="u"></small></div><div class="lbl" id="sl"></div></div>
+      <div id="chart" class="card"></div>
+      <div id="src"></div>
+      <img id="logo" src="brand-assets/logo-wordmark.png" alt="" />
+      <div id="wipe"></div>
+    </div>
+    <script>
+      const VARS = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
+      const v = Object.assign({ variant: "glass", kicker: "DATA · 2026", title: "AI video *roste* rychleji než cokoli jiného", stat: 312, unit: "%", statLabel: "meziroční nárůst zhlédnutí", bars: "2022:12|2023:28|2024:46|2025:71|2026:100", source: "Zdroj: ilustrační data" }, VARS);
+      const root = document.getElementById("root"), $ = (id) => document.getElementById(id);
+      const W = +root.dataset.width, H = +root.dataset.height, P = H > W;
+      root.style.width = W + "px"; root.style.height = H + "px"; document.documentElement.style.cssText += ";width:" + W + "px;height:" + H + "px";
+      root.className = ["classic", "stone"].includes(v.variant) ? v.variant : "glass";
+      const stone = root.className === "stone";
+      const L = P
+        ? { head: [90, 250, 920], ts: 84, stat: [70, 690, 940, 380], ns: 200, ls: 40, chart: [70, 1100, 940, 540], gap: 26, src: [90, 1680], logo: [790, 1780], g: [200, 500, 900, 900] }
+        : { head: [100, 80, 1700], ts: 76, stat: [100, 330, 680, 620], ns: 220, ls: 42, chart: [830, 330, 990, 620], gap: 30, src: [100, 990], logo: [1660, 990], g: [100, 300, 900, 700] };
+      const pos = (id, a) => Object.assign($(id).style, { left: a[0] + "px", top: a[1] + "px", width: a[2] ? a[2] + "px" : "", height: a[3] ? a[3] + "px" : "" });
+      pos("head", L.head); pos("statC", L.stat); pos("chart", L.chart); pos("src", L.src); pos("g1", L.g);
+      Object.assign($("logo").style, { left: L.logo[0] + "px", top: L.logo[1] + "px" });
+      $("head").style.setProperty("--ts", L.ts + "px");
+      $("statC").style.setProperty("--ns", L.ns + "px"); $("statC").style.setProperty("--ls", L.ls + "px");
+      $("chart").style.setProperty("--gap", L.gap + "px");
+      $("kickT").textContent = v.kicker; $("u").textContent = v.unit; $("sl").textContent = v.statLabel; $("src").textContent = v.source;
+      const words = v.title.split(/\s+/).map((w) => { const s = document.createElement("span"); s.className = "w" + (/\*/.test(w) ? " k" : ""); s.textContent = w.replace(/\*/g, ""); $("title").appendChild(s); return s; });
+      // sloupce: poslední (nejnovější) je oranžový, ostatní tlumené
+      const data = String(v.bars).split("|").map((s) => { const [c, n] = s.split(":"); return { c, n: +n || 0 }; });
+      const max = Math.max(...data.map((d) => d.n), 1), colH = L.chart[3] - 90 - 120;
+      const cols = data.map((d, i) => {
+        const b = document.createElement("div"); b.className = "bar" + (i === data.length - 1 ? "" : " dim");
+        b.innerHTML = `<div class="val">${d.n}</div><div class="col" style="height:${Math.round(colH * d.n / max)}px"></div><div class="yr">${d.c}</div>`;
+        $("chart").appendChild(b); return b;
+      });
+      const C = { n: 0 }, target = +v.stat || 0;
+      const setN = () => { $("n").textContent = Math.round(C.n).toLocaleString("cs-CZ"); };
+
+      const tl = gsap.timeline({ paused: true });
+      tl.to(".glow", { opacity: stone ? 0.18 : root.className === "glass" ? 0.3 : 0, duration: 1.2 }, 0);
+      tl.fromTo("#kick", { x: -24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: "expo.out" }, 0.1);
+      words.forEach((w, i) => tl.fromTo(w, { yPercent: 35, opacity: 1 }, { yPercent: 0, opacity: 1, duration: 0.5, ease: "expo.out" }, i * 0.06));
+      tl.fromTo(".card", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "expo.out", stagger: 0.12 }, 0.25);
+      tl.to(C, { n: target, duration: 1.6, ease: "power3.out", onUpdate: setN }, 0.6);
+      tl.fromTo("#sl", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4 }, 1.2);
+      cols.forEach((b, i) => {
+        tl.fromTo(b.querySelector(".col"), { scaleY: 0 }, { scaleY: 1, duration: 0.7, ease: "expo.out" }, 0.8 + i * 0.12);
+        tl.fromTo(b.querySelector(".val"), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3 }, 1.1 + i * 0.12);
+      });
+      tl.fromTo(["#src", "#logo"], { opacity: 0 }, { opacity: 0.9, duration: 0.5 }, 1.2);
+      // mikropohyb
+      Valdez.drift(tl, "#statC .num", 2.3, 6.4, { scale: 1.03 }, "0% 100%");
+      Valdez.drift(tl, "#title", 0.9, 6.4, { x: 12 });
+      Valdez.drift(tl, "#chart", 2.0, 6.4, { scale: 1.015 }, "50% 100%");
+      gsap.set("#wipe", { xPercent: -130 });
+      Valdez.panelsOut(tl, ["#head", "#statC", "#chart", "#src", "#logo"], 6.15);
+      Valdez.slantWipe(tl, "#wipe", 6.4, "in");
+      tl.set({}, {}, 7);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
