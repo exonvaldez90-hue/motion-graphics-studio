@@ -162,6 +162,7 @@
       // tool: obsah centrovaný v obdélníkové části pod šikmou hranou
 
       const tl = gsap.timeline({ paused: true });
+      Valdez.stoneFx(tl, document.getElementById("root"), 0.2, 7.1);
       const panels = ["#media", "#prompt", "#host", "#tool"];
       if (glass) tl.to(".bgglow", { opacity: 0.55, duration: 1.2, ease: "power2.out", stagger: 0.1 }, 0);
       if (stone) {

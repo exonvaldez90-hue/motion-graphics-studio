@@ -33,16 +33,21 @@
       #sub { font: 500 var(--ss) / 1.25 var(--f-display); color: #c9c7c2; margin-top: 26px; }
       #logo { position: absolute; height: 72px; opacity: .95; }
       #wipe { position: absolute; left: -40%; top: -40%; width: 180%; height: 180%; background: var(--v-orange); transform: skewX(-6deg); z-index: 50; }
+      #drip { position: absolute; display: none; mix-blend-mode: screen; opacity: 0; }
+      .stone #drip { display: block; }
     </style>
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="6" data-width="1080" data-height="1920">
+      <video id="bgv1" class="clip bgv not-stone" src="brand-assets/library/zar-kour-9x16.mp4" muted playsinline data-start="0" data-duration="6" data-track-index="9" data-op="0.5" data-layout-ignore></video>
+      <video id="bgv2" class="clip bgv only-stone embers" src="brand-assets/library/jiskry-9x16.mp4" muted playsinline data-start="0" data-duration="6" data-track-index="10" data-op="0.75" data-layout-ignore></video>
       <div class="glow" id="g1" data-layout-allow-overflow></div><div class="glow" id="g2" data-layout-allow-overflow></div>
       <div id="bar" data-layout-allow-overflow></div>
       <div id="panel" class="panel"><div class="fill"></div><div class="body"></div></div>
       <div id="txt"><div id="kick" class="chip"><span class="dot" id="rec"></span><span id="kickT"></span></div><div id="title"></div><div id="sub"></div></div>
       <img id="logo" src="brand-assets/logo-wordmark.png" alt="" />
       <img class="smoke" id="sm1" src="brand-assets/stone/smoke.png" alt="" />
+      <img id="drip" src="brand-assets/flow/dark/molten-drip-clean.png" alt="" data-layout-ignore />
       <div id="wipe"></div>
     </div>
     <script>
@@ -74,6 +79,8 @@
       fit(); if (document.fonts) document.fonts.ready.then(fit);
 
       const tl = gsap.timeline({ paused: true });
+      if (root.className === "stone") { Object.assign(document.getElementById("drip").style, P ? { left: "150px", top: "1488px", width: "260px" } : { left: "1240px", top: "770px", width: "300px" }); Valdez.drip(tl, "#drip", 0.6); }
+      Valdez.stoneFx(tl, document.getElementById("root"), 0.2, 5.15); Valdez.bgVideo(tl, root, 0.1, 5.15);
       tl.call(fit, null, 0);
       // titulek je čitelný už v prvním snímku (náhled na sociálních sítích)
       tl.fromTo("#bar", { scaleX: 0.2 }, { scaleX: 1, duration: 0.6, ease: "expo.out" }, 0.05);

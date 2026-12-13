@@ -76,3 +76,26 @@ Každá je v 16:9 i 9:16, DARK kompozice mají proměnnou `variant` (`glass | cl
 - Konec každé kompozice: jen mikropohyb (`Valdez.drift`), pak šikmý oranžový přechod.
 - VINTAGE kompozice se generují z `../gen`-skriptu mimo repo; zdrojem pravdy je `index.html` v každé šabloně.
 - 9:16: hlavní texty začínají od y ≈ 250 px. Kontrola HyperFrames hlásí přísné sjednocené bezpečné zóny TikTok + Reels + Shorts jako varování; rozvržení je referenční.
+
+## Flow assety (`assets/flow/`)
+Vygenerované v Google Flow (Nano Banana) podle návodu s prompty.
+- `dark/`: `stone-cracks.png` + `embers.png` (screen blend, `Valdez.stoneFx`), `molten-drip-clean.png` (kapka z hrany, `Valdez.drip`, jen 16:9 u závěru), `smoke-wide.png`, `stone-orb.png` (zatím nepoužité).
+- `vintage/`: `paper.jpg` (podklad všech VINTAGE), `torn-edge.png` (okraj trhaného papíru), `tape-1..3.png`, `scrap-1..5.png` (vymaskované útržky), `torn-flap.png`.
+- `host/cutout-01.png` má už vlastní oranžový obrys, šablony by ho zdvojily; výchozí výřez zůstává.
+
+## Knihovna motion graphics (`assets/library/`)
+Zmenšené kopie (1280 / 720 px, 24 fps, bez zvuku) z knihovny `Knihovna motion graphics/export`. V šabloně jako `<video class="clip bgv" data-op="…">`, `Valdez.bgVideo` je pomalu prolne, mírně zvětšuje a před stěrkou schová. Ve verzi 9:16 se automaticky použije soubor `-9x16`.
+
+| Klip | Původ | Kde | Proč |
+|---|---|---|---|
+| `zar-kour` | PZD01 | dark-title (glass, classic) | teplý kouř za titulkem, nepřebíjí text |
+| `jiskry` | PZD04 | dark-title a dark-end (stone) | živé jiskry místo statických žhavých uhlíků |
+| `teren` | DAT03 | dark-data | drátěný terén = „data, růst“, tlumený na 30 % |
+| `sit-uzlu` | DAT01 | dark-list | síť uzlů = propojené nástroje |
+| `bokeh` | PZD06 | dark-end (glass, classic) | měkké pozadí pro výzvu k odběru |
+| `papir-svetlo` | PZD05 | všechny VINTAGE kompozice | pohyb světla z okna přes papír (multiply) |
+
+dark-compare záměrně bez videa: pozornost patří porovnávanému obsahu.
+
+**Přechody mezi scénami** (nevkládat do šablon, dávat do střihu): PRE01 světelný záblesk (rychlý střih v DARK), PRE02 kouřová stěrka (mezi DARK kapitolami), PRE03 filmový propal a PRE05 inkoustová stěrka (VINTAGE), PRE04 jiskry (přechod do/z „kamene“).
+**Do slotu média** v dark-split/stack se hodí např. UIH05 prázdný monitor nebo RUC01 klávesnice (nahradit `<img id="mediaImg">` za `<video class="clip">`).

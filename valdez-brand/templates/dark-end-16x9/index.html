@@ -37,10 +37,14 @@
       #next .chip { left: 28px; top: 28px; --chip: 24px; background: var(--v-orange); }
       #next .nt { position: absolute; left: 32px; right: 32px; bottom: 30px; font: 800 48px/1.05 var(--f-display); letter-spacing: -0.02em; }
       #wipe { position: absolute; left: -40%; top: -40%; width: 180%; height: 180%; background: var(--v-orange); transform: skewX(-6deg); z-index: 50; }
+      #drip { position: absolute; display: none; mix-blend-mode: screen; opacity: 0; }
+      .stone #drip { display: block; }
     </style>
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="8" data-width="1920" data-height="1080">
+      <video id="bgv1" class="clip bgv not-stone" src="brand-assets/library/bokeh-16x9.mp4" muted playsinline data-start="0" data-duration="7.9" data-track-index="9" data-op="0.55" data-layout-ignore></video>
+      <video id="bgv2" class="clip bgv only-stone embers" src="brand-assets/library/jiskry-16x9.mp4" muted playsinline data-start="0" data-duration="7.9" data-track-index="10" data-op="0.7" data-layout-ignore></video>
       <div class="glow" id="g1" data-layout-allow-overflow></div>
       <div id="bar" data-layout-allow-overflow></div>
       <img id="logo" src="brand-assets/logo-wordmark.png" alt="" />
@@ -48,6 +52,7 @@
       <div id="btn"><span class="bell"></span><span style="display:grid"><span id="btnT" style="grid-area:1/1"></span><span id="btnT2" style="grid-area:1/1;opacity:0">ODEBÍRÁNO ✓</span></span></div>
       <div id="cursor"></div>
       <div id="next"><img id="nImg" alt="" /><div class="shade"></div><div class="chip" id="nl" data-layout-ignore></div><div class="nt" id="nt"></div></div>
+      <img id="drip" src="brand-assets/flow/dark/molten-drip-clean.png" alt="" data-layout-ignore />
     </div>
     <script>
       const VARS = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
@@ -71,6 +76,8 @@
       const words = v.cta.split(/\s+/).map((w) => { const s = document.createElement("span"); s.className = "w" + (/\*/.test(w) ? " k" : ""); s.textContent = w.replace(/\*/g, ""); $("cta").appendChild(s); return s; });
 
       const tl = gsap.timeline({ paused: true });
+      if (root.className === "stone" && !P) { Object.assign(document.getElementById("drip").style, P ? { left: "150px", top: "1806px", width: "220px" } : { left: "1180px", top: "872px", width: "280px" }); Valdez.drip(tl, "#drip", 0.6); }
+      Valdez.stoneFx(tl, document.getElementById("root"), 0.2, 7.3); Valdez.bgVideo(tl, root, 0.1, 7.3);
       tl.to(".glow", { opacity: stone ? 0.2 : root.className === "glass" ? 0.38 : 0, duration: 1.2 }, 0);
       tl.fromTo("#bar", { scaleX: 0.2 }, { scaleX: 1, duration: 0.6, ease: "expo.out" }, 0.05);
       tl.fromTo("#logo", { scale: 0.92, opacity: 1 }, { scale: 1, opacity: 1, duration: 0.6, ease: "expo.out", transformOrigin: "0% 50%" }, 0);

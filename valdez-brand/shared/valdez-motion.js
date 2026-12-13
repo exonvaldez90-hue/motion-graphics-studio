@@ -158,4 +158,31 @@
       tl.fromTo(el, { yPercent: 40, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.18, ease: "steps(2)" }, at + i * (hold ?? 0.5));
     });
   };
+  /* vzhled „kámen“: žhnoucí praskliny v pozadí a stoupající jiskry (assety z Google Flow, režim Screen) */
+  V.stoneFx = function (tl, root, from, to) {
+    if (!root.classList.contains("stone")) return;
+    const mk = (src, z) => { const i = document.createElement("img"); i.src = src; i.alt = ""; i.setAttribute("data-layout-ignore", ""); Object.assign(i.style, { position: "absolute", left: "-4%", top: "-4%", width: "108%", height: "108%", objectFit: "cover", mixBlendMode: "screen", opacity: 0, pointerEvents: "none", zIndex: z }); return i; };
+    const cr = mk("brand-assets/flow/dark/stone-cracks.png", 0), em = mk("brand-assets/flow/dark/embers.png", 6);
+    if (root.querySelector("video.bgv.embers")) em.style.display = "none"; /* jiskry hraje video z knihovny */
+    root.insertBefore(cr, root.firstChild); root.appendChild(em);
+    tl.fromTo(cr, { opacity: 0 }, { opacity: 0.32, duration: 1.2, ease: "power2.out" }, from);
+    tl.to(cr, { opacity: 0.18, duration: to - from - 1.2, ease: "sine.inOut" }, from + 1.2);
+    tl.fromTo(cr, { scale: 1 }, { scale: 1.04, duration: to - from, ease: "none", immediateRender: false }, from);
+    tl.fromTo(em, { opacity: 0, y: 40 }, { opacity: 0.9, y: -40, duration: to - from, ease: "none" }, from);
+    tl.to([cr, em], { opacity: 0, duration: 0.3 }, to);
+  };
+  /* roztavená kapka visící z hrany (jen „kámen“) */
+  V.drip = function (tl, el, at) {
+    tl.fromTo(el, { scaleY: 0, opacity: 0 }, { scaleY: 1, opacity: 1, duration: 1.2, ease: "power2.out", transformOrigin: "50% 0%" }, at);
+    tl.to(el, { scaleY: 1.08, duration: 3, ease: "sine.inOut", transformOrigin: "50% 0%" }, at + 1.2);
+  };
+  /* pozadí z knihovny motion graphics: <video class="clip bgv" data-op="0.4">; pomalé prolnutí + mikro zvětšení, zmizí před stěrkou */
+  V.bgVideo = function (tl, root, from, to) {
+    root.querySelectorAll("video.bgv").forEach((vd) => {
+      const op = parseFloat(vd.dataset.op || "0.4");
+      tl.fromTo(vd, { opacity: 0 }, { opacity: op, duration: 1.4, ease: "power2.out" }, from);
+      tl.fromTo(vd, { scale: 1 }, { scale: 1.05, duration: to - from, ease: "none", immediateRender: false }, from);
+      tl.to(vd, { opacity: 0, duration: 0.35 }, to);
+    });
+  };
 })();

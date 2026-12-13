@@ -69,6 +69,7 @@
       const P = Math.max(0, Math.min(100, +v.progress)), S = Math.max(0, Math.min(100, +v.slider));
 
       const tl = gsap.timeline({ paused: true });
+      Valdez.stoneFx(tl, document.getElementById("root"), 0.2, 7.2);
       const items = ["#b1", "#b2", "#b3", "#chk", "#tgl", "#sld", "#prg", "#tabs", "#steps", "#card", "#t1", "#t2", "#t3"];
       tl.fromTo(items, { y: 40, opacity: 0, scale: 0.94 }, { y: 0, opacity: 1, scale: 1, duration: 0.6, ease: "expo.out", stagger: 0.06 }, 0.1);
       tl.fromTo(".cap2", { opacity: 0 }, { opacity: 1, duration: 0.4, stagger: 0.03 }, 0.4);

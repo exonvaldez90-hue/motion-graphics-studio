@@ -41,7 +41,8 @@
     <style>
       html, body { background: var(--v-pw); }
       #root { position: relative; overflow: hidden; background: var(--v-pw); font-family: var(--f-main); color: var(--v-ink); }
-      #paper { position: absolute; inset: 0; background: radial-gradient(120% 90% at 30% 20%, #fbf8f1 0%, var(--v-paper) 60%, #e9e0cd 100%); }
+      #paper { position: absolute; inset: 0; background: radial-gradient(120% 90% at 30% 20%, rgba(251,248,241,.45), rgba(244,238,225,0) 60%, rgba(140,110,70,.16) 100%), url(brand-assets/flow/vintage/paper.jpg) center/cover; }
+      #light { mix-blend-mode: multiply; }
       #grain { position: absolute; inset: 0; opacity: .35; mix-blend-mode: multiply; }
       #dots { position: absolute; inset: 0; opacity: .8; }
       .ttl { position: absolute; font: 400 var(--ts) / 1.08 var(--f-poster); text-transform: uppercase; color: var(--v-ink); -webkit-text-stroke: .07em var(--v-pw); paint-order: stroke fill; }
@@ -55,7 +56,9 @@
       .acc u { text-decoration: none; background: linear-gradient(transparent 78%, rgba(254,90,5,.55) 78% 92%, transparent 92%); }
       .photo { position: absolute; background: #fff; padding: 18px 18px 18px; box-shadow: 0 18px 30px rgba(40,20,0,.22); }
       .photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
-      .tape { position: absolute; width: 170px; height: 46px; background: rgba(244,238,225,.78); box-shadow: 0 2px 6px rgba(40,20,0,.15); }
+      .tape { position: absolute; width: 200px; height: 72px; background: url(brand-assets/flow/vintage/tape-1.png) center/100% 100% no-repeat; filter: drop-shadow(0 2px 3px rgba(40,20,0,.18)); }
+      #t2 { background-image: url(brand-assets/flow/vintage/tape-3.png); }
+      .scrap { position: absolute; filter: drop-shadow(0 8px 10px rgba(40,20,0,.2)); }
       .vlogo { position: absolute; }
       #wipe { position: absolute; left: -30%; top: -30%; width: 160%; height: 160%; background: var(--v-orange); transform: skewX(-6deg); z-index: 50; }
       #strip { position: absolute; background: var(--v-orange); transform: rotate(-6deg); transform-origin: 0 50%; }
@@ -65,8 +68,12 @@
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="6" data-width="1080" data-height="1920">
       <div id="paper"></div>
+      <video id="light" class="clip bgv" src="brand-assets/library/papir-svetlo-9x16.mp4" muted playsinline data-start="0" data-duration="6" data-track-index="9" data-op="0.4" data-layout-ignore></video>
       <svg id="grain" width="100%" height="100%"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" /><feColorMatrix values="0 0 0 0 .1  0 0 0 0 .08  0 0 0 0 .06  0 0 0 .55 0" /></filter><rect width="100%" height="100%" filter="url(#n)" /></svg>
       <div id="dots" class="halftone"></div>
+      <img id="sc1" class="scrap" src="brand-assets/flow/vintage/scrap-2.png" alt="" data-layout-ignore />
+      <img id="sc2" class="scrap" src="brand-assets/flow/vintage/scrap-5.png" alt="" data-layout-ignore />
+      <img id="flapC" class="scrap" src="brand-assets/flow/vintage/torn-flap.png" alt="" data-layout-ignore />
       <div id="strip" data-layout-allow-overflow></div>
       <div id="cut"><img id="cutImg" alt="" /></div>
       <div id="title" class="ttl"></div>
@@ -97,9 +104,13 @@
       // titulek: *slovo* = oranžově; každé slovo zvlášť kvůli animaci
       const words = (el, txt) => txt.split(/\s+/).map((w) => { const s = document.createElement("span"); s.className = "w" + (/\*/.test(w) ? " k" : ""); s.textContent = w.replace(/\*/g, ""); el.appendChild(s); return s; });
       const tl = gsap.timeline({ paused: true });
+      Valdez.bgVideo(tl, root, 0, 5.4);
       const L = P
         ? { title: [90, 300, 920], ts: 190, strip: [-40, 1120, 1200, 150], cut: [200, 1010, 820], acc: [96, 860, 880], af: 60, pill: [500, 1600], kick: [96, 230], logo: [800, 215, 190] }
         : { title: [110, 150, 1000], ts: 200, strip: [-40, 760, 1400, 140], cut: [1060, 110, 800], acc: [120, 690, 900], af: 56, pill: [700, 880], kick: [120, 90], logo: [120, 960, 230] };
+      pos("sc1", P ? [700, 1450, 300] : [880, 800, 300]); pos("sc2", P ? [880, 760, 150] : [930, 120, 150]); pos("flapC", P ? [-30, -40, 190] : [-30, -50, 180]);
+      gsap.set("#sc1", { rotation: -14 }); gsap.set("#sc2", { rotation: 20 }); gsap.set("#flapC", { rotation: 180 });
+      Valdez.stamp(tl, "#sc1", 0.55, -14); Valdez.stamp(tl, "#sc2", 0.75, 20); Valdez.stamp(tl, "#flapC", 0.35, 180);
       pos("title", L.title); pos("strip", L.strip); pos("cut", L.cut); pos("acc", L.acc); pos("pill", L.pill); pos("kick", L.kick); pos("logo", L.logo);
       $("title").style.setProperty("--ts", L.ts + "px"); $("acc").style.setProperty("--af", L.af + "px");
       $("strip").style.clipPath = Valdez.tornClip(11, 26);
@@ -118,7 +129,7 @@
       Valdez.drift(tl, "#cutImg", 1.0, 5.4, { scale: 1.035 }, "50% 100%");
       Valdez.drift(tl, "#acc", 1.2, 5.4, { x: 12 });
       Valdez.drift(tl, "#pill", 1.6, 5.4, { x: -10 });
-      const outEls = Array.from(root.children).filter((e) => !["paper", "grain", "dots", "wipe"].includes(e.id) && e.getAttribute("width") !== "0");
+      const outEls = Array.from(root.children).filter((e) => !["paper", "light", "grain", "dots", "wipe"].includes(e.id) && e.getAttribute("width") !== "0");
       tl.to(outEls, { opacity: 0, duration: 0.2, ease: "steps(2)" }, 5.4 + 0.12);
       gsap.set("#wipe", { xPercent: -130 });
       Valdez.slantWipe(tl, "#wipe", 5.4, "in");

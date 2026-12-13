@@ -15,7 +15,7 @@
     <style>
       #root { position: relative; overflow: hidden; font-family: var(--f-main); }
       #bgc { position: absolute; inset: 0; background: radial-gradient(110% 90% at 50% 40%, #ff6a1a, var(--v-orange) 50%, #d9480a 100%); }
-      .paperbg #bgc { background: radial-gradient(120% 90% at 30% 20%, #fbf8f1, var(--v-paper) 60%, #e9e0cd); }
+      .paperbg #bgc { background: radial-gradient(120% 90% at 30% 20%, rgba(251,248,241,.45), rgba(244,238,225,0) 60%, rgba(140,110,70,.16) 100%), url(brand-assets/flow/vintage/paper.jpg) center/cover; }
       #grain { position: absolute; inset: 0; opacity: .45; mix-blend-mode: multiply; }
       #center { position: absolute; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; }
       #head { font: 400 var(--hs) / .9 var(--f-poster); color: var(--v-ink); text-transform: uppercase; white-space: nowrap; letter-spacing: -0.005em; }
@@ -23,8 +23,8 @@
       #tear { position: relative; }
       #tear .lay { position: absolute; }
       #tShadow { background: rgba(70,20,0,.5); filter: blur(7px); transform: translateY(9px); }
-      #tFringe { background: #fffdf8; filter: blur(.5px); }
-      #paperStrip { position: relative; background: #f1e8d6; padding: .38em 1.1em .5em; font: 400 var(--rs) / 1 var(--f-serif); font-style: italic; color: var(--v-ink); white-space: nowrap; }
+      #tFringe { background: url(brand-assets/flow/vintage/torn-edge.png) center/100% 175% no-repeat; filter: brightness(1.08); }
+      #paperStrip { position: relative; background: #f1e8d6 url(brand-assets/flow/vintage/torn-edge.png) center/100% 175% no-repeat; padding: .38em 1.1em .5em; font: 400 var(--rs) / 1 var(--f-serif); font-style: italic; color: var(--v-ink); white-space: nowrap; }
       #paperStrip::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(17,17,17,.05) 1.3px, transparent 1.6px); background-size: 8px 8px; }
       #paperStrip u { text-decoration: none; background: linear-gradient(transparent 80%, rgba(254,90,5,.7) 80% 90%, transparent 90%); }
       #flap { position: absolute; left: 0; width: 150px; filter: drop-shadow(-10px 12px 12px rgba(60,20,0,.35)); transform-origin: 0% 50%; }
