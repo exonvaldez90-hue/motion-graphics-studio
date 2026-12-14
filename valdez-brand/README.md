@@ -1,7 +1,7 @@
 # Valdez Video – brand v1 (2026)
 
 Sjednocený brand pro videa **Valdez Video**: dva styly, oba formáty, šablony v [HyperFrames](https://hyperframes.heygen.com) (HTML + GSAP → MP4).
-Schváleno: barvy a fonty (12. 12. 2026). Šablony a styl animace čekají na schválení.
+Schváleno: barvy a fonty (12. 12. 2026), šablony, kompozice a styl animace (14. 12. 2026). Skilly valdez-motion-fx, valdez-reel-studio a valdez-tutorial-studio berou brand odsud; v reel-studiu se styl DARK / VINTAGE volí jednou pro celé video (`"styl"` ve storyboardu).
 
 ## Barvy (jádro)
 | Token | HEX | Použití |
