@@ -22,13 +22,9 @@
       #strip { position: relative; margin-top: var(--gap); }
       #tear { position: relative; }
       #tear .lay { position: absolute; }
-      #tShadow { background: rgba(70,20,0,.5); filter: blur(7px); transform: translateY(9px); }
-      #tFringe { background: url(brand-assets/flow/vintage/torn-edge.png) center/100% 175% no-repeat; filter: brightness(1.08); }
-      #paperStrip { position: relative; background: #f1e8d6 url(brand-assets/flow/vintage/torn-edge.png) center/100% 175% no-repeat; padding: .38em 1.1em .5em; font: 400 var(--rs) / 1 var(--f-serif); font-style: italic; color: var(--v-ink); white-space: nowrap; }
-      #paperStrip::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(17,17,17,.05) 1.3px, transparent 1.6px); background-size: 8px 8px; }
+      #paperStrip { position: relative; background: url(brand-assets/flow/vintage/torn-strip.png) center/100% 100% no-repeat; padding: .66em 1.35em .74em; font: 400 var(--rs) / 1 var(--f-serif); font-style: italic; color: var(--v-ink); white-space: nowrap; filter: drop-shadow(0 10px 9px rgba(70,20,0,.42)); }
       #paperStrip u { text-decoration: none; background: linear-gradient(transparent 80%, rgba(254,90,5,.7) 80% 90%, transparent 90%); }
-      #flap { position: absolute; left: 0; width: 150px; filter: drop-shadow(-10px 12px 12px rgba(60,20,0,.35)); transform-origin: 0% 50%; }
-      #flap .fb { position: absolute; inset: 0; border-radius: 0 46% 46% 0 / 0 14% 14% 0; background: linear-gradient(90deg, #fffdf8 0%, #f2eadb 38%, #d6cab3 64%, #a8593a 80%, #fe5a05 90%, #c2410c 100%); }
+      #flap { position: absolute; left: 0; top: 0; filter: drop-shadow(-8px 14px 12px rgba(60,20,0,.38)); transform-origin: 8% 50%; }
       #kicker { position: absolute; left: 0; right: 0; text-align: center; font: 700 var(--kf) / 1 var(--f-mono); letter-spacing: .34em; color: var(--v-ink); }
       #kicker b { font-weight: 700; color: #fff; background: linear-gradient(transparent 88%, #fff 88%); }
       .paperbg #kicker b { color: var(--v-deep); background: linear-gradient(transparent 88%, var(--v-orange) 88%); }
@@ -42,8 +38,8 @@
       <div id="center">
         <div id="head"></div>
         <div id="strip">
-          <div id="tear"><div class="lay" id="tShadow"></div><div class="lay" id="tFringe"></div><div id="paperStrip"></div></div>
-          <div id="flap"><div class="fb"></div></div>
+          <div id="tear"><div id="paperStrip"></div></div>
+          <img id="flap" src="brand-assets/flow/vintage/torn-flap-crop.png" alt="" data-layout-ignore />
         </div>
       </div>
       <div id="kicker"></div>
@@ -85,16 +81,11 @@
       }
       function build() {
         const ps = $("paperStrip"), w = ps.offsetWidth, h = ps.offsetHeight; G.w = w; G.h = h;
-        ps.style.clipPath = stripPoly(w, h, 0, 5, 1.6, 0, 0);
-        const O = 30;
-        [["tFringe", 6, 3.2], ["tShadow", 3, 1]].forEach(([id, grow, fine]) => {
-          const e = $(id); Object.assign(e.style, { left: -O + "px", top: -O + "px", width: w + 2 * O + "px", height: h + 2 * O + "px" });
-          e.style.clipPath = stripPoly(w, h, grow, id === "tFringe" ? 5 : 6, fine, O, O);
-        });
         G.front = noise(77, 40, 16, 4);
-        const fl = $("flap"); fl.style.top = -40 + "px"; fl.style.height = h + 80 + "px";
-        const fj = noise(78, 40, 10, 3);
-        fl.querySelector(".fb").style.clipPath = "polygon(" + fj.map((d, i) => (14 + d).toFixed(1) + "px " + (i / 40 * 100).toFixed(1) + "%").concat(["100% 92%", "100% 8%"]).join(",") + ")";
+        /* roztřepené konce pásu (horní a spodní okraj nese textura) */
+        const lE = noise(15, 24, 9, 2.5), rE = noise(16, 24, 9, 2.5);
+        ps.style.clipPath = "polygon(" + lE.map((d, i) => (Math.abs(d) + 1).toFixed(1) + "px " + (-30 + i / 24 * (h + 60)).toFixed(1) + "px").concat(rE.map((d, i) => (w - Math.abs(d) - 1).toFixed(1) + "px " + (h + 30 - i / 24 * (h + 60)).toFixed(1) + "px")).join(",") + ")";
+        const fl = $("flap"), fh = h * 1.55; Object.assign(fl.style, { height: fh + "px", width: fh * 580 / 803 + "px", top: (h - fh) / 2 + h * .06 + "px" });
         tear(G.p);
       }
       /* čelo trhliny: zubatá svislá hrana, postupuje zleva doprava */
@@ -114,10 +105,10 @@
       // trhání zleva doprava: pás se odtrhává, utržený cár se kroutí na čele trhliny a nakonec odletí
       const T0 = 0.75, TD = 0.95;
       const prog = { p: 0 };
-      tl.fromTo(prog, { p: 0 }, { p: 1, duration: TD, ease: "steps(12)", onUpdate: () => tear(prog.p) }, T0);
+      tl.fromTo(prog, { p: 0 }, { p: 1, duration: TD, ease: "steps(16)", onUpdate: () => tear(prog.p) }, T0);
       tl.fromTo("#flap", { opacity: 0 }, { opacity: 1, duration: 0.05 }, T0);
-      tl.fromTo("#flap", { x: () => -84, rotation: -4, skewY: -3 }, { x: () => G.w + 56, rotation: -9, skewY: -5, duration: TD, ease: "steps(12)" }, T0);
-      tl.to("#flap", { x: () => G.w + 260, y: -150, rotation: 28, opacity: 0, duration: 0.42, ease: "steps(5)" }, T0 + TD);
+      tl.fromTo("#flap", { x: () => -70 - G.h * .12, rotation: 3, scale: .9 }, { x: () => G.w + 70 - G.h * .12, rotation: -4, scale: 1, duration: TD, ease: "steps(16)" }, T0);
+      tl.to("#flap", { x: () => G.w + 300, y: () => -G.h * 1.1, rotation: 34, scale: .8, opacity: 0, duration: 0.5, ease: "steps(6)" }, T0 + TD);
       tl.fromTo("#kicker", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.25, ease: "steps(3)" }, 1.6);
       Valdez.drift(tl, "#head", 0.5, 5.5, { scale: 1.03 }, "50% 50%");
       Valdez.drift(tl, "#kicker", 1.85, 5.5, { x: 12 });
