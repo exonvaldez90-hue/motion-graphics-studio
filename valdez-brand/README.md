@@ -88,7 +88,7 @@ Zmenšené kopie (1280 / 720 px, 24 fps, bez zvuku) z knihovny `Knihovna motion 
 
 | Klip | Původ | Kde | Proč |
 |---|---|---|---|
-| `zar-kour` | PZD01 | dark-title (glass, classic) | teplý kouř za titulkem, nepřebíjí text |
+| `planeta` | BRD05 | dark-title (glass, classic) | téměř statický srpek světla za titulkem (vybral Jirka); 9:16 je výřez ze 16:9 |
 | `jiskry` | PZD04 | dark-title a dark-end (stone) | živé jiskry místo statických žhavých uhlíků |
 | `teren` | DAT03 | dark-data | drátěný terén = „data, růst“, tlumený na 30 % |
 | `sit-uzlu` | DAT01 | dark-list | síť uzlů = propojené nástroje |
