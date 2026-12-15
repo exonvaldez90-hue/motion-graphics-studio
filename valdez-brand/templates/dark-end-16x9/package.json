@@ -1,0 +1,11 @@
+{
+  "name": "valdez-dark-end-16x9",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync": "node ../../scripts/sync-shared.mjs",
+    "dev": "npm run sync && npx --yes hyperframes@0.10.39 preview",
+    "check": "npm run sync && npx --yes hyperframes@0.10.39 check",
+    "render": "npm run sync && npx --yes hyperframes@0.10.39 render"
+  }
+}

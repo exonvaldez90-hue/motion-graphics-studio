@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="cs" data-composition-variables='[
+  {"id":"variant","type":"string","label":"Varianta: glass | classic | stone","default":"glass"},
+  {"id":"chip","type":"string","label":"Štítek nad médiem","default":"FILM · SEEDANCE 2.5"},
+  {"id":"promptTitle","type":"string","label":"Nadpis karty","default":"Prompt:"},
+  {"id":"prompt","type":"string","label":"Text promptu (píše se po znacích)","default":"Dynamic handheld shot, a police officer in tactical gear wrestling a large animal to the ground in a suburban backyard, late afternoon, realistic documentary style, natural lighting, shallow depth of field, no text, no logos."},
+  {"id":"hostName","type":"string","label":"Jméno v liště","default":"Jirka Valdez"},
+  {"id":"hostRole","type":"string","label":"Podtitulek v liště","default":"AI VIDEOMAKING"},
+  {"id":"toolName","type":"string","label":"Název nástroje","default":"Seedance"},
+  {"id":"toolLogo","type":"string","label":"Logo nástroje (cesta, prázdné = monogram)","default":""},
+  {"id":"toggleLabel","type":"string","label":"Text přepínače","default":"ON"},
+  {"id":"media","type":"string","label":"Médium (obrázek/video)","default":"brand-assets/placeholder/media-sample.jpg"},
+  {"id":"avatar","type":"string","label":"Avatar moderátora","default":"brand-assets/placeholder/host-avatar.jpg"}
+]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="shared/fonts.css" />
+    <link rel="stylesheet" href="shared/valdez.css" />
+    <script src="shared/valdez-motion.js"></script>
+    <style>
+      html, body { width: 1920px; height: 1080px; }
+      #root { position: relative; width: 1920px; height: 1080px; background: var(--v-black); overflow: hidden; font-family: var(--f-display); }
+      .bgglow { position: absolute; border-radius: 50%; filter: blur(120px); opacity: 0; }
+      .classic .bgglow { display: none; }
+
+      /* MEDIA */
+      #media .fill { background: var(--v-orange); }
+      #media .inner { position: absolute; left: 14px; top: 14px; right: 14px; bottom: 14px; border-radius: 32px; overflow: hidden; background: #111; }
+      .glass #media .fill { background: rgba(255,255,255,.07); backdrop-filter: blur(18px); }
+      .glass #media .inner { left: 18px; top: 18px; right: 18px; bottom: 18px; border-radius: 30px; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.18); }
+      #media .chip { left: 26px; top: 22px; --chip: 27px; z-index: 3; }
+      #mediaImg { transform-origin: 60% 40%; }
+
+      /* HOST BAR */
+      #host .fill { background: linear-gradient(100deg, #ff6a18, var(--v-orange) 45%, #f25005); }
+      .glass #host .fill { background: rgba(255,255,255,.06); backdrop-filter: blur(18px); }
+      #hostInner { position: absolute; left: 280px; top: 30px; right: 30px; bottom: 30px; border-radius: 30px; }
+      .classic #hostInner { background: none; }
+      .glass #hostInner { background: linear-gradient(100deg, rgba(254,90,5,.95), rgba(255,138,61,.78) 55%, rgba(254,90,5,.55)); box-shadow: 0 0 60px rgba(254,90,5,.45), inset 0 2px 0 rgba(255,255,255,.35), inset 0 0 0 1.5px rgba(255,200,160,.45); }
+      #hostText { position: absolute; left: 400px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; gap: 14px; color: #fff; }
+      #hostName { font: 800 76px/0.95 var(--f-display); letter-spacing: -0.02em; }
+      #hostRole { font: 700 30px/1 var(--f-mono); letter-spacing: .14em; color: #2a1004; }
+      
+
+      /* AVATAR */
+      #avatar { position: absolute; left: 44px; top: 733px; width: 316px; height: 316px; border-radius: 50%; }
+      #avatar .ring { position: absolute; inset: 0; border-radius: 50%; background: var(--v-black); box-shadow: 0 0 0 7px var(--v-orange); }
+      #avatar .ph { position: absolute; inset: 12px; border-radius: 50%; overflow: hidden; background: radial-gradient(circle at 50% 30%, #ff8a3d, #c2410c); }
+      #avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .glass #avatar .ring { background: rgba(255,255,255,.14); backdrop-filter: blur(10px); box-shadow: 0 0 0 2px rgba(255,255,255,.35), 0 0 50px rgba(254,90,5,.45); }
+
+      /* PROMPT */
+      #prompt .fill { background: var(--v-s2); }
+      .classic #prompt .fill { box-shadow: inset 0 0 0 2px rgba(255,255,255,.06); }
+      .glass #prompt .fill { background: linear-gradient(160deg, rgba(255,255,255,.09), rgba(255,255,255,.03)); backdrop-filter: blur(18px); }
+      #promptBody { position: absolute; left: 64px; top: 50px; right: 52px; color: #fff; }
+      #promptTitle { font: 700 44px/1 var(--f-mono); color: #fff; margin-bottom: 18px; }
+      .glass #promptTitle { color: #ff8e53; text-shadow: 0 0 24px rgba(254,90,5,.5); }
+      #promptText { font: 400 33.5px/1.38 var(--f-mono); color: #f2f2f4; white-space: pre-wrap; }
+
+      /* TOGGLE CARD */
+      #tool .fill { background: var(--v-paper); }
+      .glass #tool .fill { background: linear-gradient(160deg, rgba(250,247,240,.92), rgba(225,220,212,.78)); backdrop-filter: blur(20px); }
+      #toolLogo { position: absolute; left: 50px; top: 150px; width: 260px; height: 250px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+      #toolLogo .mono-mark { width: 150px; height: 150px; border-radius: 40px; background: var(--v-orange); color: #fff; display: flex; align-items: center; justify-content: center; font: 900 86px/1 var(--f-display); box-shadow: 0 14px 30px rgba(254,90,5,.35); }
+      #toolLogo img { max-width: 220px; max-height: 170px; object-fit: contain; }
+      #toolLogo .name { font: 800 48px/1 var(--f-display); color: var(--v-ink); letter-spacing: -0.02em; }
+      .glass #toolLogo .name { color: #b9400a; }
+      #toggle { position: absolute; left: 330px; top: 205px; width: 440px; height: 150px; --tg-font: 42px; }
+      .glass #toggle { background: rgba(20,20,22,.55); box-shadow: inset 0 0 0 2.5px rgba(255,255,255,.55), inset 0 6px 14px rgba(0,0,0,.35); }
+      #toggle .knob { left: 34%; right: 1.5%; }
+
+      /* KÁMEN */
+      .stone { background: radial-gradient(110% 80% at 35% 0%, #2a2a2e, #161618 45%, #0B0B0C 80%) !important; }
+      .stone .bgglow { filter: blur(140px); }
+      .stone #media .fill, .stone #host .fill, .stone #prompt .fill { background: #1c1c1f url(brand-assets/stone/stone-dark.jpg) center/cover; backdrop-filter: none; }
+      .stone #media .inner { left: 20px; top: 20px; right: 20px; bottom: 20px; border-radius: 28px; box-shadow: inset 0 0 0 2px rgba(255,138,61,.7), inset 0 0 30px rgba(0,0,0,.6); }
+      .stone #hostInner { left: 290px; top: 38px; right: 38px; bottom: 38px; background: linear-gradient(100deg, #7a2405, #fe5a05 28%, #ff8a3d 52%, #fe5a05 74%, #9a3006); box-shadow: 0 0 0 7px rgba(10,10,11,.85), 0 0 60px rgba(254,90,5,.55), inset 0 3px 6px rgba(255,220,190,.55), inset 0 -8px 14px rgba(60,15,0,.55); }
+      .stone #avatar .ring { background: #1c1c1f url(brand-assets/stone/stone-dark.jpg) center/cover; box-shadow: 0 0 0 4px #ff8a3d, 0 0 44px rgba(254,90,5,.6), inset 0 4px 10px rgba(255,255,255,.12); }
+      .stone #promptTitle { color: #ff8a3d; text-shadow: 0 0 24px rgba(254,90,5,.55); }
+      .stone #tool .fill { background: #6a6a70 url(brand-assets/stone/stone-light.jpg) center/cover; }
+      .stone #toolLogo .name { color: #0B0B0C; text-shadow: 0 1px 0 rgba(255,255,255,.25); }
+
+      /* glass edge light */
+      .glass svg.edge path.glow { filter: blur(10px); opacity: .9; }
+      #wipe { position: absolute; left: -400px; top: -200px; width: 2720px; height: 1480px; background: var(--v-orange); transform: skewX(-6deg); z-index: 50; }
+    </style>
+  </head>
+  <body>
+    <div id="root" class="glass" data-composition-id="main" data-start="0" data-duration="8" data-width="1920" data-height="1080">
+      <div id="glow1" class="bgglow" style="left:-160px;top:620px;width:900px;height:620px;background:#fe5a05"></div>
+      <div id="glow2" class="bgglow" style="left:1500px;top:-360px;width:640px;height:420px;background:#ff7a26"></div>
+      <div id="glow3" class="bgglow" style="left:820px;top:430px;width:520px;height:420px;background:#c2410c"></div>
+
+      <div id="media" class="panel"><div class="fill"></div><div class="body">
+        <div class="inner"><img id="mediaImg" class="cover" alt="" /></div>
+        <div class="chip"><span class="dot" id="rec"></span><span id="chipText"></span></div>
+      </div></div>
+
+      <div id="host" class="panel"><div class="fill"></div><div class="body">
+        <div id="hostInner"></div>
+        <div id="hostText"><div id="hostName"></div><div id="hostRole"></div></div>
+      </div></div>
+
+      <div id="prompt" class="panel"><div class="fill"></div><div class="body">
+        <div id="promptBody"><div id="promptTitle"></div><div id="promptText"></div></div>
+      </div></div>
+
+      <div id="tool" class="panel"><div class="fill"></div><div class="body">
+        <div id="toolLogo"></div>
+        <div id="toggle" class="toggle"><span class="lbl" id="tgLbl"></span><div class="knob" id="knob"><b></b><i></i></div></div>
+      </div></div>
+
+      <div id="avatar"><div class="ring"></div><div class="ph"><img id="avatarImg" alt="" /></div></div>
+      <img class="smoke" id="smoke1" src="brand-assets/stone/smoke.png" style="left:-120px;top:560px;width:620px" alt="" />
+      <img class="smoke" id="smoke2" src="brand-assets/stone/smoke.png" style="left:1520px;top:420px;width:520px" alt="" />
+      <img class="smoke" id="smoke3" src="brand-assets/stone/smoke.png" style="left:900px;top:520px;width:420px" alt="" />
+      <div id="wipe"></div>
+    </div>
+
+    <script>
+      const VARS = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
+      const D = { variant: "glass", chip: "FILM · SEEDANCE 2.5", promptTitle: "Prompt:", prompt: "Dynamic handheld shot, a police officer in tactical gear wrestling a large animal to the ground in a suburban backyard, late afternoon, realistic documentary style, natural lighting, shallow depth of field, no text, no logos.", hostName: "Jirka Valdez", hostRole: "AI VIDEOMAKING", toolName: "Seedance", toolLogo: "", toggleLabel: "ON", media: "brand-assets/placeholder/media-sample.jpg", avatar: "brand-assets/placeholder/host-avatar.jpg" };
+      const v = Object.assign({}, D, VARS);
+      const root = document.getElementById("root");
+      root.className = ["classic", "stone"].includes(v.variant) ? v.variant : "glass";
+      const glass = root.className === "glass", stone = root.className === "stone";
+      const $ = (id) => document.getElementById(id);
+
+      $("mediaImg").src = v.media; $("avatarImg").src = v.avatar;
+      $("chipText").textContent = v.chip; $("hostName").textContent = v.hostName; $("hostRole").textContent = v.hostRole;
+      $("promptTitle").textContent = v.promptTitle; $("tgLbl").textContent = v.toggleLabel;
+      $("toolLogo").innerHTML = (v.toolLogo ? '<img src="' + v.toolLogo + '" alt="">' : '<div class="mono-mark">' + v.toolName.trim().charAt(0).toUpperCase() + "</div>") + '<div class="name">' + v.toolName + "</div>";
+      $("knob").querySelector("b").innerHTML = "<span></span>".repeat(15);
+
+      /* Geometrie přesně podle originálních šablon (1920×1080), šikmá hrana 6° */
+      const R = 44;
+      const G = {
+        media:  [[19, 27], [1079, 27], [1079, 737], [19, 737]],
+        host:   [[19, 761], [1079, 761], [1079, 1053], [19, 1053]],
+        prompt: [[1098, 27], [1899, 27], [1899, 540], [1098, 624]],
+        tool:   [[1098, 648], [1899, 564], [1899, 1053], [1098, 1053]],
+      };
+      const stoneGrad = ["#ffc49a", "#ff8a3d", "#fe5a05", "#7a2405"];
+      const heat = {};
+      const edgeGrad = { media: ["#ffffff", "#ff8a3d", "#fe5a05"], host: ["#ffffff", "#fe5a05"], prompt: ["#ffffff", "#ff8a3d", "#fe5a05"], tool: ["#ffffff", "#ffffff", "#ff8a3d"] };
+      for (const id in G) {
+        const el = $(id);
+        const box = Valdez.shapePanel(el, G[id], R, glass ? { stroke: 2.5, strokeGradient: edgeGrad[id] } : stone ? { stroke: 4, strokeGradient: stoneGrad } : {});
+        if (stone) heat[id] = Valdez.stoneEdge(el, box);
+        if (glass) {
+          const svg = el.querySelector("svg.edge");
+          const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+          p.setAttribute("d", box.d); p.setAttribute("class", "glow"); p.setAttribute("fill", "none");
+          p.setAttribute("stroke", id === "tool" ? "rgba(255,255,255,.6)" : "rgba(254,90,5,.55)"); p.setAttribute("stroke-width", "6");
+          svg.insertBefore(p, svg.firstChild);
+        }
+      }
+      /* posun obsahu v rámci panelu (souřadnice body = lokální) */
+      // tool: obsah centrovaný v obdélníkové části pod šikmou hranou
+
+      const tl = gsap.timeline({ paused: true });
+      Valdez.stoneFx(tl, document.getElementById("root"), 0.2, 7.1);
+      const panels = ["#media", "#prompt", "#host", "#tool"];
+      if (glass) tl.to(".bgglow", { opacity: 0.55, duration: 1.2, ease: "power2.out", stagger: 0.1 }, 0);
+      if (stone) {
+        tl.to(".bgglow", { opacity: 0.22, duration: 1.6, ease: "power2.out", stagger: 0.1 }, 0);
+        ["media", "prompt", "host", "tool"].forEach((id, i) => Valdez.heatEdge(tl, heat[id], 0.45 + i * 0.12, 1.2));
+        Valdez.smoke(tl, "#smoke1", 0.3, 7.3, 220, 40);
+        Valdez.smoke(tl, "#smoke2", 0.9, 7.3, 180, -30);
+        Valdez.smoke(tl, "#smoke3", 1.6, 7.3, 150, 20);
+        Valdez.drift(tl, "#hostName", 1.4, 7.1, { x: 10 });
+        Valdez.drift(tl, "#promptBody", 1.4, 7.1, { x: 8 });
+      }
+      Valdez.panelsIn(tl, panels, 0.15, { y: 50, scale: 0.95 });
+      tl.fromTo("#avatar", { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6, ease: "back.out(1.9)" }, 0.55);
+      tl.fromTo("#mediaImg", { scale: 1.12 }, { scale: 1.0, duration: 7.5, ease: "power1.out" }, 0.15);
+      tl.fromTo("#media .chip", { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: "expo.out" }, 0.7);
+      Valdez.blink(tl, "#rec", 1.0, 7.4, 1.0);
+      tl.fromTo(["#hostName", "#hostRole"], { x: 40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.55, ease: "expo.out", stagger: 0.1 }, 0.8);
+      tl.fromTo("#promptTitle", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 0.75);
+      const tEnd = Valdez.typeText(tl, $("promptText"), v.prompt, 1.0, 75);
+      tl.fromTo("#toolLogo", { scale: 0.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(2)" }, 0.9);
+      tl.fromTo("#toggle", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 1.0);
+      Valdez.toggleOn(tl, "#knob", 150, 1.6);
+      tl.fromTo("#toggle .lbl", { opacity: 0.25 }, { opacity: 1, duration: 0.2 }, 1.9);
+      if (glass) ["#media", "#prompt", "#host", "#tool"].forEach((s, i) => {
+        const sw = document.createElement("div");
+        sw.style.cssText = "position:absolute;inset:0;background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.16) 50%,transparent 65%);pointer-events:none";
+        document.querySelector(s + " .fill").appendChild(sw);
+        Valdez.sweep(tl, sw, 1.1 + i * 0.12, 1.2);
+      });
+      /* odchod: oranžový šikmý wipe (přechod na další záběr) */
+      gsap.set("#wipe", { xPercent: -130 });
+      Valdez.panelsOut(tl, [...panels, "#avatar"], 7.1);
+      if (stone) tl.to(".smoke", { opacity: 0, duration: 0.3 }, 7.1);
+      Valdez.slantWipe(tl, "#wipe", 7.35, "in");
+      tl.set({}, {}, 8);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

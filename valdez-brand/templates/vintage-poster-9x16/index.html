@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="cs" data-composition-variables='[
+  {"id":"lines","type":"string","label":"Titulek: řádky oddělené |, oranžový řádek v *hvězdičkách*","default":"JE TU|NOVÝ|*KRÁL*|OBRÁZKŮ|OD|*GOOGLE?*"},
+  {"id":"ghost","type":"string","label":"Velké slovo v pozadí","default":"NANO"},
+  {"id":"pill1","type":"string","label":"Bublina 1","default":"Nano Banana 3"},
+  {"id":"pill2","type":"string","label":"Bublina 2","default":"zdarma v Google Flow"},
+  {"id":"accent","type":"string","label":"Akcent (serif kurzíva)","default":"...nebo je to flop?"},
+  {"id":"kicker","type":"string","label":"Patička","default":"VALDEZ VIDEO"},
+  {"id":"logo","type":"string","label":"Logo nástroje / produktu (PNG s průhledností, prázdné = skryté)","default":"brand-assets/placeholder/nano-banana.png"},
+  {"id":"layout","type":"string","label":"Rozložení z editoru (JSON, prázdné = výchozí)","default":"{\"16x9\":{\"lines\":{\"x\":111,\"y\":104,\"w\":900},\"cut\":{\"x\":1080,\"y\":160,\"w\":780,\"rot\":4},\"ghost\":{\"x\":770,\"y\":594,\"s\":560},\"logo\":{\"x\":563,\"y\":343,\"w\":547,\"rot\":10},\"p1\":{\"x\":606,\"y\":783,\"f\":32,\"r\":6},\"p2\":{\"x\":1496,\"y\":936,\"f\":32,\"r\":-7},\"ac\":{\"x\":122,\"y\":840,\"f\":58},\"k\":{\"x\":120,\"y\":925,\"f\":22}},\"9x16\":{\"lines\":{\"x\":76,\"y\":220,\"w\":928},\"cut\":{\"x\":190,\"y\":950,\"w\":700,\"rot\":3},\"ghost\":{\"x\":30,\"y\":1080,\"s\":560},\"logo\":{\"x\":815,\"y\":663,\"w\":229,\"rot\":0},\"p1\":{\"x\":750,\"y\":879,\"f\":36,\"r\":-3},\"p2\":{\"x\":24,\"y\":1800,\"f\":36,\"r\":2},\"ac\":{\"x\":80,\"y\":800,\"f\":64},\"k\":{\"x\":80,\"y\":906,\"f\":24}}}"},
+  {"id":"cutout","type":"string","label":"Výřez osoby/objektu (PNG s průhledností)","default":"brand-assets/placeholder/host-cutout.png"}
+]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="shared/fonts.css" />
+    <link rel="stylesheet" href="shared/valdez.css" />
+    <script src="shared/valdez-motion.js"></script>
+    <style>
+      html, body { background: var(--v-pw); }
+      #root { position: relative; overflow: hidden; background: var(--v-pw); font-family: var(--f-main); color: var(--v-ink); }
+      #paper { position: absolute; inset: 0; background: radial-gradient(120% 90% at 30% 20%, rgba(251,248,241,.45), rgba(244,238,225,0) 60%, rgba(140,110,70,.16) 100%), url(brand-assets/flow/vintage/paper.jpg) center/cover; }
+      #grain { position: absolute; inset: 0; opacity: .35; mix-blend-mode: multiply; }
+      #dots { position: absolute; inset: 0; opacity: .8; }
+      #ghost { position: absolute; font: 400 var(--gs) / .82 var(--f-poster); color: #ebe2cf; white-space: nowrap; letter-spacing: -0.01em; }
+      #lines { position: absolute; display: flex; flex-direction: column; align-items: flex-start; }
+      #lines .ln { font: 400 100px/.9 var(--f-poster); text-transform: uppercase; color: var(--v-ink); white-space: nowrap; transform-origin: 0% 70%; -webkit-text-stroke: .07em var(--v-pw); paint-order: stroke fill; }
+      /* diakritika: papírová kontura odděluje háčky a čárky od řádku nad nimi; řádek s velkou diakritikou dostane trochu místa navíc */
+      #lines .ln.dia { margin-top: .07em; }
+      #logo { position: absolute; }
+      #logo img { display: block; width: 100%; filter: drop-shadow(0 14px 18px rgba(40,20,0,.28)); }
+      #lines .ln .k { color: var(--v-orange); }
+      #cut { position: absolute; }
+      #cut img { display: block; width: 100%; filter: url(#bwOutline); }
+      .pill { position: absolute; font: 600 var(--pf) / 1 var(--f-main); color: var(--v-ink); background: var(--v-pw); border: 3px solid var(--v-orange); border-radius: 999px; padding: .5em 1em .55em; white-space: nowrap; box-shadow: 0 8px 0 rgba(17,17,17,.08); }
+      .pill.o { background: var(--v-orange); color: #fff; border-color: var(--v-orange); }
+      #accent { position: absolute; font: 400 var(--af) / 1 var(--f-serif); font-style: italic; color: var(--v-ink); white-space: nowrap; }
+      #accent u { text-decoration: none; background: linear-gradient(transparent 78%, rgba(254,90,5,.55) 78% 92%, transparent 92%); }
+      #kicker { position: absolute; font: 700 var(--kf) / 1 var(--f-mono); letter-spacing: .32em; color: var(--v-ink); white-space: nowrap; }
+      #kicker::after { content: ""; position: absolute; left: 0; bottom: -.6em; height: 4px; width: 2.2em; background: var(--v-orange); }
+      #wipe { position: absolute; left: -30%; top: -30%; width: 160%; height: 160%; background: var(--v-orange); transform: skewX(-6deg); z-index: 50; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="8" data-width="1080" data-height="1920">
+      <div id="paper"></div>
+      <svg id="grain" width="100%" height="100%"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" /><feColorMatrix values="0 0 0 0 .1  0 0 0 0 .08  0 0 0 0 .06  0 0 0 .55 0" /></filter><rect width="100%" height="100%" filter="url(#n)" /></svg>
+      <div id="dots" class="halftone"></div>
+      <div id="ghost" aria-hidden="true"></div>
+      <div id="lines"></div>
+      <div id="cut"><img id="cutImg" alt="" /></div>
+      <div id="logo"><img id="logoImg" alt="" /></div>
+      <div id="pill1" class="pill"></div>
+      <div id="pill2" class="pill o"></div>
+      <div id="accent"></div>
+      <div id="kicker"></div>
+      <div id="wipe"></div>
+      <svg width="0" height="0" style="position:absolute">
+        <filter id="bwOutline" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+          <feColorMatrix in="SourceGraphic" type="saturate" values="0" result="g" />
+          <feComponentTransfer in="g" result="bw"><feFuncR type="linear" slope="1.35" intercept="-.12" /><feFuncG type="linear" slope="1.35" intercept="-.12" /><feFuncB type="linear" slope="1.35" intercept="-.12" /></feComponentTransfer>
+          <feMorphology in="SourceAlpha" operator="dilate" radius="9" result="d1" />
+          <feFlood flood-color="#F4EEE1" /><feComposite in2="d1" operator="in" result="white" />
+          <feMorphology in="SourceAlpha" operator="dilate" radius="22" result="d2" />
+          <feFlood flood-color="#FE5A05" /><feComposite in2="d2" operator="in" result="orange" />
+          <feMerge><feMergeNode in="orange" /><feMergeNode in="white" /><feMergeNode in="bw" /></feMerge>
+        </filter>
+      </svg>
+    </div>
+    <script>
+      const VARS = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
+      const D = { lines: "JE TU|NOVÝ|*KRÁL*|OBRÁZKŮ|OD|*GOOGLE?*", ghost: "NANO", pill1: "Nano Banana 3", pill2: "zdarma v Google Flow", accent: "...nebo je to flop?", kicker: "VALDEZ VIDEO", cutout: "brand-assets/placeholder/host-cutout.png", layout: "{\"16x9\":{\"lines\":{\"x\":111,\"y\":104,\"w\":900},\"cut\":{\"x\":1080,\"y\":160,\"w\":780,\"rot\":4},\"ghost\":{\"x\":770,\"y\":594,\"s\":560},\"logo\":{\"x\":563,\"y\":343,\"w\":547,\"rot\":10},\"p1\":{\"x\":606,\"y\":783,\"f\":32,\"r\":6},\"p2\":{\"x\":1496,\"y\":936,\"f\":32,\"r\":-7},\"ac\":{\"x\":122,\"y\":840,\"f\":58},\"k\":{\"x\":120,\"y\":925,\"f\":22}},\"9x16\":{\"lines\":{\"x\":76,\"y\":220,\"w\":928},\"cut\":{\"x\":190,\"y\":950,\"w\":700,\"rot\":3},\"ghost\":{\"x\":30,\"y\":1080,\"s\":560},\"logo\":{\"x\":815,\"y\":663,\"w\":229,\"rot\":0},\"p1\":{\"x\":750,\"y\":879,\"f\":36,\"r\":-3},\"p2\":{\"x\":24,\"y\":1800,\"f\":36,\"r\":2},\"ac\":{\"x\":80,\"y\":800,\"f\":64},\"k\":{\"x\":80,\"y\":906,\"f\":24}}}", logo: "brand-assets/placeholder/nano-banana.png" };
+      const v = Object.assign({}, D, VARS);
+      const root = document.getElementById("root");
+      const W = +root.dataset.width, H = +root.dataset.height, P = H > W;
+      root.style.width = W + "px"; root.style.height = H + "px";
+      document.documentElement.style.cssText += ";width:" + W + "px;height:" + H + "px";
+      const $ = (id) => document.getElementById(id);
+
+      /* Rozvržení: 9:16 = titulek vlevo nahoře, výřez vpravo dole; 16:9 = titulek vlevo, výřez vpravo */
+      const L = P
+        ? { lx: 76, ly: 220, lw: 928, cut: { x: 190, y: 950, w: 700, rot: 3 }, ghost: { x: 30, y: 1080, s: 560 }, logo: { x: 770, y: 1010, w: 260, rot: 8 }, p1: { x: 40, y: 1200, f: 36 }, p2: { x: 640, y: 1460, f: 36 }, ac: { x: 80, y: 900, f: 64 }, k: { x: 80, y: 1000, f: 24 } }
+        : { lx: 110, ly: 110, lw: 900, cut: { x: 1080, y: 160, w: 780, rot: 4 }, ghost: { x: 760, y: 560, s: 560 }, logo: { x: 760, y: 620, w: 260, rot: 8 }, p1: { x: 940, y: 150, f: 32 }, p2: { x: 1260, y: 870, f: 32 }, ac: { x: 116, y: 905, f: 58 }, k: { x: 112, y: 1000, f: 22 } };
+
+      /* rozložení uložené v editoru (proměnná layout) přepíše výchozí pozice a velikosti */
+      let LO = {};
+      try { LO = (typeof v.layout === "string" ? JSON.parse(v.layout || "{}") : v.layout || {})[P ? "9x16" : "16x9"] || {}; } catch (e) { LO = {}; }
+      if (LO.lines) { L.lx = LO.lines.x; L.ly = LO.lines.y; L.lw = LO.lines.w; }
+      ["cut", "ghost", "logo", "p1", "p2", "ac", "k"].forEach((n) => { if (LO[n]) Object.assign(L[n], LO[n]); });
+
+      /* titulek: každý řádek roztažený na stejnou šířku (plakátový blok) */
+      const lines = v.lines.split("|").map((s) => s.trim()).filter(Boolean);
+      const box = $("lines"); box.style.left = L.lx + "px"; box.style.top = L.ly + "px";
+      /* řádky se spojí po dvou, aby blok vyplnil šířku formátu */
+      const rows = [];
+      const per = 2;
+      for (let i = 0; i < lines.length; i += per) rows.push(lines.slice(i, i + per));
+      const lnEls = rows.map((r, i) => {
+        const d = document.createElement("div");
+        d.className = "ln" + (i > 0 && /[ÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ]/.test(r.join(" ").toUpperCase()) ? " dia" : "");
+        d.innerHTML = r.map((t) => '<span class="' + (/^\*.*\*$/.test(t) ? "k" : "") + '">' + t.replace(/\*/g, "") + "</span>").join(" ");
+        box.appendChild(d); return d;
+      });
+      const maxH = P ? 620 : 700;
+      function fit() {
+        let total = 0;
+        const fss = lnEls.map((d) => { d.style.fontSize = "100px"; return 100 * L.lw / (d.offsetWidth || 1); });
+        const med = fss.slice().sort((a, b) => a - b)[Math.floor(fss.length / 2)];
+        lnEls.forEach((d, i) => { const fs = Math.min(fss[i], med * 1.45); d.style.fontSize = fs + "px"; total += fs * 0.9; });
+        if (total > maxH && !LO.lines) lnEls.forEach((d) => (d.style.fontSize = parseFloat(d.style.fontSize) * maxH / total + "px"));
+        { /* akcent a patička hned pod blokem titulku */
+          const bottom = L.ly + box.offsetHeight;
+          if (!LO.ac) $("accent").style.top = bottom + 34 + "px";
+          if (!LO.k) $("kicker").style.top = bottom + 34 + L.ac.f * 1.25 + 26 + "px";
+        }
+      }
+      fit(); if (document.fonts) { document.fonts.load("100px Anton").then(fit); document.fonts.ready.then(fit); }
+
+      const g = $("ghost"); g.textContent = v.ghost; g.style.left = L.ghost.x + "px"; g.style.top = L.ghost.y + "px"; g.style.setProperty("--gs", L.ghost.s + "px");
+      const c = $("cut"); c.style.left = L.cut.x + "px"; c.style.top = L.cut.y + "px"; c.style.width = L.cut.w + "px"; $("cutImg").src = v.cutout;
+      const lg = $("logo"); lg.style.left = L.logo.x + "px"; lg.style.top = L.logo.y + "px"; lg.style.width = L.logo.w + "px";
+      if (v.logo) $("logoImg").src = v.logo; else lg.style.display = "none";
+      const pl = (id, o, t) => { const e = $(id); e.textContent = t; e.style.left = o.x + "px"; e.style.top = o.y + "px"; e.style.setProperty("--pf", o.f + "px"); };
+      pl("pill1", L.p1, v.pill1); pl("pill2", L.p2, v.pill2);
+      const a = $("accent"); a.innerHTML = "<u>" + v.accent + "</u>"; a.style.left = L.ac.x + "px"; a.style.top = L.ac.y + "px"; a.style.setProperty("--af", L.ac.f + "px");
+      const k = $("kicker"); k.textContent = v.kicker; k.style.left = L.k.x + "px"; k.style.top = L.k.y + "px"; k.style.setProperty("--kf", L.k.f + "px");
+      fit();
+
+      /* Pohyb VINTAGE: krokově (12 fps), razítka, výstřižky, na konci pomalý mikropohyb */
+      const tl = gsap.timeline({ paused: true });
+      tl.call(fit, null, 0);
+      gsap.set("#wipe", { xPercent: -140 });
+      gsap.set("#ghost", { rotation: L.ghost.r || 0 }); gsap.set("#accent", { rotation: L.ac.r || 0 }); gsap.set("#kicker", { rotation: L.k.r || 0 });
+      tl.fromTo("#ghost", { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 1.2, ease: "steps(8)" }, 0);
+      const rots = [-2, 1.5, -1, 2, -1.5, 1];
+      lnEls.forEach((d, i) => Valdez.stamp(tl, d, 0.25 + i * 0.22, rots[i % rots.length] * 0.6));
+      const tCut = 0.25 + lnEls.length * 0.22;
+      tl.fromTo("#cut", { yPercent: 40, rotation: L.cut.rot + 8, opacity: 0 }, { yPercent: 0, rotation: L.cut.rot, opacity: 1, duration: 0.5, ease: "back.out(1.6)" }, tCut - 0.3);
+      Valdez.drift(tl, "#cutImg", tCut + 0.3, 7.45, { scale: 1.035 }, "50% 100%");
+      Valdez.drift(tl, "#lines", tCut + 0.2, 7.45, { scale: 1.02 }, "0% 0%");
+      tl.fromTo("#pill1", { scale: 0, rotation: -8 }, { scale: 1, rotation: L.p1.r ?? -3, duration: 0.3, ease: "back.out(2.5)" }, tCut + 0.2);
+      tl.fromTo("#logo", { scale: 0, rotation: L.logo.rot - 25 }, { scale: 1, rotation: L.logo.rot, duration: 0.35, ease: "back.out(2.2)" }, tCut + 0.32);
+      Valdez.drift(tl, "#logoImg", tCut + 0.7, 7.45, { scale: 1.05 }, "50% 50%");
+      tl.fromTo("#pill2", { scale: 0, rotation: 8 }, { scale: 1, rotation: L.p2.r ?? 2, duration: 0.3, ease: "back.out(2.5)" }, tCut + 0.45);
+      tl.fromTo("#accent", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.8, ease: "steps(10)" }, tCut + 0.7);
+      tl.fromTo("#kicker", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3, ease: "steps(3)" }, tCut + 1.0);
+      Valdez.drift(tl, "#ghost", 1.2, 7.45, { x: -24 });
+      Valdez.drift(tl, "#pill1", tCut + 0.5, 7.45, { x: 12 });
+      Valdez.drift(tl, "#pill2", tCut + 0.75, 7.45, { x: -12 });
+      Valdez.drift(tl, "#accent", tCut + 1.5, 7.45, { x: 14 });
+      Valdez.drift(tl, "#kicker", tCut + 1.3, 7.45, { x: 10 });
+      tl.to("#wipe", { xPercent: 0, duration: 0.5, ease: "steps(6)" }, 7.45);
+      tl.set({}, {}, 8);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

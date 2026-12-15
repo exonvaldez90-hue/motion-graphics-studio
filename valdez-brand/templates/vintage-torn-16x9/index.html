@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="cs" data-composition-variables='[
+  {"id":"headline","type":"string","label":"Titulek (Anton)","default":"TAJEMSTVÍ?"},
+  {"id":"reveal","type":"string","label":"Text v roztrženém papíru (serif kurzíva), *slovo* = podtržené","default":"Není to *víc obsahu*…"},
+  {"id":"kicker","type":"string","label":"Patička, *slovo* = podtržené","default":"JE TO *CHYTŘEJŠÍ* RECYKLACE."},
+  {"id":"bg","type":"string","label":"Pozadí: orange | paper","default":"orange"}
+]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="shared/fonts.css" />
+    <link rel="stylesheet" href="shared/valdez.css" />
+    <script src="shared/valdez-motion.js"></script>
+    <style>
+      #root { position: relative; overflow: hidden; font-family: var(--f-main); }
+      #bgc { position: absolute; inset: 0; background: radial-gradient(110% 90% at 50% 40%, #ff6a1a, var(--v-orange) 50%, #d9480a 100%); }
+      .paperbg #bgc { background: radial-gradient(120% 90% at 30% 20%, rgba(251,248,241,.45), rgba(244,238,225,0) 60%, rgba(140,110,70,.16) 100%), url(brand-assets/flow/vintage/paper.jpg) center/cover; }
+      #grain { position: absolute; inset: 0; opacity: .45; mix-blend-mode: multiply; }
+      #center { position: absolute; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; }
+      #head { font: 400 var(--hs) / .9 var(--f-poster); color: var(--v-ink); text-transform: uppercase; white-space: nowrap; letter-spacing: -0.005em; }
+      #strip { position: relative; margin-top: var(--gap); }
+      #tear { position: relative; }
+      #tear .lay { position: absolute; }
+      #paperStrip { position: relative; background: url(brand-assets/flow/vintage/torn-strip.png) center/100% 100% no-repeat; padding: .66em 1.35em .74em; font: 400 var(--rs) / 1 var(--f-serif); font-style: italic; color: var(--v-ink); white-space: nowrap; filter: drop-shadow(0 10px 9px rgba(70,20,0,.42)); }
+      #paperStrip u { text-decoration: none; background: linear-gradient(transparent 80%, rgba(254,90,5,.7) 80% 90%, transparent 90%); }
+      #flap { position: absolute; left: 0; top: 0; filter: drop-shadow(-8px 14px 12px rgba(60,20,0,.38)); transform-origin: 8% 50%; }
+      #kicker { position: absolute; left: 0; right: 0; text-align: center; font: 700 var(--kf) / 1 var(--f-mono); letter-spacing: .34em; color: var(--v-ink); }
+      #kicker b { font-weight: 700; color: #fff; background: linear-gradient(transparent 88%, #fff 88%); }
+      .paperbg #kicker b { color: var(--v-deep); background: linear-gradient(transparent 88%, var(--v-orange) 88%); }
+      #wipe { position: absolute; left: -30%; top: -30%; width: 160%; height: 160%; background: var(--v-ink); transform: skewX(-6deg); z-index: 50; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="6" data-width="1920" data-height="1080">
+      <div id="bgc"></div>
+      <svg id="grain" width="100%" height="100%"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="3" /><feColorMatrix values="0 0 0 0 .2  0 0 0 0 .08  0 0 0 0 0  0 0 0 .5 0" /></filter><rect width="100%" height="100%" filter="url(#n)" /></svg>
+      <div id="center">
+        <div id="head"></div>
+        <div id="strip">
+          <div id="tear"><div id="paperStrip"></div></div>
+          <img id="flap" src="brand-assets/flow/vintage/torn-flap-crop.png" alt="" data-layout-ignore />
+        </div>
+      </div>
+      <div id="kicker"></div>
+      <div id="wipe"></div>
+    </div>
+    <script>
+      const VARS = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
+      const D = { headline: "TAJEMSTVÍ?", reveal: "Není to *víc obsahu*…", kicker: "JE TO *CHYTŘEJŠÍ* RECYKLACE.", bg: "orange" };
+      const v = Object.assign({}, D, VARS);
+      const root = document.getElementById("root");
+      const W = +root.dataset.width, H = +root.dataset.height, P = H > W;
+      root.style.width = W + "px"; root.style.height = H + "px";
+      document.documentElement.style.cssText += ";width:" + W + "px;height:" + H + "px";
+      if (v.bg === "paper") root.classList.add("paperbg");
+      const $ = (id) => document.getElementById(id);
+      const L = P ? { top: 620, hs: 190, rs: 74, gap: "26px", ky: 1420, kf: 24 } : { top: 300, hs: 200, rs: 84, gap: "34px", ky: 880, kf: 26 };
+      const c = $("center"); c.style.top = L.top + "px";
+      $("head").textContent = v.headline; $("head").style.setProperty("--hs", L.hs + "px");
+      $("paperStrip").innerHTML = v.reveal.replace(/\*([^*]+)\*/g, "<u>$1</u>");
+      $("paperStrip").style.setProperty("--rs", L.rs + "px"); $("strip").style.setProperty("--gap", L.gap);
+      const k = $("kicker"); k.innerHTML = v.kicker.replace(/\*([^*]+)\*/g, "<b>$1</b>"); k.style.top = L.ky + "px"; k.style.setProperty("--kf", L.kf + "px");
+      // nadpis: přizpůsobit šířce
+      function fit() { const h = $("head"); h.style.fontSize = L.hs + "px"; const max = W * (P ? 0.86 : 0.7); if (h.offsetWidth > max) h.style.fontSize = L.hs * max / h.offsetWidth + "px"; }
+      fit(); if (document.fonts) document.fonts.load("100px Anton").then(fit);
+      /* Roztržený papír: tvar pásu, bílá vlákna na hraně, stín; vše deterministické (seed) */
+      const G = { w: 0, h: 0, front: [], p: 0 };
+      function noise(seed, n, amp, fine) {
+        const r = Valdez.rng(seed), k = 9, ctrl = Array.from({ length: Math.ceil(n / k) + 2 }, () => r() * 2 - 1), out = [];
+        for (let i = 0; i <= n; i++) { const a = Math.floor(i / k), t = (i % k) / k, s = t * t * (3 - 2 * t); out.push((ctrl[a] * (1 - s) + ctrl[a + 1] * s) * amp + (r() * 2 - 1) * fine); }
+        return out;
+      }
+      function stripPoly(w, h, grow, seed, fine, ox, oy) {
+        const n = 140, top = noise(seed, n, 7, fine), bot = noise(seed + 1, n, 7, fine), m = 14, lft = noise(seed + 2, m, 6, fine * .6), rgt = noise(seed + 3, m, 6, fine * .6), pts = [];
+        for (let i = 0; i <= n; i++) pts.push([i / n * w, Math.abs(top[i]) + 2 - grow]);
+        for (let i = 0; i <= m; i++) pts.push([w - Math.abs(rgt[i]) - 2 + grow, i / m * h]);
+        for (let i = n; i >= 0; i--) pts.push([i / n * w, h - Math.abs(bot[i]) - 2 + grow]);
+        for (let i = m; i >= 0; i--) pts.push([Math.abs(lft[i]) + 2 - grow, i / m * h]);
+        return "polygon(" + pts.map(([x, y]) => (x + ox).toFixed(1) + "px " + (y + oy).toFixed(1) + "px").join(",") + ")";
+      }
+      function build() {
+        const ps = $("paperStrip"), w = ps.offsetWidth, h = ps.offsetHeight; G.w = w; G.h = h;
+        G.front = noise(77, 40, 16, 4);
+        /* roztřepené konce pásu (horní a spodní okraj nese textura) */
+        const lE = noise(15, 24, 9, 2.5), rE = noise(16, 24, 9, 2.5);
+        ps.style.clipPath = "polygon(" + lE.map((d, i) => (Math.abs(d) + 1).toFixed(1) + "px " + (-30 + i / 24 * (h + 60)).toFixed(1) + "px").concat(rE.map((d, i) => (w - Math.abs(d) - 1).toFixed(1) + "px " + (h + 30 - i / 24 * (h + 60)).toFixed(1) + "px")).join(",") + ")";
+        const fl = $("flap"), fh = h * 1.55; Object.assign(fl.style, { height: fh + "px", width: fh * 580 / 803 + "px", top: (h - fh) / 2 + h * .06 + "px" });
+        tear(G.p);
+      }
+      /* čelo trhliny: zubatá svislá hrana, postupuje zleva doprava */
+      function tear(p) {
+        G.p = p; const w = G.w, h = G.h, fx = -70 + p * (w + 140), pts = [[-80, -80]];
+        G.front.forEach((d, i) => pts.push([fx + d, -40 + (i / 40) * (h + 80)]));
+        pts.push([fx, h + 80], [-80, h + 80]);
+        $("tear").style.clipPath = "polygon(" + pts.map(([x, y]) => x.toFixed(1) + "px " + y.toFixed(1) + "px").join(",") + ")";
+      }
+      const fitAll = () => { fit(); build(); };
+      fitAll(); if (document.fonts) document.fonts.ready.then(fitAll);
+
+      const tl = gsap.timeline({ paused: true });
+      tl.call(fitAll, null, 0);
+      gsap.set("#wipe", { xPercent: -140 });
+      Valdez.stamp(tl, "#head", 0.2, -1);
+      // trhání zleva doprava: pás se odtrhává, utržený cár se kroutí na čele trhliny a nakonec odletí
+      const T0 = 0.75, TD = 0.95;
+      const prog = { p: 0 };
+      tl.fromTo(prog, { p: 0 }, { p: 1, duration: TD, ease: "steps(16)", onUpdate: () => tear(prog.p) }, T0);
+      tl.fromTo("#flap", { opacity: 0 }, { opacity: 1, duration: 0.05 }, T0);
+      tl.fromTo("#flap", { x: () => -70 - G.h * .12, rotation: 3, scale: .9 }, { x: () => G.w + 70 - G.h * .12, rotation: -4, scale: 1, duration: TD, ease: "steps(16)" }, T0);
+      tl.to("#flap", { x: () => G.w + 300, y: () => -G.h * 1.1, rotation: 34, scale: .8, opacity: 0, duration: 0.5, ease: "steps(6)" }, T0 + TD);
+      tl.fromTo("#kicker", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.25, ease: "steps(3)" }, 1.6);
+      Valdez.drift(tl, "#head", 0.5, 5.5, { scale: 1.03 }, "50% 50%");
+      Valdez.drift(tl, "#kicker", 1.85, 5.5, { x: 12 });
+      tl.to("#wipe", { xPercent: 0, duration: 0.45, ease: "steps(6)" }, 5.5);
+      tl.set({}, {}, 6);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

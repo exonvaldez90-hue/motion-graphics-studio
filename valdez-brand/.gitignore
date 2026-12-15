@@ -1,0 +1,4 @@
+templates/*/shared/
+templates/*/brand-assets/
+templates/*/.hyperframes/
+templates/*/renders/
